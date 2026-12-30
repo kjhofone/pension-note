@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>연금노트 · 우리 가족 은퇴 준비</title>
+<meta name="app-build" content="100">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#6546e8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10121d" media="(prefers-color-scheme: dark)">
@@ -8,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="연금노트">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" sizes="192x192" href="./icon-192.png" type="image/png">
-<script defer src="./pwa.js?v=1"></script>
-<link rel="stylesheet" href="style.css?v=design2"></head>
+<script defer src="./pwa.js?v=100"></script>
+<link rel="stylesheet" href="style.css?v=100"></head>
 <body>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <form method="dialog" class="row"><img src="./icon-192.png" width="38" height="38" alt=""><h2 id="installTitle">연금노트 앱 설치</h2><button aria-label="닫기">×</button></form>
@@ -202,6 +203,15 @@
 <p>소유자와 승인된 가족이 전체 기록을 함께 관리합니다. 설정에서 데이터를 백업할 수 있습니다.</p></footer>
 </main>
 <dialog id="modal" aria-labelledby="dialogTitle"><form id="form"><div class="row"><h2 id="dialogTitle"></h2><button type="button" id="close" aria-label="닫기">×</button></div><div id="fields"></div><button id="saveForm" class="primary">저장하기</button></form></dialog>
-</div><script src="config.js"></script><script src="app.js?v=design2"></script></body></html>
+</div><dialog id="appUpdate" aria-labelledby="updateTitle">
+<h2 id="updateTitle">연금노트 업데이트</h2>
+<p id="installedVersion"></p>
+<p id="releaseStatus" role="status"></p>
+<div class="row">
+<button type="button" id="dismissUpdate">닫기</button>
+<button type="button" class="primary" id="applyUpdate" hidden>지금 업데이트</button>
+</div>
+</dialog>
+<script src="config.js?v=100"></script><script src="app.js?v=100"></script></body></html>
 
 

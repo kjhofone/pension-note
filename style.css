@@ -825,3 +825,20 @@ body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;fon
  body #privateApp #portfolio #accountTools,body #privateApp #accountTools #accountFilter{background:transparent}
  body #privateApp #workspace #coverageHint{color:var(--soft)}
 }
+
+#appUpdate{width:min(390px,92%);padding:24px;word-break:keep-all;color:var(--ink,#27243c)}
+#appUpdate h2{margin:0 0 8px;font-size:20px}
+#installedVersion{font-size:14px;opacity:.8}
+#releaseStatus{margin:18px 0 24px;line-height:1.6}
+#appUpdate .row{justify-content:flex-end;gap:8px}
+#appUpdate button{min-height:46px;padding:10px 15px;border-radius:12px}
+#appUpdate .primary{background:#643aca;color:white}
+#login .checkUpdate{background:transparent;color:var(--link,#6341bc);font-size:14px}
+nav a.newVersion{position:relative}
+nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px;height:8px;background:#f45459;border-radius:50%}
+@media(prefers-color-scheme:dark){
+ #appUpdate{background:#222336;color:#faf9ff}
+ #login .checkUpdate,#appUpdate #dismissUpdate{color:#cabbff}
+}
+#appUpdate .row{display:flex;flex-wrap:wrap}
+#appUpdate .row button{width:auto;margin:0;white-space:nowrap}
