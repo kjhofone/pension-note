@@ -223,3 +223,179 @@ nav a svg{display:none}
 #riskResult progress{--accent:#0a907e}
 #riskResult strong{font-size:27px;margin:4px 0}
 #moveFirm{color:var(--purple)}
+/* Focused views */
+#privateApp{font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+#privateApp :is(strong,.entry b,#totals strong,.metrics strong){letter-spacing:-.025em}
+#privateApp .explain,#privateApp footer p{font-size:14px;line-height:1.65;color:#5e6076}
+#privateApp header{position:sticky;top:0;z-index:15}
+#privateApp[data-page="simulation"] #basis{position:static}
+#privateApp #privacy{min-width:40px;height:40px;color:#513597;background:#f3efff;border-radius:13px}
+#privateApp:not(.concealed) #slash{display:none}
+#shield{padding-top:10vh;text-align:center}
+#shield article{max-width:440px;margin:auto;padding:30px}
+#shield strong{color:#6d43d7}
+#shield h2,#shield button{justify-content:center;margin:15px auto}
+#shield p{font-size:14px;color:#625b75}
+#shortcuts,.subnav{display:grid;gap:8px;margin:14px 0 22px}
+#shortcuts{grid-template-columns:repeat(3,1fr)}
+#shortcuts a{padding:15px 18px;background:white;border:1px solid #e5e1f3;border-radius:15px;color:#522eaa;font-weight:bold;display:flex;justify-content:space-between}
+.subnav{grid-auto-flow:column;grid-auto-columns:1fr;background:#eeebf8;border-radius:14px;padding:5px;gap:4px}
+.subnav button{min-height:41px;color:#5b5372;font-size:15px}
+.subnav [aria-pressed=true]{color:#5e30c3;background:white;box-shadow:0 2px 6px #4b258719}
+#privateApp button:focus-visible,.entry summary:focus-visible{outline:3px solid #8963dc;outline-offset:2px}
+#portfolio #accountTools{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 18px;flex-wrap:wrap}
+#accountTools .compact{margin:0}
+#accountTools .compact select{margin:0}
+#privateApp #lab{grid-template-columns:1fr}
+#privateApp #lab .insight{max-width:640px}
+#privateApp .heading{margin:18px 0}
+#privateApp[data-page="home"] #cashPlan{margin-bottom:10px}
+#privateApp #etfStats{margin-top:0}
+#positions,#trades{white-space:normal;overflow:visible}
+#positions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.entry{margin:0;background:white;border:1px solid #e7e3f1;border-radius:14px;overflow:hidden}
+.entry summary{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;color:#24223b;font-size:16px;font-weight:650;line-height:1.4}
+.entry summary::-webkit-details-marker{display:none}
+.entry summary:after{content:'';width:7px;height:7px;transform:rotate(45deg);border-right:2px solid #8476a3;border-bottom:2px solid #8476a3}
+.entry[open] summary:after{transform:rotate(225deg)}
+.entry[open] summary,.entry summary:hover{background:#f7f5ff}
+.entry summary>span:nth-child(2){text-align:right}
+.entry summary small{font-size:13px;color:#66627c;font-weight:500;display:block;margin:3px 0}
+.entryBody{padding:10px 16px}
+.entryBody div{display:flex;justify-content:space-between;padding:4px 0;gap:8px;font-size:14px}
+.entryBody span{color:#66627c}
+.entryBody button,#clearQuery,#pager button{color:#603aba;background:#f1ecfc;font-size:14px;padding:9px 13px}
+.entryBody button{width:100%;margin-top:8px}
+#privateApp .kind-buy{color:#6241b1}
+#privateApp .kind-sell{color:#24639a}
+#privateApp .kind-div{color:#05735b}
+#criteria{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;align-items:end;margin:18px 0 12px}
+#criteria label,#count,#pageIndex{color:#605878;font-size:14px}
+#criteria :is(input,select){display:block;min-width:0;max-width:100%;border-radius:10px;width:100%;padding:8px;font-size:15px;border:1px solid #ddd9ec;margin:4px 0 0;height:43px;background:white}
+#trades{display:grid;gap:7px;margin:12px 0}
+#trades .entry summary{padding:9px 16px}
+#pager{display:flex;align-items:center;justify-content:center;gap:15px;margin:16px 0}
+#pager button:disabled{opacity:.45;cursor:default}
+#logPanel>details summary,#strategies summary{cursor:pointer;padding:10px 0;color:#63429f;font-size:14px}
+#waiting{padding:20px;background:white;border-radius:14px}
+#privateApp #totals strong{font-size:18px}
+#privateApp .metrics strong{overflow-wrap:anywhere}
+#privateApp #coverageHint{font-size:13px}
+@media(max-width:900px){
+ #positions{grid-template-columns:1fr}
+ #criteria{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #privateApp .bar{gap:5px}
+ #privateApp #accountTools .quoteHead{width:100%}
+}
+@media(max-width:760px){
+ #privateApp .bar{flex-wrap:nowrap}
+ #privateApp .brand{font-size:17px;gap:6px;flex-shrink:0}
+ #privateApp #sync{font-size:12px;margin-right:0}
+ #privateApp #settings{min-width:36px;width:36px}
+ #shortcuts a{font-size:13px;padding:12px 8px;justify-content:center;gap:4px}
+ #privateApp #totals strong{font-size:15px}
+ #privateApp #totals{font-size:13px}
+ #privateApp .subnav button{min-height:40px;padding:4px 1px;font-size:13px}
+ .subnav{gap:2px;padding:4px;margin:10px 0 14px}
+ #privateApp #portfolio{gap:12px}
+ #privateApp #portfolio article{padding:14px}
+ #privateApp #accountTools{gap:6px}
+ #privateApp #accountTools .compact{font-size:13px;flex-wrap:nowrap}
+ #privateApp #firmFilter{font-size:13px;padding:7px}
+ #privateApp #moveFirm{font-size:12px}
+ #privateApp .entry summary{font-size:14px;gap:8px;padding:10px}
+ #privateApp .entry summary small{font-size:12px}
+ #privateApp .entry summary>span:nth-child(2){max-width:135px}
+ #privateApp .entryBody{padding:10px}
+ #privateApp #criteria{gap:8px}
+ #privateApp #criteria input,#privateApp #criteria select{font-size:14px;padding:6px}
+ #privateApp .heading h1{font-size:21px}
+ #privateApp #portfolio h2{font-size:16px}
+ #privateApp #tradeHead button{padding:6px;font-size:13px}
+ #privateApp #assetGrid b{font-size:15px}
+ #privateApp #accountFilter button{font-size:13px}
+ #privateApp main table tbody tr td{font-size:14px}
+ #privateApp #etfStats b{font-size:16px}
+ #privateApp .explain{font-size:13px}
+ #privateApp #lab article{padding:14px}
+}
+@media(max-width:360px){
+ #privateApp .brand svg{width:26px}
+ #privateApp .brand{font-size:16px}
+ #privateApp .subnav button{font-size:12px}
+ #shortcuts a span{display:none}
+ #privateApp #accountFilter button{padding:6px 3px}
+}
+
+
+/* Shared navigation and household dashboard */
+body{font-variant-numeric:tabular-nums;--muted:#62687c;--purple:#613bd0;background:#f5f6fa}
+:focus-visible{outline:3px solid #8461eb;outline-offset:3px}
+.subnav,#milestones,#shortcuts{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.subnav{display:flex;gap:3px;background:#e9ebf3;border-radius:15px;padding:4px;margin:0 0 18px}
+.subnav button{flex:1;min-height:42px;color:#595f75;border-radius:11px;white-space:nowrap}
+.subnav button[aria-pressed=true]{background:white;color:#5332bc;box-shadow:0 2px 6px #25244a15}
+#cashPlan{box-shadow:0 6px 28px #29254906}
+#outcome{background:linear-gradient(115deg,#30206e,#5b3dc1);min-height:246px;gap:24px}
+#ring>div{background:#382681}
+#outcome #flowCards{min-width:0;gap:13px}
+#outcome #flowCards div:first-child strong{font-size:clamp(24px,2.2vw,32px);letter-spacing:-1px}
+#outcome #flowCards div:first-child{border-bottom:1px solid #ffffff38;padding-bottom:12px}
+#outcome #flowCards strong{font-size:20px;margin-top:3px}
+#coverageHint{margin:0;text-align:center;background:#f3f1fc;color:#493780;border-radius:12px;padding:11px;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+#milestones{gap:6px;max-height:155px;overflow:auto}
+#cashPlan #milestones button{display:block;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;min-width:0;font-size:12px;color:#565c70;background:#f5f6fa;border:1px solid transparent;padding:7px 3px;font-weight:500}
+#milestones b{display:block;font-size:14px}
+#cashPlan #milestones button:is(:hover,[aria-pressed=true]){background:#f1ecff;border-color:#b7a3f6;color:#5026b2}
+#milestones button:focus-visible{outline-offset:-3px}
+#totals{margin:24px 0 12px;background:none;padding:0;gap:8px}
+#totals>div{padding:16px 18px;background:#f6f7fb;border-radius:14px}
+#totals strong{display:block;font-size:21px;color:#202237}
+#shortcuts{margin-bottom:18px}
+#shortcuts a{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:14px;padding:14px 18px;font-weight:bold;font-size:14px}
+#shortcuts a:hover{background:#f6f4ff;border-color:#cfc4f4}
+#shortcuts span{margin-left:auto;color:#757991;font-size:20px}
+#shortcuts svg{width:22px;height:22px;stroke:#6440d6;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#shortcuts a:nth-child(2) svg{stroke:#078477}
+#shortcuts a:last-child svg{stroke:#3265cb}
+#cashPlan summary{padding:15px 0;color:#454763}
+#cashPlan summary:hover{color:var(--purple)}
+@media(min-width:1001px){
+ #cashPlan{grid-template-rows:auto auto 1fr auto;column-gap:26px}
+ #cashPlan #coverageHint{align-self:end;margin-top:10px}
+ #outcome{align-self:stretch}
+}
+@media(max-width:1000px){
+ #coverageHint{margin-top:8px}
+ #outcome{min-height:0}
+}
+@media(max-width:760px){
+ .subnav button{padding:4px 0;font-size:13px}
+ #outcome{gap:14px}
+ #outcome #flowCards{gap:8px}
+ #outcome #flowCards strong{font-size:16px}
+ #outcome #flowCards div:first-child{padding-bottom:8px}
+ #outcome #flowCards div:first-child strong{font-size:21px}
+ #coverageHint{font-size:12px;padding:9px 4px}
+ #totals{display:block;background:#f6f7fb;padding:8px 12px;margin:16px 0 10px}
+ #totals>div{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 0}
+ #totals strong{margin:0;font-size:15px;text-align:right}
+ #shortcuts{gap:5px;margin-bottom:8px}
+ #shortcuts a{flex-direction:column;padding:12px 0;gap:5px;font-size:12px}
+ #shortcuts span{display:none}
+ #cashPlan #milestones button{font-size:11px;letter-spacing:-.55px}
+ #milestones b{font-size:13px}
+ #keys{margin:6px 0 10px}
+}
+@media(max-width:360px){
+ #outcome{gap:8px}
+ #outcome #flowCards div:first-child strong{font-size:18px}
+ #ring small{font-size:11px}
+ .subnav button{font-size:12px}
+}
+#privateApp #etfMini{padding:12px 16px;margin-bottom:12px}
+#etfMini summary{cursor:pointer;color:#5839a8;font-weight:600;font-size:14px}
+#etfMini[open] summary{margin-bottom:14px}
+#milestones{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));margin:10px 0}
+
+

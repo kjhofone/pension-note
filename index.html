@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>연금노트 · 우리 가족 은퇴 준비</title>
-<link rel="stylesheet" href="style.css?v=insights4"></head>
+<link rel="stylesheet" href="style.css?v=focus-timeline2"></head>
 <body>
 <form id="login">
 <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" fill="#7047de" rx="11"/><path d="M9 26V19M17 26V14M25 26V9" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="#ffda7b"/></svg>연금노트</div>
@@ -13,8 +13,10 @@
 <div hidden id="privateApp"><header><div class="wrap bar">
 <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" fill="#7047de" rx="11"/><path d="M9 26V19M17 26V14M25 26V9" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="#ffda7b"/></svg>연금노트</a>
 <nav aria-label="주 메뉴"><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>홈</a><a href="#etf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4m5 4V6m5 10V9"/></svg>자산</a><a href="#history"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h17v14H3zM3 6l14-3v3M21 11h-6v4h6z"/></svg>납입</a><a href="#simulation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-10m-7 0h7v7"/></svg>은퇴</a><a href="#more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>더보기</a></nav>
-<small id="sync" aria-live="polite"></small><button id="settings" aria-label="설정" title="설정 및 백업"><i data-i="gear"></i></button></div></header>
-<main class="wrap">
+<small id="sync" aria-live="polite"></small><button type="button" id="privacy" aria-pressed="false" aria-label="금액 숨기기" title="금액 숨기기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path id="slash" d="M3 3L21 21"/></svg></button><button id="settings" aria-label="설정" title="설정 및 백업"><i data-i="gear"></i></button></div></header>
+<div id="shield" class="wrap" hidden>
+<article><strong>••• 만 원</strong><h2>금액과 개인정보를 숨겼습니다</h2><p>가족 이름, 그래프, 거래 내역도 함께 가립니다.</p><button class="primary" id="reveal">다시 표시</button><p>화면 표시만 바뀌며 계정 잠금 기능은 아닙니다.</p></article></div>
+<main class="wrap" id="workspace">
 <div id="notice" role="alert">내 기록을 불러오는 중입니다.</div>
 <div id="overview">
 <div class="row"><h1>우리 가족 은퇴 준비</h1><button id="editHouse">생활비·물가 설정 ›</button></div>
@@ -23,6 +25,11 @@
 <select id="flowTax" aria-label="사적연금 과세 기준"><option value="gross">세전</option><option value="net">사적연금 세후</option></select>
 <select id="worth" aria-label="금액 기준"><option value="real">현재 가치</option><option value="nominal">미래 가치</option></select></div>
 <div id="homeSlot"></div>
+<div id="shortcuts">
+<a href="#etf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a9 9 0 1 0 11 11H10Z M14 2v8h8a9 9 0 0 0-8-8Z"/></svg>ETF 자산<span>›</span></a>
+<a href="#history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM3 7l14-4v4m4 5h-6v4h6"/></svg>납입 관리<span>›</span></a>
+<a href="#simulation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 18 7-8 4 4 7-9m-6 0h6v6"/></svg>은퇴 설계<span>›</span></a>
+</div>
 <div id="household">
 <div id="sharing"><span id="accessLabel"></span><button id="accessManager" hidden>가족 초대·관리</button></div><div id="profileBar"><div id="profiles" role="group" aria-label="관리할 가족 선택"></div><button id="newMember">＋ 가족 추가</button><button id="editMember" hidden>정보 수정</button></div>
 <details id="familyView" hidden><summary>가족 연금 한눈에 보기 <span id="familyCount"></span></summary>
@@ -30,6 +37,9 @@
 <div class="scroll" id="familyRows"></div><p id="familyNote" class="explain"></p></details></div>
 <div class="heading"><div><h1 id="title"></h1><p id="subtitle"></p></div><button class="primary" id="add"><span>＋</span> 납입 기록</button><button class="primary" id="buy" hidden>＋ 매수 기록</button></div>
 <article id="morePage" hidden><h2>설정과 데이터</h2><button id="openSettings">세액공제율 설정 · 가족 기록 백업 및 복원 ›</button><button id="openBudget">목표 생활비 · 물가상승률 설정 ›</button><p class="explain">위에서 프로필을 선택해 가족 정보를 관리하세요. 조회 전용 계정은 가족 전체 기록을 볼 수 있습니다. 공동 편집자는 모든 구성원의 기록을 수정하고 삭제할 수 있습니다.</p></article>
+<div class="subnav" id="assetTabs" role="group" aria-label="자산 메뉴" hidden><button data-panel="hold">보유</button><button data-panel="mix">비중</button><button data-panel="dividends">분배금</button><button data-panel="log">거래 내역</button></div>
+<div class="subnav" id="retireTabs" role="group" aria-label="은퇴 메뉴" hidden><button data-panel="forecast">전망</button><button data-panel="compare">시나리오</button><button data-panel="risk">위험</button><button data-panel="taxes">세금</button><button data-panel="goal">목표</button></div>
+<p id="waiting" role="status" hidden>시세 확인 후 계산합니다. 전망에서 평가액을 직접 설정할 수도 있습니다.</p>
 <div id="planBar" class="row"><span id="planText"></span><button id="editPlan">개인 연금 설정 ›</button></div>
 <section id="summary">
 <article class="hero"><h3>올해 납입액 <span id="percent"></span></h3><strong id="paid"></strong><p id="left"></p>
@@ -50,15 +60,16 @@
 <article class="green"><h3><i data-i="bag"></i>개인형 IRP</h3><strong id="irp"></strong><progress max="900" aria-label="합산 공제 한도 사용률" id="irpBar"></progress><p id="irpLeft"></p></article>
 </section>
 <div id="tax"><i data-i="receipt"></i><b>예상 세액공제</b><span id="credit"></span><small id="maximum"></small><button id="rate"></button></div>
-<article id="etfMini" hidden>
+<details id="etfMini" hidden><summary>전체 계좌 평가액과 설정</summary>
 <a href="#etf" id="noEtf">보유 ETF 등록하기 ›</a>
-<a href="#etf" id="assetGrid"></a>
+<div id="assetGrid"></div>
 <div id="assetActions"><small id="sourceText"></small><div><button id="assetRefresh">↻ 시세 갱신</button><button id="assetSetup">평가액 설정</button></div></div>
-</article>
+</details>
 <section id="portfolio" hidden>
-<article>
+<article id="accountTools">
 <div class="row quoteHead"><div id="accountFilter"><button data-a="-1">전체</button><button data-a="0">연금저축펀드</button><button data-a="1">IRP</button></div><div class="row"><small id="quoteTime"></small><button id="refresh">↻ 새로고침</button></div></div>
 <div class="row"><label class="compact">금융기관<select id="firmFilter"></select></label><button id="moveFirm" hidden>미지정 거래 분류 ›</button></div>
+</article><article id="heldPanel">
 <div id="etfStats"></div><p id="quoteWarn" role="status"></p>
 <div class="scroll" id="positions"></div>
 <p class="explain">네이버페이 증권 · 한국 시간 기준 조회 시각입니다. 화면을 보는 동안 약 1분마다 조회하며 시세는 지연될 수 있습니다. 장 종료 후에는 마지막 시세를 표시합니다. 평가 수익률은 남은 보유 원가 기준입니다. 총손익은 평가손익, 실현손익, 분배금의 합계이며 세금·수수료는 별도 계산하지 않습니다.</p>
@@ -68,11 +79,16 @@
 <p class="explain" id="scope"></p>
 <div id="composition"></div><div class="scroll" id="weights"></div>
 <p class="explain">선택 범위의 ETF 평가액 기준입니다. 현금은 제외하며 차액은 목표 평가액에서 현재 평가액을 뺀 값입니다. 계좌 간 자금 이동, 상품별 매매 제한, 비용은 반영하지 않습니다.</p></article>
-<article><div class="row"><h2>분배금 추이</h2><select id="divYear" aria-label="분배금 연도"></select></div>
+<article id="divPanel"><div class="row"><h2>분배금 추이</h2><select id="divYear" aria-label="분배금 연도"></select></div>
 <p id="divSum"></p><div id="months"></div><div id="yearTotals"></div></article>
-<article><div class="row" id="tradeHead"><h2>거래 내역</h2><button id="sell">＋ 매도 기록</button><button id="div">＋ 분배금 기록</button></div><p class="explain">계좌별 이동평균 원가로 실현손익을 계산합니다. 같은 날은 입력 순서로 처리합니다. 매도 대금과 분배금은 거래 잔액에 더해지며, 매수 시 재투자액을 입력하면 차감됩니다. 기존에 수동으로 반영한 거래는 중복 기록하지 마세요.  평가액은 대시보드와 수령 시뮬레이션에 자동 반영됩니다. 세액공제용 납입 기록은 별도로 입력하세요.</p><div class="scroll" id="trades"></div></article>
+<article id="logPanel"><div class="row" id="tradeHead"><h2>거래 내역</h2><button id="sell">＋ 매도 기록</button><button id="div">＋ 분배금 기록</button></div>
+<div id="criteria"><input type="search" id="query" placeholder="종목명 또는 코드" aria-label="거래 종목 검색" maxlength="80"><select id="kind" aria-label="거래 유형"><option value="">전체 거래</option><option value="buy">매수</option><option value="sell">매도</option><option value="div">분배금</option></select>
+<label>시작일<input type="date" id="since"></label><label>종료일<input type="date" id="until"></label></div>
+<div class="row"><span id="count" role="status"></span><button id="clearQuery">필터 초기화</button></div>
+<div id="trades"></div><div id="pager"><button id="prevPage">‹ 이전</button><span id="pageIndex"></span><button id="nextPage">다음 ›</button></div>
+<details><summary>거래 잔액과 손익 계산 기준</summary><p class="explain">계좌별 이동평균 원가로 실현손익을 계산합니다. 같은 날은 입력 순서로 처리합니다. 매도 대금과 분배금은 거래 잔액에 더해지며, 매수 시 재투자액을 입력하면 차감됩니다. 기존에 수동으로 반영한 거래는 중복 기록하지 마세요.  평가액은 대시보드와 수령 시뮬레이션에 자동 반영됩니다. 세액공제용 납입 기록은 별도로 입력하세요.</p></details></article>
 </section>
-<a id="retireLink" href="#simulation">개인 연금 전망과 수익률 비교 보기 →</a>
+
 <section id="model">
 <article class="plot">
 <div class="row"><h2>연금 자산 전망</h2><div id="switch"><button id="growth">적립기</button><button id="draw">수령기</button></div></div>
@@ -89,20 +105,20 @@
 <div class="row"><h2>수익률 시나리오</h2><label>비교 폭 <select id="spread"><option value="1">±1%p</option><option value="2" selected>±2%p</option><option value="3">±3%p</option><option value="5">±5%p</option></select></label></div>
 <p class="explain">선택한 사람의 적립기와 수령기 연 수익률을 함께 조정합니다. 개시 자산은 명목금액이며 월액은 수령 첫해 평균입니다.</p>
 <div class="scroll" id="comparison"></div>
-<details><summary>기준 시나리오 · 나이별 세금과 세후 월액 · 명목금액</summary><div class="scroll" id="taxYears"></div></details>
-<p class="explain">정기 사적연금 추정치입니다. 개인 연금 설정에서 입력한 미공제 원금을 먼저 차감합니다. 연 과세액 1,500만 원 이하는 만 70세 미만 5.5%, 70~79세 4.4%, 80세 이상 3.3%, 초과 시 과세액 전체에 분리과세 16.5%를 가정합니다(지방소득세 포함). 종합과세, 퇴직급여 이체분, 다른 연금계좌, 연금수령한도 초과분과 국민연금 세금은 반영하지 않아 실제 수령액과 다를 수 있습니다. <a target="_blank" rel="noopener" href="https://ems.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7889&amp;mi=6453">국세청 과세 안내 ↗</a></p>
 </article>
 <section id="lab" hidden>
-<article><h2>목표 월액에 필요한 추가 납입</h2>
+<article id="goalPanel"><h2>목표 월액에 필요한 추가 납입</h2>
 <p class="explain">선택한 사람의 세전 사적연금만 계산합니다. 목표는 수령 첫해 명목금액입니다.</p>
 <label class="compact">목표 월액 (만 원)<input type="number" min="0" max="100000" step="0.01" id="desired" placeholder="목표 입력"></label>
 <div class="insight" id="required" aria-live="polite"></div>
 <p class="explain">올해부터 매년 말 기존 계획에 더할 금액입니다. 월 환산액은 연 추가액을 12로 나눈 값이며 계좌 납입 한도는 적용하지 않습니다.</p></article>
-<article><h2>수익률 변동과 연금 지속 가능성</h2>
+<article id="riskPanel"><h2>수익률 변동과 연금 지속 가능성</h2>
 <label class="compact">연 변동성 <select id="sigma"><option>0</option><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select> %</label>
 <div id="riskResult" class="insight"></div>
 <p class="explain">적립기와 수령기의 설정 수익률을 평균으로 매년 독립적인 로그정규 수익 배율을 1,000회 모의 계산합니다. 같은 난수로 비교하며 연중에는 월 복리로 균등 적용합니다. 실제 확률이나 보장 금액이 아닙니다.</p></article>
-<article id="strategies"><h2>수령 기간별 세금 비교</h2>
+<article id="strategies"><h2>수령 기간별 세금 비교</h2><details><summary>기준 시나리오 · 나이별 세금과 세후 월액 · 명목금액</summary><div class="scroll" id="taxYears"></div></details>
+<details><summary>과세 가정과 제외 항목</summary><p class="explain">정기 사적연금 추정치입니다. 개인 연금 설정에서 입력한 미공제 원금을 먼저 차감합니다. 연 과세액 1,500만 원 이하는 만 70세 미만 5.5%, 70~79세 4.4%, 80세 이상 3.3%, 초과 시 과세액 전체에 분리과세 16.5%를 가정합니다(지방소득세 포함). 종합과세, 퇴직급여 이체분, 다른 연금계좌, 연금수령한도 초과분과 국민연금 세금은 반영하지 않아 실제 수령액과 다를 수 있습니다. <a target="_blank" rel="noopener" href="https://ems.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7889&amp;mi=6453">국세청 과세 안내 ↗</a></p></details>
+
 <p class="explain">같은 개시 자산을 기간별로 나눠 받는 경우입니다. 월액은 첫해, 총액은 전체 기간의 명목금액입니다. 선택한 기간을 강조합니다.</p>
 <div class="scroll" id="taxCompare"></div><p class="explain" id="limitNote"></p>
 <label class="compact">가정한 종합과세 실효세율 (%)<input id="effective" type="number" min="0" max="100" step="0.1" placeholder="지방세 포함"></label>
@@ -111,28 +127,29 @@
 </section>
 <div id="simSlot"></div>
 <article id="cashPlan">
-<div class="row"><h2>가족 연금 현금흐름</h2><select id="flowYear" aria-label="가족 연금 조회 연도"></select></div>
+<div class="row"><h2>우리 가족 예상 연금</h2><select id="flowYear" aria-label="가족 연금 조회 연도"></select></div>
 <p id="houseText"></p>
-<div id="outcome"><div id="ring"><div><small>은퇴 준비율</small><b id="ratio"></b></div></div><div id="flowCards" aria-live="polite"></div></div>
+<div id="outcome"><div id="ring"><div><small>생활비 충족률</small><b id="ratio"></b></div></div><div id="flowCards" aria-live="polite"></div></div>
 <p id="coverageHint"></p>
 <div id="trend">
 <div class="row"><b>연도별 월 연금</b><span id="units">단위 만 원</span></div>
 <div id="stacks"></div><div id="keys"></div>
+<div id="milestones" role="group" aria-label="주요 수령 연도로 이동"></div>
 </div>
 <div id="totals"></div>
 <details id="peopleDetail"><summary>선택 연도 가족별 수령액</summary><div class="scroll" id="flowPeople"></div></details>
 <details id="flowDetails"><summary>연도별 월 수령액과 부족액</summary><div class="scroll" id="flowList"></div></details>
-<details><summary>준비율과 금액 계산 기준</summary><p class="explain">은퇴 준비율은 선택한 연도에 가족 전체의 연금으로 목표 생활비를 충당하는 비율입니다. 소득이 목표보다 크면 100%를 넘을 수 있습니다. 근로소득 등은 제외합니다. 현재 가치는 사적연금 월액을 물가로 할인하며, 미래 가치는 생활비와 국민연금 입력액을 물가만큼 올립니다. 국민연금은 세금 차감 없이 계산합니다. 기본 연도는 가족 중 가장 먼저 연금을 받는 해입니다.</p></details>
+<details><summary>생활비 충족률 계산 기준</summary><p class="explain">생활비 충족률은 선택한 연도에 가족 전체의 연금으로 목표 생활비를 충당하는 비율입니다. 소득이 목표보다 크면 100%를 넘을 수 있습니다. 근로소득 등은 제외합니다. 현재 가치는 사적연금 월액을 물가로 할인하며, 미래 가치는 생활비와 국민연금 입력액을 물가만큼 올립니다. 국민연금은 세금 차감 없이 계산합니다. 기본 연도는 가족 중 가장 먼저 연금을 받는 해입니다.</p></details>
 </article>
 <section id="ledger"><article><div class="row"><h2>연도별 납입 내역</h2><button id="export">CSV 저장 ↓</button></div><div id="records"></div></article></section>
 <footer><button id="logout">로그아웃</button><details><summary>계산 기준과 유의사항</summary>
-<p>단위는 만 원입니다. 현재 나이부터 수령 직전 나이까지 매년 말 개인별 연간 목표액을 납입합니다. 첫해에는 올해 목표의 미납분만 추가합니다. 올해를 온전한 1년으로 보고 현재 평가액부터 연복리로 계산합니다. 보유 ETF가 있으면 두 계좌의 ETF 평가액과 입력한 예수금·기타 자산을 합산합니다. 이때 투자 원금은 거래 잔액 재투자를 제외한 ETF 매수금액과 기타 자산, 향후 납입액의 합계입니다. ETF 매수는 납입 기록에 포함되지 않으니 올해 납입액을 별도로 입력하세요. ETF가 없으면 납입 원금과 기존 수동 조정액을 사용합니다.</p>
-<p>수령 개시 후 추가 납입 없이 연 수익률을 월 복리로 환산해 매월 말 같은 금액을 인출하고 마지막에 잔액이 0원이 되는 가정입니다. 자산 그래프는 명목금액이며 자산 그래프에서 세금·수수료·세액공제 재투자는 제외합니다. 실제 수익은 달라질 수 있습니다. 일반적인 연금수령은 만 55세 이상, 가입 5년 경과 등의 요건이 있으며 개인별 수령한도와 과세는 반영하지 않습니다.</p>
+<p>연금 전망과 납입액은 만 원, ETF 거래와 평가액은 원 단위로 표시합니다. 현재 나이부터 수령 직전 나이까지 매년 말 개인별 연간 목표액을 납입합니다. 첫해에는 올해 목표의 미납분만 추가합니다. 올해를 온전한 1년으로 보고 현재 평가액부터 연복리로 계산합니다. 보유 ETF가 있으면 두 계좌의 ETF 평가액과 입력한 예수금·기타 자산을 합산합니다. 이때 투자 원금은 거래 잔액 재투자를 제외한 ETF 매수금액과 기타 자산, 향후 납입액의 합계입니다. ETF 매수는 납입 기록에 포함되지 않으니 올해 납입액을 별도로 입력하세요. ETF가 없으면 납입 원금과 기존 수동 조정액을 사용합니다.</p>
+<p>수령 개시 후 추가 납입 없이 연 수익률을 월 복리로 환산해 매월 말 같은 금액을 인출하고 마지막에 잔액이 0원이 되는 가정입니다. 자산 그래프는 명목금액이며 세금·수수료·세액공제 재투자는 제외합니다. 실제 수익은 달라질 수 있습니다. 일반적인 연금수령은 만 55세 이상, 가입 5년 경과 등의 요건이 있으며 개인별 수령한도와 과세는 반영하지 않습니다.</p>
 <p>본인 부담금 중 연금저축 최대 600만 원, IRP 포함 최대 900만 원에 선택한 공제율을 적용합니다. 다른 계좌와 특례는 제외하며 과거 기록에도 동일한 기준을 적용합니다. 실제 환급액은 결정세액 등에 따라 달라집니다.</p>
 <a href="https://d.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875" target="_blank" rel="noopener">국세청 세액공제 안내 ↗</a>　<a href="https://in.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7885&mi=6605" target="_blank" rel="noopener">연금수령 요건 ↗</a></details>
 <p>소유자와 승인된 가족이 전체 기록을 함께 관리합니다. 설정에서 데이터를 백업할 수 있습니다.</p></footer>
 </main>
 <dialog id="modal"><form id="form"><div class="row"><h2 id="dialogTitle"></h2><button type="button" id="close" aria-label="닫기">×</button></div><div id="fields"></div><button id="saveForm" class="primary">저장하기</button></form></dialog>
-</div><script src="config.js"></script><script src="app.js?v=insights4"></script></body></html>
+</div><script src="config.js"></script><script src="app.js?v=focus-timeline2"></script></body></html>
 
 
