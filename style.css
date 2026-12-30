@@ -205,7 +205,7 @@ nav a svg{display:none}
 .compact input,.compact select,#divYear{background:white;border:1px solid #ded9ec;color:#523795;border-radius:10px;font-size:15px;max-width:100%;width:auto;padding:10px;margin:0}
 .compact input{width:145px}
 #targets,#taxCompare b,#lab a{color:#673acb}
-.insight,#divSum,#yearTotals,#sumWeights{padding:14px 16px;background:#f3f0ff;color:#49328d;line-height:1.7;border-radius:14px;font-weight:bold;font-size:14px;overflow-wrap:anywhere}
+.insight,#divSum,#yearTotals,.sumWeights{padding:14px 16px;background:#f3f0ff;color:#49328d;line-height:1.7;border-radius:14px;font-weight:bold;font-size:14px;overflow-wrap:anywhere}
 #composition{display:flex;align-items:center;gap:24px;justify-content:center;flex-wrap:wrap;margin:18px 0}
 #composition p{margin:6px 0;overflow-wrap:anywhere}
 #composition i{display:inline-block;width:10px;height:10px;border-radius:4px;margin-right:8px}
@@ -558,7 +558,7 @@ html:has(#privateApp:not([hidden])){overscroll-behavior-y:contain}
  body :is(header,article,dialog,#login,#tax,.entry,.bar nav,#privateApp main table tr,#privateApp main table td,.donut b,#privateApp[data-page=simulation] #basis){background:var(--surface);border-color:var(--border);color:var(--ink)}
  body :is(input:not([type=range]),select,textarea,#login input,#criteria input,#criteria select,#accountTools select,#basis select,#cashPlan #flowYear,.compact select,.compact input,#divYear,#fields input,#fields select,#profileBar button,#settings,#shortcuts a){background:var(--raised);border-color:#484b65;color:var(--ink)}
  body :is(.subnav,#accountFilter,#switch,#etfStats,#assetGrid,#current,#months>div,#totals,#totals>div,#familyStats,th,.scroll th:first-child,#flowList th,#privateApp main table tr td:first-child,.entry[open] summary,.entry summary:hover,#cashPlan #milestones button,.skeleton){background:var(--raised);color:var(--ink);border-color:var(--border)}
- body :is(#planBar,#coverageHint,#privateApp #privacy,#profileBar #newMember,#cashPlan #milestones button[aria-pressed=true],#tradeHead button,.insight,#divSum,#sumWeights,#yearTotals,#clearQuery,#pager button,.entryBody button,.bar nav a.active,.subnav [aria-pressed=true],#switch .active,#accountFilter .chosen,#shortcuts a:hover,#comparison tbody tr:nth-child(2) td,#privateApp.viewer #accessLabel,#percent,#sliders output,h3 i,#tax i){background:var(--lavender);color:#ddcfff;border-color:#73659d}
+ body :is(#planBar,#coverageHint,#privateApp #privacy,#profileBar #newMember,#cashPlan #milestones button[aria-pressed=true],#tradeHead button,.insight,#divSum,.sumWeights,#yearTotals,#clearQuery,#pager button,.entryBody button,.bar nav a.active,.subnav [aria-pressed=true],#switch .active,#accountFilter .chosen,#shortcuts a:hover,#comparison tbody tr:nth-child(2) td,#privateApp.viewer #accessLabel,#percent,#sliders output,h3 i,#tax i){background:var(--lavender);color:#ddcfff;border-color:#73659d}
  body :is(#assetHeadline,.hero){background:linear-gradient(120deg,#352957,#202139);color:var(--ink);border-color:#494268}
  body :is(#homeAssets strong,#totals strong,.entry summary,#login #google,#familyStats strong,#assetGrid b,#assetValue,#balance,#credit,#privateApp #value,.hero strong,#privateApp #morePage button){color:var(--ink)}
  body :is(.explain,#houseText,#homeAssets>div,.axis,.ticks,.legend,#units,#keys,#basis,#sharing,#assetReturn,.entry summary small,.entryBody span,.compact,#privateApp #accountFilter button:not(.chosen),.subnav button:not([aria-pressed=true]),#privateApp main td:before,#privateApp #planText,#accessLabel,#quoteTime,#quoteWarn,#assetHint,#profit,#criteria label,#scope){color:var(--soft)}
@@ -914,6 +914,33 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
  #privateApp #plusError{color:#ffb3b3}
 }
 
+/* Retirement planning, date-aware returns and portfolio reports */
+#privateApp .wealth{display:block;min-width:0;max-width:100%;margin:18px 0 0;padding:18px;background:var(--panel,var(--surface));border-radius:18px;grid-column:1/-1;line-height:1.5}
+#privateApp :is(#wLife,#wSetup,#wReturns) .wealth{border-top:1px solid var(--linePlus);border-radius:0;padding:18px 0 0}
+#privateApp .wealth :is(h2,h3){display:block;margin:0 0 10px}
+#privateApp .wealth h3{margin-top:18px}
+#privateApp .wealth button{display:inline-flex;margin:6px 6px 0 0;max-width:100%}
+#privateApp .wealth .wline{display:flex;align-items:baseline;gap:4px 14px;justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:8px 0}
+#privateApp .wealth .wline b{margin-left:auto;color:var(--inkPlus);text-align:right;font-size:15px}
+#privateApp .wealth :is(details,summary){min-width:0;max-width:100%}
+#privateApp .wealth details{border-top:1px solid var(--linePlus);margin-top:12px}
+#privateApp .wealth .scroll{overflow:auto;max-height:400px}
+#privateApp #wCombined table{min-width:680px}
+#privateApp #wCombined :is(td,th){white-space:nowrap}
+#privateApp :is(#wAnnual,#wFunds,#wHome,#wLife,#wSetup,#wReturns){min-width:0;grid-column:1/-1}
+#privateApp #wYear{min-height:44px;margin-bottom:8px}
+#privateApp #ageNote{margin:12px 0}
+#privateApp #fields .plus label{display:block;margin:12px 0}
+#privateApp #fields .plus input:not([type=checkbox]){width:100%;min-width:0;max-width:100%}
+@media(max-width:760px){
+ #privateApp #wCombined .scroll table{display:table!important;table-layout:auto!important}
+ #privateApp #wCombined .scroll thead{display:table-header-group;position:static;width:auto;height:auto;clip:auto}
+ #privateApp #wCombined .scroll tbody{display:table-row-group}
+ #privateApp #wCombined .scroll tr{display:table-row}
+ #privateApp #wCombined .scroll :is(th,td){display:table-cell;padding:8px;font-size:13px}
+ #privateApp #wCombined .scroll td:before{display:none}
+}
+
 #annual{scroll-margin-top:84px}
 .rt{--violet:#7650df;--jade:#068874;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;min-width:0}
 #rtHome{margin:0 0 16px;padding:18px;border:1px solid #8970df35;border-radius:21px;background:linear-gradient(125deg,#9061ed0e,#0ac6ad0d)}
@@ -956,3 +983,8 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #login .brand .brand-name{width:108px}
 #login .brand .brand-icon{width:40px}
 @media(max-width:650px){.bar .brand-icon{width:30px}}
+#cashSummary{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0;font-size:15px;overflow-wrap:anywhere}
+#cashSummary b{color:var(--em)}
+#assetHeadline #cashNote{font-size:14px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+
+#weights h3,#fields h3:has(~ .sumWeights){font-size:16px;margin:24px 0 12px}

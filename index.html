@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>연금노트 · 우리 가족 은퇴 준비</title>
-<meta name="app-build" content="107">
+<meta name="app-build" content="112">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#5938CC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10121d" media="(prefers-color-scheme: dark)">
@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="연금노트">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=107">
 <link rel="icon" sizes="192x192" href="./icon-192.png?v=107" type="image/png">
-<script defer src="./pwa.js?v=107"></script>
-<link rel="stylesheet" href="style.css?v=107"></head>
+<script defer src="./pwa.js?v=112"></script>
+<link rel="stylesheet" href="style.css?v=112"></head>
 <body>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <form method="dialog" class="row"><img src="./icon-192.png?v=107" width="38" height="38" alt=""><h2 id="installTitle">연금노트 앱 설치</h2><button aria-label="닫기">×</button></form>
@@ -71,10 +71,10 @@
 <button data-plus="prefs">홈 구성 · 즐겨찾기 · 글자 크기</button>
 <button data-plus="alerts">납입 · 리밸런싱 알림 보기</button>
 <button data-plus="terms">연금 지표 설명</button></article>
-<article id="morePage" hidden><h2>설정과 데이터</h2><button hidden type="button" data-install aria-haspopup="dialog"><img src="./icon-192.png?v=107" width="26" height="26" alt="">연금노트 앱 설치<span aria-hidden="true">›</span></button><button id="openSettings">세액공제율 설정 · 가족 기록 백업 및 복원 ›</button><button id="openBudget">목표 생활비 · 물가상승률 설정 ›</button><p class="explain">위에서 프로필을 선택해 가족 정보를 관리하세요. 조회 전용 계정은 가족 전체 기록을 볼 수 있습니다. 공동 편집자는 모든 구성원의 기록을 수정하고 삭제할 수 있습니다.</p></article>
+<article id="morePage" hidden><h2>설정과 데이터</h2><button hidden type="button" data-install aria-haspopup="dialog"><img src="./icon-192.png?v=107" width="26" height="26" alt="">연금노트 앱 설치<span aria-hidden="true">›</span></button><button id="openSettings">세액공제율 설정 · 가족 기록 백업 및 복원 ›</button><button id="openBudget">목표 생활비 · 물가상승률 설정 ›</button><p class="explain">위에서 프로필을 선택해 가족 정보를 관리하세요. 조회 전용 계정은 지정한 범위의 기록만 볼 수 있습니다. 공동 편집자는 모든 구성원의 기록을 수정하고 삭제할 수 있습니다.</p></article>
 <article id="assetHeadline" hidden>
 <div class="row"><b id="assetScope"></b><button id="refresh" aria-label="ETF 시세 새로고침"><small id="quoteTime"></small> ↻</button></div>
-<strong id="assetValue"></strong><div id="assetReturn"></div><p id="assetChange"></p><p id="quoteWarn" role="status"></p>
+<strong id="assetValue"></strong><div id="cashSummary"></div><div id="assetReturn"></div><p id="cashNote" hidden></p><p id="assetChange"></p><p id="quoteWarn" role="status"></p>
 </article>
 <div class="subnav" id="assetTabs" role="group" aria-label="자산 메뉴" hidden><button data-panel="hold">보유</button><button data-panel="mix">비중</button><button data-panel="dividends">분배금</button><button data-panel="log">거래 내역</button></div>
 <div class="subnav" id="retireTabs" role="group" aria-label="은퇴 메뉴" hidden><button data-panel="forecast">전망</button><button data-panel="compare">시나리오</button><button data-panel="risk">위험</button><button data-panel="taxes">세금</button><button data-panel="goal">목표</button><button data-panel="family">가족 진단</button></div>
@@ -171,7 +171,7 @@
 <div class="row quoteHead"><div id="accountFilter"><button data-a="-1">전체</button><button data-a="0">연금저축펀드</button><button data-a="1">IRP</button></div></div>
 <details id="firmTools"><summary id="firmLabel">금융기관 필터</summary><div class="row"><label class="compact">금융기관<select id="firmFilter"></select></label><button id="moveFirm" hidden>미지정 거래 분류 ›</button></div>
 </details></article><article id="heldPanel">
-<details class="info"><summary>손익과 거래 잔액 상세</summary><div id="etfStats"></div></details>
+<details class="info"><summary>손익과 예수금 상세</summary><div id="etfStats"></div></details>
 <div class="scroll" id="positions"></div>
 <details class="info"><summary>시세와 손익 계산 기준</summary><p class="explain">네이버페이 증권 · 한국 시간 기준 조회 시각입니다. 화면을 보는 동안 약 1분마다 조회하며 시세는 지연될 수 있습니다. 장 종료 후에는 마지막 시세를 표시합니다. 평가 수익률은 남은 보유 원가 기준입니다. 총손익은 평가손익, 실현손익, 분배금의 합계이며 세금·수수료는 별도 계산하지 않습니다.</p></details>
 </article>
@@ -179,8 +179,8 @@
 <article id="portfolioAnalysis">
 <div class="row"><h2>ETF 비중과 리밸런싱</h2><button id="targets">목표 설정 ›</button></div>
 <p class="explain" id="scope"></p>
-<div id="composition"></div><div class="scroll" id="weights"></div>
-<details class="info"><summary>비중 계산 기준</summary><p class="explain">선택 범위의 ETF 평가액 기준입니다. 현금은 제외하며 차액은 목표 평가액에서 현재 평가액을 뺀 값입니다. 계좌 간 자금 이동, 상품별 매매 제한, 비용은 반영하지 않습니다.</p></details></article>
+<div id="composition"></div><div id="weights"></div>
+<details class="info"><summary>비중 계산 기준</summary><p class="explain">원형 차트는 선택 범위 전체를 보여 줍니다. 표의 비중과 조정 금액은 계좌별 ETF 평가액을 기준으로 계산합니다. 현금은 제외하며 차액은 목표 평가액에서 현재 평가액을 뺀 값입니다. 계좌 간 자금 이동, 상품별 매매 제한, 비용은 반영하지 않습니다.</p></details></article>
 <article id="divPanel"><div class="row"><h2>분배금 추이</h2><select id="divYear" aria-label="분배금 연도"></select></div>
 <p id="divSum"></p><div id="months"></div><div id="yearTotals"></div></article>
 <article id="logPanel"><div class="row" id="tradeHead"><h2>거래 내역</h2><button id="sell">＋ 매도 기록</button><button id="div">＋ 분배금 기록</button></div>
@@ -188,7 +188,7 @@
 <label>시작일<input type="date" id="since"></label><label>종료일<input type="date" id="until"></label></div>
 <div class="row"><span id="count" role="status"></span><button id="clearQuery">필터 초기화</button></div>
 <div id="trades"></div><div id="pager"><button id="prevPage">‹ 이전</button><span id="pageIndex"></span><button id="nextPage">다음 ›</button></div>
-<details><summary>거래 잔액과 손익 계산 기준</summary><p class="explain">계좌별 이동평균 원가로 실현손익을 계산합니다. 같은 날은 입력 순서로 처리합니다. 매도 대금과 분배금은 거래 잔액에 더해지며, 매수 시 재투자액을 입력하면 차감됩니다. 기존에 수동으로 반영한 거래는 중복 기록하지 마세요.  평가액은 대시보드와 수령 시뮬레이션에 자동 반영됩니다. 세액공제용 납입 기록은 별도로 입력하세요.</p></details></article>
+<details><summary>예수금과 손익 계산 기준</summary><p class="explain">계좌별 이동평균 원가로 실현손익을 계산합니다. 같은 날은 입력 순서로 처리합니다. 금융기관과 계좌별로 누적 납입액에서 매수금액을 빼고 매도대금과 분배금을 더합니다. 재투자액은 따로 차감하지 않습니다. 매수 시 부족한 금액은 기존 자금으로 간주합니다. 미지정 기관은 별개로 계산합니다.  평가액은 대시보드와 수령 시뮬레이션에 자동 반영됩니다. 세액공제용 납입 기록은 별도로 입력하세요.</p></details></article>
 </section>
 
 <section id="model">
@@ -250,7 +250,7 @@
 </article>
 <section id="ledger"><article><div class="row"><h2>연도별 납입 내역</h2><button id="export">CSV 저장 ↓</button></div><div id="records"></div></article></section>
 <footer><button id="logout">로그아웃</button><details><summary>계산 기준과 유의사항</summary>
-<p>납입액 입력은 만 원, ETF 거래 내역은 원 단위입니다. 현재 나이부터 수령 직전 나이까지 매년 말 개인별 연간 목표액을 납입합니다. 첫해에는 올해 목표의 미납분만 추가합니다. 올해를 온전한 1년으로 보고 현재 평가액부터 연복리로 계산합니다. 보유 ETF가 있으면 두 계좌의 ETF 평가액과 입력한 예수금·기타 자산을 합산합니다. 이때 투자 원금은 거래 잔액 재투자를 제외한 ETF 매수금액과 기타 자산, 향후 납입액의 합계입니다. ETF 매수는 납입 기록에 포함되지 않으니 올해 납입액을 별도로 입력하세요. ETF가 없으면 납입 원금과 기존 수동 조정액을 사용합니다.</p>
+<p>납입액 입력은 만 원, ETF 거래 내역은 원 단위입니다. 현재 나이부터 수령 직전 나이까지 매년 말 개인별 연간 목표액을 납입합니다. 첫해에는 올해 목표의 미납분만 추가합니다. 올해를 온전한 1년으로 보고 현재 평가액부터 연복리로 계산합니다. ETF 자동 평가에서는 두 계좌의 ETF 평가액, 자동 계산한 예수금, 별도 기타 자산을 합산합니다. 투자 원금은 누적 납입액과 미기록 매수 자금, 기타 자산, 향후 납입액의 합계입니다. 매수는 납입으로 기록되지 않습니다. ETF가 없으면 납입 원금과 기존 수동 조정액을 사용합니다.</p>
 <p>수령 개시 후 추가 납입 없이 연 수익률을 월 복리로 환산해 매월 말 같은 금액을 인출하고 마지막에 잔액이 0원이 되는 가정입니다. 자산 그래프는 명목금액이며 세금·수수료·세액공제 재투자는 제외합니다. 실제 수익은 달라질 수 있습니다. 일반적인 연금수령은 만 55세 이상, 가입 5년 경과 등의 요건이 있으며 개인별 수령한도와 과세는 반영하지 않습니다.</p>
 <p>본인 부담금 중 연금저축 최대 600만 원, IRP 포함 최대 900만 원에 선택한 공제율을 적용합니다. 다른 계좌와 특례는 제외하며 과거 기록에도 동일한 기준을 적용합니다. 실제 환급액은 결정세액 등에 따라 달라집니다.</p>
 <a href="https://d.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875" target="_blank" rel="noopener">국세청 세액공제 안내 ↗</a>　<a href="https://in.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7885&mi=6605" target="_blank" rel="noopener">연금수령 요건 ↗</a></details>
@@ -266,6 +266,6 @@
 <button type="button" class="primary" id="applyUpdate" hidden>지금 업데이트</button>
 </div>
 </dialog>
-<script src="config.js?v=107"></script><script src="app.js?v=107"></script></body></html>
+<script src="config.js?v=112"></script><script src="app.js?v=112"></script></body></html>
 
 
