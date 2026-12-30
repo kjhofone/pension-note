@@ -696,3 +696,45 @@ html:has(#privateApp:not([hidden])){overscroll-behavior-y:contain}
 }
 
 #installGuide ol,#installGuide li{color:var(--ink,#29253d)}
+
+#annual{min-width:0;max-width:100%;margin:16px 0;grid-column:1/-1}
+#annual p,#annual small{line-height:1.6;font-size:13px;word-break:keep-all}
+#annual h3{margin:14px 0 6px;word-break:keep-all}
+#annualMode{margin-top:12px;width:100%;height:44px;font-size:15px}
+#annualParams:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:#7853ef0d;padding:12px;border-radius:14px}
+#annualParams label{font-size:13px;display:block;min-width:0}
+#annualParams input{display:block;width:100%;min-width:0;font-size:16px;height:42px;margin-top:4px;padding:6px}
+#annualParams small{grid-column:1/-1}
+#annualGrid{overflow:auto;max-height:65vh;font-variant-numeric:tabular-nums;isolation:isolate}
+#annualGrid table{display:table!important;width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap}
+#annualGrid thead{display:table-header-group!important}
+#annualGrid tbody{display:table-row-group!important}
+#annualGrid tr{display:table-row!important}
+#annualGrid :is(th,td){display:table-cell!important;text-align:right!important;padding:8px;font-size:14px;width:auto;min-width:0;border:0;border-bottom:1px solid #8883;background:transparent;color:inherit}
+#annualGrid td:before{display:none!important}
+#annualGrid th{position:sticky;left:0;z-index:1;background:#f4f4fc}
+#annualGrid thead th{top:0;left:auto;z-index:2}
+#annualGrid thead th:first-child{left:0;z-index:3}
+#annualGrid small{display:block;font-weight:400;font-size:11px}
+#annualGrid .presentYear td{background:#8052ef18;font-weight:700}
+#annualGrid td:first-of-type{min-width:112px;font-weight:650}
+.yearBars i,.yearKey:before{display:block;background:#8962ec;height:4px;border-radius:4px;margin-top:3px}
+.yearKey:before{content:'';width:10px;height:10px;display:inline-block;margin-right:4px}
+.yearBars i+i,.yearKey+.yearKey:before{background:#10ab99}
+#annualEdit{margin-top:12px}
+@media(prefers-color-scheme:dark){#annualGrid th{background:#26243a}}
+@media(min-width:960px){#annualParams:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr))}}
+#privateApp #annualGrid table{table-layout:auto!important;min-width:830px!important}
+#privateApp #annualGrid :is(td,th){white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;max-width:none!important}
+#privateApp #annualGrid th:first-child{min-width:58px}
+#annualParams input{border:1px solid #9791b570;border-radius:9px;background:#fff9;color:inherit}
+#annual p{margin:10px 0}
+#annualParams input::placeholder{color:inherit;opacity:.7}
+@media(prefers-color-scheme:dark){#annualParams input{background:#171929}}
+#privateApp #annualGrid thead{position:static;clip-path:none;overflow:visible;width:auto;height:auto}
+#privateApp #annualGrid tbody{width:auto}
+#privateApp #annualGrid tr{overflow:visible}
+@media(max-width:600px){
+ #privateApp #annualGrid :is(th,td){font-size:13px;padding:6px}
+ #privateApp #annualGrid table{min-width:740px!important}
+}
