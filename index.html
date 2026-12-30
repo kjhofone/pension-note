@@ -12,11 +12,11 @@
 <button id="restart" type="button" hidden>다른 이메일 입력 또는 재시도</button><p role="status" id="message">연결 확인 중…</p><p>이 기기에 로그인 상태가 유지됩니다. 공용 기기에서는 사용 후 로그아웃하세요.</p></form>
 <div hidden id="privateApp"><header><div class="wrap bar">
 <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" fill="#7047de" rx="11"/><path d="M9 26V19M17 26V14M25 26V9" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="#ffda7b"/></svg>연금노트</a>
-<nav><a href="#home">대시보드</a><a href="#history">납입 관리</a><a href="#simulation">수령 시뮬레이션</a></nav>
+<nav><a href="#home">대시보드</a><a href="#etf">보유 ETF</a><a href="#history">납입 관리</a><a href="#simulation">수령 시뮬레이션</a></nav>
 <small id="sync" aria-live="polite"></small><button id="settings" aria-label="설정" title="설정 및 백업"><i data-i="gear"></i></button></div></header>
 <main class="wrap">
 <div id="notice" role="alert">내 기록을 불러오는 중입니다.</div>
-<div class="heading"><div><h1 id="title"></h1><p id="subtitle"></p></div><button class="primary" id="add"><span>＋</span> 납입 기록</button></div>
+<div class="heading"><div><h1 id="title"></h1><p id="subtitle"></p></div><button class="primary" id="add"><span>＋</span> 납입 기록</button><button class="primary" id="buy" hidden>＋ 매수 기록</button></div>
 <section id="summary">
 <article class="hero"><h3>올해 납입액 <span id="percent"></span></h3><strong id="paid"></strong><p id="left"></p>
 <svg class="art" viewBox="0 0 160 132" aria-hidden="true">
@@ -36,6 +36,16 @@
 <article class="green"><h3><i data-i="bag"></i>개인형 IRP</h3><strong id="irp"></strong><progress max="300" id="irpBar"></progress><p id="irpLeft"></p></article>
 </section>
 <div id="tax"><i data-i="receipt"></i><b>예상 세액공제</b><span id="credit"></span><small id="maximum"></small><button id="rate"></button></div>
+<a id="etfMini" href="#etf" hidden></a>
+<section id="portfolio" hidden>
+<article>
+<div class="row quoteHead"><div id="accountFilter"><button data-a="-1">전체</button><button data-a="0">연금저축펀드</button><button data-a="1">IRP</button></div><div class="row"><small id="quoteTime"></small><button id="refresh">↻ 새로고침</button></div></div>
+<div id="etfStats"></div><p id="quoteWarn" role="status"></p>
+<div class="scroll" id="positions"></div>
+<p class="explain">네이버페이 증권 · 한국 시간 기준 조회 시각입니다. 화면을 보는 동안 약 1분마다 조회하며 시세는 지연될 수 있습니다. 장 종료 후에는 마지막 시세를 표시합니다. 수익률은 평균 매수가 기준으로 분배금·세금·수수료를 제외합니다.</p>
+</article>
+<article><h2>매수 내역</h2><p class="explain">보유 중인 수량만 기록하세요. 매도한 경우 해당 매수 기록에서 수량을 수정하세요. 납입액과 수령 시뮬레이션의 현재 평가액은 별도로 관리합니다.</p><div class="scroll" id="trades"></div></article>
+</section>
 <section id="model">
 <article class="plot">
 <div class="row"><h2>연금 자산 전망</h2><div id="switch"><button id="growth">적립기</button><button id="draw">수령기</button></div></div>
