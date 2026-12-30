@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>연금노트 · 내 연금 대시보드</title>
-<link rel="stylesheet" href="style.css?v=etf4"></head>
+<link rel="stylesheet" href="style.css?v=family1"></head>
 <body>
 <form id="login">
 <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" fill="#7047de" rx="11"/><path d="M9 26V19M17 26V14M25 26V9" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="#ffda7b"/></svg>연금노트</div>
@@ -16,6 +16,11 @@
 <small id="sync" aria-live="polite"></small><button id="settings" aria-label="설정" title="설정 및 백업"><i data-i="gear"></i></button></div></header>
 <main class="wrap">
 <div id="notice" role="alert">내 기록을 불러오는 중입니다.</div>
+<div id="household">
+<div id="profileBar"><div id="profiles" role="group" aria-label="관리할 가족 선택"></div><button id="newMember">＋ 가족 추가</button><button id="editMember" hidden>정보 수정</button></div>
+<details id="familyView" hidden><summary>가족 연금 한눈에 보기 <span id="familyCount"></span></summary>
+<div id="familyStats"><div>현재 자산 합계<strong id="familyAssets"></strong></div><div>올해 납입 합계<strong id="familyPaid"></strong></div><div>예상 세액공제 합계<strong id="familyCredit"></strong></div></div>
+<div class="scroll" id="familyRows"></div><p id="familyNote" class="explain"></p></details></div>
 <div class="heading"><div><h1 id="title"></h1><p id="subtitle"></p></div><button class="primary" id="add"><span>＋</span> 납입 기록</button><button class="primary" id="buy" hidden>＋ 매수 기록</button></div>
 <section id="summary">
 <article class="hero"><h3>올해 납입액 <span id="percent"></span></h3><strong id="paid"></strong><p id="left"></p>
@@ -71,6 +76,6 @@
 <p>내 계정에 비공개로 저장됩니다. 다른 기기의 변경사항은 새로고침하면 반영됩니다. 설정에서 데이터를 백업할 수 있습니다.</p></footer>
 </main>
 <dialog id="modal"><form id="form"><div class="row"><h2 id="dialogTitle"></h2><button type="button" id="close" aria-label="닫기">×</button></div><div id="fields"></div><button class="primary">저장하기</button></form></dialog>
-</div><script src="config.js"></script><script src="app.js?v=etf4"></script></body></html>
+</div><script src="config.js"></script><script src="app.js?v=family1"></script></body></html>
 
 

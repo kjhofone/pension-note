@@ -33,3 +33,19 @@
 #assetActions button{font-size:14px}#assetActions small{font-size:13px}
 #assetHint{font-size:13px}#current{flex-wrap:wrap}
 @media(max-width:850px){#assetGrid{grid-template-columns:1fr 1fr}#etfMini{padding:15px}#assetGrid span{display:block}}
+#household{margin-top:22px}
+#profileBar,#profiles{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#profileBar button{font-size:14px;padding:7px 15px;border-radius:22px;color:#655d78;border:1px solid #dedeea;background:white;overflow-wrap:anywhere}
+#profileBar button:hover,#profileBar #newMember{background:#f0ecff;color:#6136c8;border-color:#e3dafb}
+#profileBar [aria-pressed=true]{background:var(--purple);color:white;border-color:var(--purple)}
+#profileBar #editMember{border:none;background:transparent;text-decoration:underline;text-underline-offset:4px}
+#familyView{background:white;border-radius:16px;border:1px solid var(--border);padding:14px 20px;margin:14px 0 0;min-width:0}
+#familyView summary{cursor:pointer;font-weight:700;color:#44326e}
+#familyCount{color:var(--purple);margin-left:5px}
+#familyStats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;background:#f7f5ff;padding:18px;margin:16px 0;border-radius:12px;color:#67607a;font-size:14px}
+#familyStats strong{display:block;font-size:20px;color:#2f2456;overflow-wrap:anywhere}
+#familyRows button{color:var(--purple)}
+#familyRows{overflow:auto}
+#removeMember{color:#b52c42}
+#dialogTitle{overflow-wrap:anywhere}
+@media(max-width:680px){#familyView{padding:12px}#familyStats{grid-template-columns:1fr;padding:12px;gap:8px}#familyStats div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}#familyStats strong{font-size:15px}#profileBar button{padding:6px 10px;font-size:13px}}
