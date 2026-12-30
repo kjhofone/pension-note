@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>연금노트 · 우리 가족 은퇴 준비</title>
-<meta name="app-build" content="112">
+<meta name="app-build" content="114">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#5938CC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10121d" media="(prefers-color-scheme: dark)">
@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="연금노트">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=107">
 <link rel="icon" sizes="192x192" href="./icon-192.png?v=107" type="image/png">
-<script defer src="./pwa.js?v=112"></script>
-<link rel="stylesheet" href="style.css?v=112"></head>
+<script defer src="./pwa.js?v=114"></script>
+<link rel="stylesheet" href="style.css?v=114"></head>
 <body>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <form method="dialog" class="row"><img src="./icon-192.png?v=107" width="38" height="38" alt=""><h2 id="installTitle">연금노트 앱 설치</h2><button aria-label="닫기">×</button></form>
@@ -71,7 +71,7 @@
 <button data-plus="prefs">홈 구성 · 즐겨찾기 · 글자 크기</button>
 <button data-plus="alerts">납입 · 리밸런싱 알림 보기</button>
 <button data-plus="terms">연금 지표 설명</button></article>
-<article id="morePage" hidden><h2>설정과 데이터</h2><button hidden type="button" data-install aria-haspopup="dialog"><img src="./icon-192.png?v=107" width="26" height="26" alt="">연금노트 앱 설치<span aria-hidden="true">›</span></button><button id="openSettings">세액공제율 설정 · 가족 기록 백업 및 복원 ›</button><button id="openBudget">목표 생활비 · 물가상승률 설정 ›</button><p class="explain">위에서 프로필을 선택해 가족 정보를 관리하세요. 조회 전용 계정은 지정한 범위의 기록만 볼 수 있습니다. 공동 편집자는 모든 구성원의 기록을 수정하고 삭제할 수 있습니다.</p></article>
+<article id="morePage" hidden><h2>설정과 데이터</h2><button hidden type="button" data-install aria-haspopup="dialog"><img src="./icon-192.png?v=107" width="26" height="26" alt="">연금노트 앱 설치<span aria-hidden="true">›</span></button><button class="writePlus" id="defaultBanks">기본 금융기관 설정 ›</button><button id="openSettings">세액공제율 설정 · 가족 기록 백업 및 복원 ›</button><button id="openBudget">목표 생활비 · 물가상승률 설정 ›</button><p class="explain">위에서 프로필을 선택해 가족 정보를 관리하세요. 조회 전용 계정은 지정한 범위의 기록만 볼 수 있습니다. 공동 편집자는 모든 구성원의 기록을 수정하고 삭제할 수 있습니다.</p></article>
 <article id="assetHeadline" hidden>
 <div class="row"><b id="assetScope"></b><button id="refresh" aria-label="ETF 시세 새로고침"><small id="quoteTime"></small> ↻</button></div>
 <strong id="assetValue"></strong><div id="cashSummary"></div><div id="assetReturn"></div><p id="cashNote" hidden></p><p id="assetChange"></p><p id="quoteWarn" role="status"></p>
@@ -266,6 +266,6 @@
 <button type="button" class="primary" id="applyUpdate" hidden>지금 업데이트</button>
 </div>
 </dialog>
-<script src="config.js?v=112"></script><script src="app.js?v=112"></script></body></html>
+<script src="config.js?v=114"></script><script src="app.js?v=114"></script></body></html>
 
 

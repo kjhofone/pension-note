@@ -988,3 +988,7 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #assetHeadline #cashNote{font-size:14px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 
 #weights h3,#fields h3:has(~ .sumWeights){font-size:16px;margin:24px 0 12px}
+
+#fields .bankPanel{margin:10px 0;border:0}
+#fields .bankPanel summary{cursor:pointer;color:var(--em);font-size:15px;line-height:1.5;padding:11px 0;overflow-wrap:anywhere}
+#privateApp.viewer #defaultBanks{display:none!important}
