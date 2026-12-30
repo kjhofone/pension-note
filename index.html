@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>연금노트 · 내 연금 대시보드</title>
-<link rel="stylesheet" href="style.css?v=invite1"></head>
+<link rel="stylesheet" href="style.css?v=plan1"></head>
 <body>
 <form id="login">
 <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" fill="#7047de" rx="11"/><path d="M9 26V19M17 26V14M25 26V9" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="#ffda7b"/></svg>연금노트</div>
@@ -22,6 +22,7 @@
 <div id="familyStats"><div>현재 자산 합계<strong id="familyAssets"></strong></div><div>올해 납입 합계<strong id="familyPaid"></strong></div><div>예상 세액공제 합계<strong id="familyCredit"></strong></div></div>
 <div class="scroll" id="familyRows"></div><p id="familyNote" class="explain"></p></details></div>
 <div class="heading"><div><h1 id="title"></h1><p id="subtitle"></p></div><button class="primary" id="add"><span>＋</span> 납입 기록</button><button class="primary" id="buy" hidden>＋ 매수 기록</button></div>
+<div id="planBar" class="row"><span id="planText"></span><button id="editPlan">개인 연금 설정 ›</button></div>
 <section id="summary">
 <article class="hero"><h3>올해 납입액 <span id="percent"></span></h3><strong id="paid"></strong><p id="left"></p>
 <svg class="art" viewBox="0 0 160 132" aria-hidden="true">
@@ -37,8 +38,8 @@
 <g transform="translate(48 86) rotate(-15)"><circle r="31" cx="5" fill="#ef9c26"/><circle r="31" fill="#ffdc6d" stroke="#fff4bd" stroke-width="2"/><circle r="24" fill="#ffbc37" stroke="#fba527" stroke-width="2"/><path d="M-14 -10L-7 11 0 -8 7 11 14 -10M-17 0H17" fill="none" stroke="#fff2bd" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
 <path fill="#9168ed" d="M38 16q0 11 10 11-10 0-10 11 0-11-10-11 10 0 10-11M148 40q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7"/></svg>
 <progress id="totalBar" max="900"></progress></article>
-<article><h3><i data-i="wallet"></i>연금저축펀드</h3><strong id="fund"></strong><progress max="600" id="fundBar"></progress><p id="fundLeft"></p></article>
-<article class="green"><h3><i data-i="bag"></i>개인형 IRP</h3><strong id="irp"></strong><progress max="300" id="irpBar"></progress><p id="irpLeft"></p></article>
+<article><h3><i data-i="wallet"></i>연금저축펀드</h3><strong id="fund"></strong><progress max="600" aria-label="연금저축 공제 한도 사용률" id="fundBar"></progress><p id="fundLeft"></p></article>
+<article class="green"><h3><i data-i="bag"></i>개인형 IRP</h3><strong id="irp"></strong><progress max="900" aria-label="합산 공제 한도 사용률" id="irpBar"></progress><p id="irpLeft"></p></article>
 </section>
 <div id="tax"><i data-i="receipt"></i><b>예상 세액공제</b><span id="credit"></span><small id="maximum"></small><button id="rate"></button></div>
 <article id="etfMini" hidden>
@@ -58,8 +59,8 @@
 <section id="model">
 <article class="plot">
 <div class="row"><h2>연금 자산 전망</h2><div id="switch"><button id="growth">적립기</button><button id="draw">수령기</button></div></div>
-<div class="metrics"><div><p id="balanceLabel"></p><strong id="balance"></strong></div><div><p>예상 월 수령액 · 세전</p><strong id="payment"></strong></div></div>
-<p id="profit"></p><div id="chart" tabindex="0" aria-label="연도별 전망 그래프. 방향키로 탐색"><svg id="graph"></svg><aside hidden id="tip"></aside></div>
+<div class="metrics"><div><p id="balanceLabel"></p><strong id="balance"></strong></div><div><p>사적연금 월액 · 세전</p><strong id="payment"></strong></div></div>
+<p id="realPayment"></p><p id="profit"></p><div id="chart" tabindex="0" aria-label="연도별 전망 그래프. 방향키로 탐색"><svg id="graph"></svg><aside hidden id="tip"></aside></div>
 <div class="legend" id="chartLegend"><span id="series"></span><span id="base"></span></div>
 <details id="detailView"><summary>연도별 상세 전망</summary><div id="projection"></div></details>
 </article>
@@ -67,15 +68,22 @@
 <div id="sliders"></div>
 <button id="current"><span id="modeLabel">현재 평가액</span> <b id="value"></b> ›</button><p id="assetHint" class="explain"></p></article>
 </section>
+<article id="cashPlan">
+<div class="row"><h2>가족 연금 현금흐름</h2><button id="editHouse">생활비·물가 설정 ›</button></div>
+<div class="row"><p id="houseText"></p><select id="flowYear" aria-label="가족 연금 조회 연도"></select></div>
+<div id="flowCards"></div><div class="scroll" id="flowPeople"></div>
+<details id="flowDetails"><summary>연도별 월 수령액과 부족액</summary><div class="scroll" id="flowList"></div></details>
+<p class="explain">등록된 가족 전체 기준입니다. 사적연금은 매년 물가상승률로 할인하고 국민연금은 개시 나이부터 현재 구매력이 유지된다고 가정합니다. 개시 연도부터 1년 단위로 계산합니다. 부족액은 목표 생활비에서 세전 연금 합계를 뺀 금액으로, 다른 소득은 제외합니다.</p>
+</article>
 <section id="ledger"><article><div class="row"><h2>연도별 납입 내역</h2><button id="export">CSV 저장 ↓</button></div><div id="records"></div></article></section>
 <footer><button id="logout">로그아웃</button><details><summary>계산 기준과 유의사항</summary>
-<p>단위는 만 원입니다. 현재 나이부터 수령 직전 나이까지 매년 말 연금저축 600만 원과 IRP 300만 원을 납입합니다. 첫해에는 올해 목표의 미납분만 추가합니다. 올해를 온전한 1년으로 보고 현재 평가액부터 연복리로 계산합니다. 보유 ETF가 있으면 두 계좌의 ETF 평가액과 입력한 예수금·기타 자산을 합산합니다. 이때 투자 원금은 ETF 매수금액과 기타 자산, 향후 납입액의 합계입니다. ETF 매수는 납입 기록에 포함되지 않으니 올해 납입액을 별도로 입력하세요. ETF가 없으면 납입 원금과 기존 수동 조정액을 사용합니다.</p>
-<p>수령 개시 후 추가 납입 없이 연 수익률을 월 복리로 환산해 매월 말 같은 금액을 인출하고 마지막에 잔액이 0원이 되는 가정입니다. 세금·수수료·물가·세액공제 재투자는 제외합니다. 실제 수익은 달라질 수 있습니다. 일반적인 연금수령은 만 55세 이상, 가입 5년 경과 등의 요건이 있으며 개인별 수령한도와 과세는 반영하지 않습니다.</p>
+<p>단위는 만 원입니다. 현재 나이부터 수령 직전 나이까지 매년 말 개인별 연간 목표액을 납입합니다. 첫해에는 올해 목표의 미납분만 추가합니다. 올해를 온전한 1년으로 보고 현재 평가액부터 연복리로 계산합니다. 보유 ETF가 있으면 두 계좌의 ETF 평가액과 입력한 예수금·기타 자산을 합산합니다. 이때 투자 원금은 ETF 매수금액과 기타 자산, 향후 납입액의 합계입니다. ETF 매수는 납입 기록에 포함되지 않으니 올해 납입액을 별도로 입력하세요. ETF가 없으면 납입 원금과 기존 수동 조정액을 사용합니다.</p>
+<p>수령 개시 후 추가 납입 없이 연 수익률을 월 복리로 환산해 매월 말 같은 금액을 인출하고 마지막에 잔액이 0원이 되는 가정입니다. 자산 그래프는 명목금액이며 세금·수수료·세액공제 재투자는 제외합니다. 실제 수익은 달라질 수 있습니다. 일반적인 연금수령은 만 55세 이상, 가입 5년 경과 등의 요건이 있으며 개인별 수령한도와 과세는 반영하지 않습니다.</p>
 <p>본인 부담금 중 연금저축 최대 600만 원, IRP 포함 최대 900만 원에 선택한 공제율을 적용합니다. 다른 계좌와 특례는 제외하며 과거 기록에도 동일한 기준을 적용합니다. 실제 환급액은 결정세액 등에 따라 달라집니다.</p>
 <a href="https://d.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875" target="_blank" rel="noopener">국세청 세액공제 안내 ↗</a>　<a href="https://in.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7885&mi=6605" target="_blank" rel="noopener">연금수령 요건 ↗</a></details>
 <p>소유자와 승인된 가족이 전체 기록을 함께 관리합니다. 설정에서 데이터를 백업할 수 있습니다.</p></footer>
 </main>
 <dialog id="modal"><form id="form"><div class="row"><h2 id="dialogTitle"></h2><button type="button" id="close" aria-label="닫기">×</button></div><div id="fields"></div><button id="saveForm" class="primary">저장하기</button></form></dialog>
-</div><script src="config.js"></script><script src="app.js?v=invite1"></script></body></html>
+</div><script src="config.js"></script><script src="app.js?v=plan1"></script></body></html>
 
 

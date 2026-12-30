@@ -64,3 +64,29 @@
 #addFeedback{color:#b72b42}
 #addFeedback:empty{display:none}
 #fields label small{color:var(--muted);font-weight:500}
+
+#planBar,#cashPlan .row{gap:10px}
+#planBar{background:#eeeafb;color:#513891;border-radius:14px;padding:9px 16px;margin-bottom:16px;font-size:14px}
+#planBar button,#cashPlan button,#realPayment{color:var(--purple);white-space:nowrap}
+#realPayment{font-size:14px;white-space:normal;font-weight:600}
+#summary strong{overflow-wrap:anywhere}
+#cashPlan{margin:20px 0;min-width:0}
+#houseText{font-size:14px;color:#686981}
+#flowYear{padding:8px;border:1px solid var(--border);border-radius:10px;background:white}
+#flowCards{display:grid;grid-template-columns:repeat(3,1fr);background:#f6f4ff;border-radius:16px;padding:18px;gap:10px;margin:14px 0;color:#645d7e;font-size:14px}
+#flowCards strong{display:block;margin:4px 0;font-size:22px;color:#302451;overflow-wrap:anywhere}
+#flowCards div:last-child strong{color:#a43d2f}
+#flowList{max-height:360px}
+#flowList th{position:sticky;top:0;background:#f8f8fb;z-index:2}
+#flowList th:first-child{z-index:3}
+#cashPlan summary{color:var(--purple);padding:14px 0;cursor:pointer;font-weight:600}
+#cashPlan .scroll{white-space:nowrap}
+@media(max-width:650px){
+ #cashPlan{padding:14px}
+ #cashPlan h2{font-size:16px}
+ #planBar,#houseText,#editHouse,#flowCards{font-size:12px;word-break:keep-all}
+ #flowCards{padding:12px;gap:5px;grid-template-columns:1fr}
+ #flowCards div{display:flex;justify-content:space-between;align-items:center}
+ #flowCards strong{font-size:16px}
+ #planBar{padding:8px 10px}
+}
