@@ -109,3 +109,92 @@
  #tradeHead h2,#scenarios h2{font-size:16px}
  #scenarios .scroll td,#scenarios .scroll th{font-size:12px}
 }
+nav a svg{display:none}
+#overview .row{margin:26px 0 12px;gap:8px}
+#editHouse,#morePage button,#retireLink{color:#6341bc;font-size:14px}
+#retireLink{display:block;text-align:center;padding:14px;background:#eeeafb;border-radius:12px;font-weight:600}
+#basis{display:flex;align-items:center;gap:8px;margin:16px 0;color:#504466;font-size:14px}
+#basis select,#cashPlan #flowYear{width:auto;margin:0;border-radius:12px;padding:9px 12px;font-weight:600;color:#4a3291}
+#cashPlan{display:grid;grid-template-columns:1fr 1.32fr;column-gap:32px;align-items:start}
+#cashPlan>*{grid-column:1/-1;min-width:0}
+#cashPlan>.row{flex-wrap:wrap}
+#cashPlan #outcome,#cashPlan #coverageHint{grid-column:1}
+#cashPlan #trend{grid-column:2;grid-row:3/5;min-width:0}
+#outcome{background:linear-gradient(130deg,#432590,#7548da);padding:23px;border-radius:20px;color:white;display:flex;align-items:center;gap:20px;min-height:208px}
+#ring{--filled:0deg;border-radius:50%;background:conic-gradient(#98f1ce var(--filled),#ffffff33 0);width:136px;aspect-ratio:1;padding:10px;flex:none}
+#ring>div{width:100%;height:100%;border-radius:50%;background:#5032a6;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#ring small{font-size:13px;color:#ece5ff}
+#ratio{font-size:23px;letter-spacing:-.8px;overflow-wrap:anywhere;text-align:center;line-height:1.25;max-width:95%}
+#outcome #flowCards{padding:0;background:transparent;display:grid;grid-template-columns:1fr;gap:9px;color:#efeaff;flex:1;margin:0}
+#outcome #flowCards div{display:block;font-size:13px}
+#outcome #flowCards strong{font-size:19px;color:white;line-height:1.2;margin:1px 0}
+#outcome #flowCards div:first-child strong{color:#acffdd;font-size:24px}
+#coverageHint{font-size:14px;color:#4a387c;margin:12px 0;word-break:keep-all}
+#houseText{margin:6px 0 18px}
+#units,#keys,.ticks,.axis{font-size:12px;color:#655f78}
+#stacks{display:grid;grid-template-columns:auto 1fr;column-gap:8px;margin:13px 0 5px}
+.axis{height:154px;display:flex;flex-direction:column;justify-content:space-between;text-align:right}
+.plotArea svg{width:100%;height:154px;display:block;cursor:crosshair;background:linear-gradient(#e7e4f2 1px,transparent 1px) 0 0/100% 50%;border-bottom:1px solid #ddd7ef;overflow:visible}
+.plotArea{min-width:0}
+#yearSlider{width:100%;height:16px;margin:5px 0;accent-color:#7047df;appearance:auto;background:none;cursor:pointer}
+.ticks{grid-column:2;display:flex;justify-content:space-between}
+.ticks b{color:#5433a9}
+#keys{display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:center;margin:10px 0 15px}
+#keys span{display:flex;gap:5px;align-items:center;overflow-wrap:anywhere}
+#keys i{height:9px;width:9px;border-radius:3px;flex:none}
+.targetLine:before{content:'';width:14px;border-top:2px dashed #b34232}
+#totals{display:grid;grid-template-columns:repeat(3,1fr);border-radius:14px;background:#f6f5fb;padding:16px;gap:10px;margin:10px 0;color:#5e5678;font-size:13px}
+#totals strong{margin:3px 0 0;font-size:18px;color:#2e214b;overflow-wrap:anywhere}
+#cashPlan details{border-bottom:1px solid #eeeaf6}
+#cashPlan summary{padding:11px 0;font-size:14px}
+#morePage button{padding:15px 0}
+#comparison td:nth-child(4){font-weight:bold;color:#5236a2}
+#privateApp[data-page="simulation"] #basis{position:sticky;top:0;background:#f7f8fc;z-index:6;padding:7px 0}
+#privateApp[data-page="simulation"] #cashPlan{scroll-margin-top:70px}
+@media(max-width:1000px){
+ #cashPlan{display:block}
+ #trend{margin-top:18px}
+ #outcome #flowCards div{display:flex;align-items:center;justify-content:space-between;gap:4px}
+}
+@media(max-width:760px){
+ #privateApp{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .bar{height:58px;padding:0;gap:6px}
+ .bar nav{position:fixed;bottom:0;inset-inline:0;margin:0;height:calc(65px + env(safe-area-inset-bottom));padding:0 5px env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);background:#fff;box-shadow:0 -4px 20px #3022530c;border-top:1px solid #e7e4ef;z-index:20}
+ .bar nav a{justify-items:center;align-content:center;gap:4px;border:0;font-size:12px;padding:0}
+ nav a svg{display:block;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ .bar nav a.active{background:#f4efff;border-radius:14px;height:55px}
+ #overview h1{font-size:20px}
+ #overview .row{margin:16px 0 8px;flex-wrap:wrap}
+ #basis{gap:6px;margin:10px 0;flex-wrap:wrap;font-size:12px}
+ #basis select,#cashPlan #flowYear{font-size:13px;padding:8px;flex:1}
+ #cashPlan #flowYear{flex:none}
+ #editHouse{font-size:12px;padding:4px}
+ #cashPlan{margin:10px 0;padding:14px}
+ #houseText{margin:3px 0 12px}
+ #outcome{padding:14px;gap:14px;min-height:0;border-radius:16px}
+ #ring{width:108px;padding:8px}
+ #ratio{font-size:20px}
+ #outcome #flowCards div{display:block;font-size:12px}
+ #outcome #flowCards strong{font-size:16px}
+ #outcome #flowCards div:first-child strong{font-size:19px}
+ #totals{padding:10px;font-size:12px;gap:5px}
+ #totals strong{font-size:14px}
+ #coverageHint{font-size:13px}
+ #privateApp main table,#privateApp main tbody,#privateApp main tr{display:block;margin:0;width:100%;white-space:normal}
+ #privateApp main thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #privateApp main table tr{background:white;border:1px solid #e5e0f1;margin:10px 0;border-radius:14px;overflow:hidden}
+ #privateApp main table tbody tr td{display:flex;position:static;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;white-space:normal;overflow-wrap:anywhere;font-size:13px;border:0;line-height:1.45}
+ #privateApp main table td:before{content:attr(data-label);color:#625c78;text-align:left;font-size:12px;max-width:50%}
+ #privateApp main table td>span{min-width:0;text-align:right}
+ #privateApp main table tr td:first-child{background:#f4f1fb;color:#482c90;font-weight:bold}
+ #privateApp main table tr td:empty{display:none}
+ #privateApp main td .stock{width:auto;text-align:right}
+ #privateApp main td .stock small{white-space:normal}
+ #privateApp main td button{min-height:34px}
+ #comparison tr:nth-child(2){border-color:var(--purple)}
+ #flowList,#taxYears,#records,#projection{max-height:60vh}
+ #familyRows{max-height:55vh}
+ #cashPlan summary{font-size:13px}
+}
+@media(max-width:360px){#basis b{display:none}#ring{width:90px}#ratio{font-size:17px}#outcome{gap:9px;padding:10px}#totals{display:block}#totals div{display:flex;justify-content:space-between;align-items:baseline}}
+

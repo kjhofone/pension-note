@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>연금노트 · 내 연금 대시보드</title>
-<link rel="stylesheet" href="style.css?v=income2"></head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>연금노트 · 우리 가족 은퇴 준비</title>
+<link rel="stylesheet" href="style.css?v=family3"></head>
 <body>
 <form id="login">
 <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" fill="#7047de" rx="11"/><path d="M9 26V19M17 26V14M25 26V9" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="#ffda7b"/></svg>연금노트</div>
@@ -12,16 +12,24 @@
 <button id="restart" type="button" hidden>다른 이메일 입력 또는 재시도</button><p role="status" id="message">연결 확인 중…</p><p>이 기기에 로그인 상태가 유지됩니다. 공용 기기에서는 사용 후 로그아웃하세요.</p></form>
 <div hidden id="privateApp"><header><div class="wrap bar">
 <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" fill="#7047de" rx="11"/><path d="M9 26V19M17 26V14M25 26V9" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="#ffda7b"/></svg>연금노트</a>
-<nav><a href="#home">대시보드</a><a href="#etf">보유 ETF</a><a href="#history">납입 관리</a><a href="#simulation">수령 시뮬레이션</a></nav>
+<nav aria-label="주 메뉴"><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>홈</a><a href="#etf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4m5 4V6m5 10V9"/></svg>자산</a><a href="#history"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h17v14H3zM3 6l14-3v3M21 11h-6v4h6z"/></svg>납입</a><a href="#simulation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-10m-7 0h7v7"/></svg>은퇴</a><a href="#more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>더보기</a></nav>
 <small id="sync" aria-live="polite"></small><button id="settings" aria-label="설정" title="설정 및 백업"><i data-i="gear"></i></button></div></header>
 <main class="wrap">
 <div id="notice" role="alert">내 기록을 불러오는 중입니다.</div>
+<div id="overview">
+<div class="row"><h1>우리 가족 은퇴 준비</h1><button id="editHouse">생활비·물가 설정 ›</button></div>
+</div>
+<div id="basis"><b>월 연금 표시</b>
+<select id="flowTax" aria-label="사적연금 과세 기준"><option value="gross">세전</option><option value="net">사적연금 세후</option></select>
+<select id="worth" aria-label="금액 기준"><option value="real">현재 가치</option><option value="nominal">미래 가치</option></select></div>
+<div id="homeSlot"></div>
 <div id="household">
 <div id="sharing"><span id="accessLabel"></span><button id="accessManager" hidden>가족 초대·관리</button></div><div id="profileBar"><div id="profiles" role="group" aria-label="관리할 가족 선택"></div><button id="newMember">＋ 가족 추가</button><button id="editMember" hidden>정보 수정</button></div>
 <details id="familyView" hidden><summary>가족 연금 한눈에 보기 <span id="familyCount"></span></summary>
 <div id="familyStats"><div>현재 자산 합계<strong id="familyAssets"></strong></div><div>올해 납입 합계<strong id="familyPaid"></strong></div><div>예상 세액공제 합계<strong id="familyCredit"></strong></div></div>
 <div class="scroll" id="familyRows"></div><p id="familyNote" class="explain"></p></details></div>
 <div class="heading"><div><h1 id="title"></h1><p id="subtitle"></p></div><button class="primary" id="add"><span>＋</span> 납입 기록</button><button class="primary" id="buy" hidden>＋ 매수 기록</button></div>
+<article id="morePage" hidden><h2>설정과 데이터</h2><button id="openSettings">세액공제율 설정 · 가족 기록 백업 및 복원 ›</button><button id="openBudget">목표 생활비 · 물가상승률 설정 ›</button><p class="explain">위에서 프로필을 선택해 가족 정보를 관리하세요. 공동 편집자는 모든 구성원의 기록을 수정하고 삭제할 수 있습니다.</p></article>
 <div id="planBar" class="row"><span id="planText"></span><button id="editPlan">개인 연금 설정 ›</button></div>
 <section id="summary">
 <article class="hero"><h3>올해 납입액 <span id="percent"></span></h3><strong id="paid"></strong><p id="left"></p>
@@ -56,13 +64,14 @@
 </article>
 <article><div class="row" id="tradeHead"><h2>거래 내역</h2><button id="sell">＋ 매도 기록</button><button id="div">＋ 분배금 기록</button></div><p class="explain">계좌별 이동평균 원가로 실현손익을 계산합니다. 같은 날은 입력 순서로 처리합니다. 매도 대금과 분배금은 거래 잔액에 더해지며, 매수 시 재투자액을 입력하면 차감됩니다. 기존에 수동으로 반영한 거래는 중복 기록하지 마세요.  평가액은 대시보드와 수령 시뮬레이션에 자동 반영됩니다. 세액공제용 납입 기록은 별도로 입력하세요.</p><div class="scroll" id="trades"></div></article>
 </section>
+<a id="retireLink" href="#simulation">개인 연금 전망과 수익률 비교 보기 →</a>
 <section id="model">
 <article class="plot">
 <div class="row"><h2>연금 자산 전망</h2><div id="switch"><button id="growth">적립기</button><button id="draw">수령기</button></div></div>
-<div class="metrics"><div><p id="balanceLabel"></p><strong id="balance"></strong></div><div><p>사적연금 월액 · 세전</p><strong id="payment"></strong></div></div>
+<div class="metrics"><div><p id="balanceLabel"></p><strong id="balance"></strong></div><div><p id="payLabel"></p><strong id="payment"></strong></div></div>
 <p id="netPay"></p><p id="realPayment"></p><p id="profit"></p><div id="chart" tabindex="0" aria-label="연도별 전망 그래프. 방향키로 탐색"><svg id="graph"></svg><aside hidden id="tip"></aside></div>
 <div class="legend" id="chartLegend"><span id="series"></span><span id="base"></span></div>
-<details id="detailView"><summary>연도별 상세 전망</summary><div id="projection"></div></details>
+<details id="detailView"><summary>연도별 자산 전망 · 세전 명목금액</summary><div id="projection"></div></details>
 </article>
 <article class="controls"><h2><i data-i="tune"></i>시뮬레이션 설정<button id="reset" aria-label="가정 초기화" title="가정 초기화"><i data-i="reset"></i></button></h2>
 <div id="sliders"></div>
@@ -70,18 +79,25 @@
 </section>
 <article id="scenarios">
 <div class="row"><h2>수익률 시나리오</h2><label>비교 폭 <select id="spread"><option value="1">±1%p</option><option value="2" selected>±2%p</option><option value="3">±3%p</option><option value="5">±5%p</option></select></label></div>
-<p class="explain">선택한 사람의 적립기와 수령기 연 수익률을 함께 조정합니다. 월액은 수령 첫해 평균이며, 현재 가치는 물가를 반영한 월액입니다.</p>
+<p class="explain">선택한 사람의 적립기와 수령기 연 수익률을 함께 조정합니다. 개시 자산은 명목금액이며 월액은 수령 첫해 평균입니다.</p>
 <div class="scroll" id="comparison"></div>
-<details><summary>기준 시나리오 · 나이별 세금과 세후 월액</summary><div class="scroll" id="taxYears"></div></details>
+<details><summary>기준 시나리오 · 나이별 세금과 세후 월액 · 명목금액</summary><div class="scroll" id="taxYears"></div></details>
 <p class="explain">정기 사적연금 추정치입니다. 개인 연금 설정에서 입력한 미공제 원금을 먼저 차감합니다. 연 과세액 1,500만 원 이하는 만 70세 미만 5.5%, 70~79세 4.4%, 80세 이상 3.3%, 초과 시 과세액 전체에 분리과세 16.5%를 가정합니다(지방소득세 포함). 종합과세, 퇴직급여 이체분, 다른 연금계좌, 연금수령한도 초과분과 국민연금 세금은 반영하지 않아 실제 수령액과 다를 수 있습니다. <a target="_blank" rel="noopener" href="https://ems.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7889&amp;mi=6453">국세청 과세 안내 ↗</a></p>
 </article>
+<div id="simSlot"></div>
 <article id="cashPlan">
-<div class="row"><h2>가족 연금 현금흐름</h2><button id="editHouse">생활비·물가 설정 ›</button></div>
-<div class="row"><p id="houseText"></p><select id="flowYear" aria-label="가족 연금 조회 연도"></select></div>
-<label>생활비 비교 기준 <select id="flowTax"><option value="gross">세전</option><option value="net">사적연금 세후</option></select></label>
-<div id="flowCards"></div><div class="scroll" id="flowPeople"></div>
+<div class="row"><h2>가족 연금 현금흐름</h2><select id="flowYear" aria-label="가족 연금 조회 연도"></select></div>
+<p id="houseText"></p>
+<div id="outcome"><div id="ring"><div><small>은퇴 준비율</small><b id="ratio"></b></div></div><div id="flowCards" aria-live="polite"></div></div>
+<p id="coverageHint"></p>
+<div id="trend">
+<div class="row"><b>연도별 월 연금</b><span id="units">단위 만 원</span></div>
+<div id="stacks"></div><div id="keys"></div>
+</div>
+<div id="totals"></div>
+<details id="peopleDetail"><summary>선택 연도 가족별 수령액</summary><div class="scroll" id="flowPeople"></div></details>
 <details id="flowDetails"><summary>연도별 월 수령액과 부족액</summary><div class="scroll" id="flowList"></div></details>
-<p class="explain">등록된 가족 전체 기준입니다. 국민연금은 세금 차감 없이 입력액을 사용합니다. 사적연금은 매년 물가상승률로 할인하고 국민연금은 개시 나이부터 현재 구매력이 유지된다고 가정합니다. 개시 연도부터 1년 단위로 계산합니다. 부족액은 목표 생활비에서 선택한 기준의 연금 합계를 뺀 금액으로, 다른 소득은 제외합니다.</p>
+<details><summary>준비율과 금액 계산 기준</summary><p class="explain">은퇴 준비율은 선택한 연도에 가족 전체의 연금으로 목표 생활비를 충당하는 비율입니다. 소득이 목표보다 크면 100%를 넘을 수 있습니다. 근로소득 등은 제외합니다. 현재 가치는 사적연금 월액을 물가로 할인하며, 미래 가치는 생활비와 국민연금 입력액을 물가만큼 올립니다. 국민연금은 세금 차감 없이 계산합니다. 기본 연도는 가족 중 가장 먼저 연금을 받는 해입니다.</p></details>
 </article>
 <section id="ledger"><article><div class="row"><h2>연도별 납입 내역</h2><button id="export">CSV 저장 ↓</button></div><div id="records"></div></article></section>
 <footer><button id="logout">로그아웃</button><details><summary>계산 기준과 유의사항</summary>
@@ -92,6 +108,6 @@
 <p>소유자와 승인된 가족이 전체 기록을 함께 관리합니다. 설정에서 데이터를 백업할 수 있습니다.</p></footer>
 </main>
 <dialog id="modal"><form id="form"><div class="row"><h2 id="dialogTitle"></h2><button type="button" id="close" aria-label="닫기">×</button></div><div id="fields"></div><button id="saveForm" class="primary">저장하기</button></form></dialog>
-</div><script src="config.js"></script><script src="app.js?v=income2"></script></body></html>
+</div><script src="config.js"></script><script src="app.js?v=family3"></script></body></html>
 
 
