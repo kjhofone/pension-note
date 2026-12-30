@@ -60,3 +60,7 @@
 #accessList button:last-child{color:var(--purple)}
 #accessList button:disabled{opacity:.5}
 #title{overflow-wrap:anywhere}
+#inviteHint,#addFeedback,#addedName{font-size:14px;overflow-wrap:anywhere}
+#addFeedback{color:#b72b42}
+#addFeedback:empty{display:none}
+#fields label small{color:var(--muted);font-weight:500}
