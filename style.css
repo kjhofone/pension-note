@@ -661,3 +661,38 @@ html:has(#privateApp:not([hidden])){overscroll-behavior-y:contain}
 #lifeSummary:after{content:" · 세전 · 현재 가치"}
 @media(max-width:400px){#life .lifeGrid>div{padding:10px}#life .lifeGrid span{font-size:13px;letter-spacing:-.5px}}
 #privateApp #retireTabs{grid-auto-flow:row}
+
+/* Installation works from both the signed-out and signed-in views. */
+#login [data-install],#privateApp #morePage [data-install]{
+ display:flex;align-items:center;justify-content:flex-start;gap:10px;
+ color:var(--purple);min-height:48px;font-size:15px;line-height:1.4;
+}
+#login [data-install]{margin-top:18px;background:#f2effd;padding:10px 14px;border-radius:14px}
+[data-install] span{margin-left:auto;font-size:22px}
+#installGuide{padding:22px;width:min(416px,92%);max-height:90dvh;overflow:auto;overscroll-behavior:contain;word-break:keep-all}
+#installGuide .row{gap:10px}
+#installTitle{flex:1;font-size:19px}
+#installGuide button{min-height:44px;min-width:44px}
+#installGuide form button{font-size:24px}
+#installGuide .primary{margin:6px 0 0;background:#643aca;color:white}
+#installGuide summary{padding:14px 0;color:var(--purple);font-weight:700;cursor:pointer}
+#installGuide details{border-top:1px solid var(--border)}
+#installGuide ol{margin:0 0 16px;padding-left:22px}
+#installGuide li{padding:4px 0}
+#installHint:empty{display:none}
+@media(prefers-color-scheme:dark){
+ #login [data-install]{background:var(--lavender);color:var(--link)}
+ #installGuide summary{color:var(--link)}
+}
+@media(display-mode:standalone){[data-install]{display:none!important}}
+
+
+#installGuide li{font-size:15px;line-height:1.6;color:inherit}
+#installGuide form{margin:0}
+@media(max-width:360px){
+ #installGuide{padding:16px}
+ #installGuide .row{gap:6px}
+ #installGuide #installTitle{font-size:17px}
+}
+
+#installGuide ol,#installGuide li{color:var(--ink,#29253d)}

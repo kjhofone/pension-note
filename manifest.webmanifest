@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "연금노트",
+  "short_name": "연금노트",
+  "description": "가족 연금 기록과 ETF 자산을 관리하고 은퇴 후 월 수령액을 확인하세요.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6fa",
+  "theme_color": "#7047de",
+  "categories": ["finance"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "ETF 자산", "url": "./#etf"},
+    {"name": "납입 관리", "url": "./#history"},
+    {"name": "은퇴 설계", "url": "./#simulation"}
+  ]
+}
