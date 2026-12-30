@@ -49,3 +49,9 @@
 #removeMember{color:#b52c42}
 #dialogTitle{overflow-wrap:anywhere}
 @media(max-width:680px){#familyView{padding:12px}#familyStats{grid-template-columns:1fr;padding:12px;gap:8px}#familyStats div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}#familyStats strong{font-size:15px}#profileBar button{padding:6px 10px;font-size:13px}}
+#sharing,#accessList>div{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#sharing{font-size:13px;color:#635c78;margin-bottom:10px}
+#accessManager,#copySite{color:var(--purple);font-weight:700}
+#accessList>div{padding:10px 0;border-top:1px solid var(--border);overflow-wrap:anywhere;font-size:14px}
+#accessList button{color:#af3250}
+#inviteMsg{color:#5733af;overflow-wrap:anywhere}

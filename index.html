@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>연금노트 · 내 연금 대시보드</title>
-<link rel="stylesheet" href="style.css?v=family1"></head>
+<link rel="stylesheet" href="style.css?v=share1"></head>
 <body>
 <form id="login">
 <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" fill="#7047de" rx="11"/><path d="M9 26V19M17 26V14M25 26V9" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="#ffda7b"/></svg>연금노트</div>
-<h1>내 연금 기록 열기</h1><p>연금노트에 등록된 계정으로 로그인하세요.</p>
+<h1>내 연금 기록 열기</h1><p>소유자 또는 초대받은 Google 계정으로 로그인하세요.</p>
 <button type="button" id="google" hidden disabled><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.09-1.92 3.27-4.75 3.27-8.1Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77C14.73 18.23 13.48 18.62 12 18.62c-2.86 0-5.29-1.93-6.16-4.53H2.15v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.09a6.6 6.6 0 0 1 0-4.18V7.07H2.15a11 11 0 0 0 0 9.86z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.56 10.56 0 0 0 12 1 11 11 0 0 0 2.15 7.07l3.69 2.84C6.71 7.31 9.14 5.38 12 5.38Z"/></svg>Google로 계속하기</button>
 <button type="button" id="fallback" hidden>이메일로 로그인</button>
 <div id="emailForm" hidden><label>이메일<input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
@@ -17,7 +17,7 @@
 <main class="wrap">
 <div id="notice" role="alert">내 기록을 불러오는 중입니다.</div>
 <div id="household">
-<div id="profileBar"><div id="profiles" role="group" aria-label="관리할 가족 선택"></div><button id="newMember">＋ 가족 추가</button><button id="editMember" hidden>정보 수정</button></div>
+<div id="sharing"><span id="accessLabel"></span><button id="accessManager" hidden>가족 초대·관리</button></div><div id="profileBar"><div id="profiles" role="group" aria-label="관리할 가족 선택"></div><button id="newMember">＋ 가족 추가</button><button id="editMember" hidden>정보 수정</button></div>
 <details id="familyView" hidden><summary>가족 연금 한눈에 보기 <span id="familyCount"></span></summary>
 <div id="familyStats"><div>현재 자산 합계<strong id="familyAssets"></strong></div><div>올해 납입 합계<strong id="familyPaid"></strong></div><div>예상 세액공제 합계<strong id="familyCredit"></strong></div></div>
 <div class="scroll" id="familyRows"></div><p id="familyNote" class="explain"></p></details></div>
@@ -73,9 +73,9 @@
 <p>수령 개시 후 추가 납입 없이 연 수익률을 월 복리로 환산해 매월 말 같은 금액을 인출하고 마지막에 잔액이 0원이 되는 가정입니다. 세금·수수료·물가·세액공제 재투자는 제외합니다. 실제 수익은 달라질 수 있습니다. 일반적인 연금수령은 만 55세 이상, 가입 5년 경과 등의 요건이 있으며 개인별 수령한도와 과세는 반영하지 않습니다.</p>
 <p>본인 부담금 중 연금저축 최대 600만 원, IRP 포함 최대 900만 원에 선택한 공제율을 적용합니다. 다른 계좌와 특례는 제외하며 과거 기록에도 동일한 기준을 적용합니다. 실제 환급액은 결정세액 등에 따라 달라집니다.</p>
 <a href="https://d.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875" target="_blank" rel="noopener">국세청 세액공제 안내 ↗</a>　<a href="https://in.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7885&mi=6605" target="_blank" rel="noopener">연금수령 요건 ↗</a></details>
-<p>내 계정에 비공개로 저장됩니다. 다른 기기의 변경사항은 새로고침하면 반영됩니다. 설정에서 데이터를 백업할 수 있습니다.</p></footer>
+<p>소유자와 승인된 가족이 전체 기록을 함께 관리합니다. 설정에서 데이터를 백업할 수 있습니다.</p></footer>
 </main>
 <dialog id="modal"><form id="form"><div class="row"><h2 id="dialogTitle"></h2><button type="button" id="close" aria-label="닫기">×</button></div><div id="fields"></div><button class="primary">저장하기</button></form></dialog>
-</div><script src="config.js"></script><script src="app.js?v=family1"></script></body></html>
+</div><script src="config.js"></script><script src="app.js?v=share1"></script></body></html>
 
 
