@@ -4,11 +4,10 @@
 <body>
 <form id="login">
 <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" fill="#7047de" rx="11"/><path d="M9 26V19M17 26V14M25 26V9" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="#ffda7b"/></svg>연금노트</div>
-<h1>내 연금 기록 열기</h1><p>등록한 이메일로 일회용 로그인 코드를 받으세요.</p>
+<h1>내 연금 기록 열기</h1><p>등록한 이메일로 일회용 로그인 링크를 받으세요. 메일의 링크는 요청한 브라우저에서 열어 주세요.</p>
 <label>이메일<input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
-<label id="codeLabel" hidden>로그인 코드<input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" disabled></label>
-<button class="primary" id="enter" disabled>로그인 코드 받기</button>
-<button id="restart" type="button" hidden>이메일 다시 입력</button><p role="status" id="message">연결 확인 중…</p></form>
+<button class="primary" id="enter" disabled>로그인 링크 받기</button>
+<button id="restart" type="button" hidden>다른 이메일 입력 또는 재시도</button><p role="status" id="message">연결 확인 중…</p><p>이 기기에 로그인 상태가 유지됩니다. 공용 기기에서는 사용 후 로그아웃하세요.</p></form>
 <div hidden id="privateApp"><header><div class="wrap bar">
 <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" fill="#7047de" rx="11"/><path d="M9 26V19M17 26V14M25 26V9" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="#ffda7b"/></svg>연금노트</a>
 <nav><a href="#home">대시보드</a><a href="#history">납입 관리</a><a href="#simulation">수령 시뮬레이션</a></nav>
@@ -57,6 +56,5 @@
 </main>
 <dialog id="modal"><form id="form"><div class="row"><h2 id="dialogTitle"></h2><button type="button" id="close" aria-label="닫기">×</button></div><div id="fields"></div><button class="primary">저장하기</button></form></dialog>
 </div><script src="config.js"></script><script src="app.js"></script></body></html>
-
 
 
