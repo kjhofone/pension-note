@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>연금노트 · 우리 가족 은퇴 준비</title>
-<meta name="app-build" content="105">
+<meta name="app-build" content="106">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#6546e8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10121d" media="(prefers-color-scheme: dark)">
@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="연금노트">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" sizes="192x192" href="./icon-192.png" type="image/png">
-<script defer src="./pwa.js?v=105"></script>
-<link rel="stylesheet" href="style.css?v=105"></head>
+<script defer src="./pwa.js?v=106"></script>
+<link rel="stylesheet" href="style.css?v=106"></head>
 <body>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <form method="dialog" class="row"><img src="./icon-192.png" width="38" height="38" alt=""><h2 id="installTitle">연금노트 앱 설치</h2><button aria-label="닫기">×</button></form>
@@ -42,6 +42,13 @@
 <div id="pullStatus" role="status" aria-live="polite"></div>
 <main class="wrap" id="workspace">
 <div id="notice" role="alert">내 기록을 불러오는 중입니다.</div>
+<section id="rtHome" class="rt" hidden>
+<div class="rtLine"><h2>가족 연금 총자산</h2><small id="rtStamp"></small></div>
+<div id="rtValue"></div>
+<div class="rtLine"><span>누적 납입원금</span><b id="rtPaid"></b></div>
+<div class="rtLine"><span>납입 대비 손익</span><b id="rtNet"></b></div>
+<div class="rtLine"><span>단순 누적수익률</span><b id="rtRate"></b></div>
+<a href="#history" id="rtJump">개인별 자산 성장과 목표 확인 ›</a></section>
 <div id="overview">
 <div class="row"><h1>우리 가족 은퇴 준비</h1><button id="editHouse">생활비·물가 설정</button></div>
 </div>
@@ -127,6 +134,24 @@
 <label>연금저축 (만 원/년)<input type="number" name="fund" min="0" max="10000000" step=".0001"></label><label>IRP (만 원/년)<input type="number" name="irp" min="0" max="10000000" step=".0001"></label>
 <label>올해 기준 평가금 (원)<input type="number" name="base" min="0" max="100000000000000"></label><button type="button" id="annualClear">비교값 초기화</button>
 <small>비교값은 저장되지 않습니다. 기본 납입액은 연간 목표 중 최대 600만 원을 연금저축에, 나머지를 IRP에 배분합니다.</small></form>
+<div class="rt rtBox">
+<div class="rtLine"><strong id="rtPerson"></strong><small>실제 납입 기준</small></div>
+<div class="rtLine"><span>연환산 수익률 · XIRR</span><b id="rtXirr"></b></div>
+<p id="rtMessage"></p><button id="rtDates">실제 납입일 입력 ›</button>
+<small>중도 인출이 없는 계좌 기준입니다. 비교용 평가금과 미래 가정은 반영하지 않습니다.</small></div>
+<div id="rtGrowth" class="rt">
+<div class="rtLine"><h3>자산 성장</h3><small id="rtEnds"></small></div>
+<p><b style="color:var(--violet)">● 평가금</b>　<b style="color:var(--jade)">● 납입원금</b>　점선은 내년부터의 전망</p>
+<svg id="rtCurve" viewBox="0 0 360 150" preserveAspectRatio="none" role="img" aria-label="연도별 평가금과 누적 원금 추이"></svg>
+<input type="range" min="0" step="1" id="rtSeek" aria-label="자산 변화 조회 연도">
+<div id="rtRead" aria-live="polite"></div>
+<div class="rtBox"><h3>목표별 첫 도달 연도</h3>
+<div id="rtGoals"></div><small>목표를 누르면 해당 연도를 봅니다. 확인된 평가금과 위 조건의 전망을 사용하며 미확인은 조회 기간에 도달 기록이 없는 경우입니다.</small></div>
+<details class="rtBox" open><summary>미국 지수와 연간 수익률 비교</summary>
+<div id="rtBench"></div>
+<p>아래쪽 %p는 내 연금 수익률에서 해당 지수 수익률을 뺀 값입니다. 연초 일괄 납입 가정을 사용하며 XIRR과 다릅니다.</p>
+<small>2017~2025년 · 연말에 세 자료가 모두 있는 마지막 날 기준. 미국 가격지수를 원화로 환산한 연간 변동률이며 배당은 제외합니다. 내 연금에는 분배금이 포함될 수 있습니다. 진행 중인 해와 자료가 없는 해는 제외합니다.</small>
+<p>FRED 자료 · <a href="https://fred.stlouisfed.org/series/SP500" target="_blank" rel="noopener">S&amp;P 500</a> · <a href="https://fred.stlouisfed.org/series/NASDAQ100" target="_blank" rel="noopener">나스닥100</a> · <a href="https://fred.stlouisfed.org/series/DEXKOUS" target="_blank" rel="noopener">원/달러</a></p></details></div>
 <p><b class="yearKey">평가금</b>　<b class="yearKey">누적 원금</b> · 원 단위 · 좌우로 이동</p>
 <div id="annualGrid" tabindex="0" role="region" aria-label="연도별 납입과 수익률"><table><thead><tr><th>연도</th><th>평가금</th><th>누적 원금</th><th>수익률</th><th>연간 손익</th><th>연간 납입</th><th>연금저축</th><th>IRP</th></tr></thead><tbody id="annualBody"></tbody></table></div>
 <button id="annualEdit">과거 연말 평가금 입력 ›</button>
@@ -241,6 +266,6 @@
 <button type="button" class="primary" id="applyUpdate" hidden>지금 업데이트</button>
 </div>
 </dialog>
-<script src="config.js?v=105"></script><script src="app.js?v=105"></script></body></html>
+<script src="config.js?v=106"></script><script src="app.js?v=106"></script></body></html>
 
 
