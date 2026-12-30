@@ -90,3 +90,22 @@
  #flowCards strong{font-size:16px}
  #planBar{padding:8px 10px}
 }
+
+#netPay{font-weight:600;color:#16634f;font-size:14px;word-break:keep-all}
+#scenarios{margin:20px 0}
+#scenarios .row,#tradeHead{flex-wrap:wrap;gap:8px}
+#scenarios label,#cashPlan label{font-size:13px;color:#565879}
+#spread,#flowTax{border:1px solid var(--border);border-radius:9px;padding:7px;background:white}
+#comparison tbody tr:nth-child(2) td{background:#f1edff;color:#5834b5;font-weight:bold}
+#scenarios .scroll{white-space:nowrap;margin:14px 0}
+#taxYears{max-height:310px}
+#scenarios summary,#scenarios a{color:var(--purple);cursor:pointer;font-weight:600}
+#tradeHead h2{margin-right:auto}
+#tradeHead button{background:#f1edff;color:#5834b5;padding:8px 12px}
+#trades{white-space:nowrap}
+@media(max-width:650px){
+ #scenarios{padding:14px}
+ #tradeHead button{font-size:13px;padding:7px}
+ #tradeHead h2,#scenarios h2{font-size:16px}
+ #scenarios .scroll td,#scenarios .scroll th{font-size:12px}
+}
