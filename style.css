@@ -198,3 +198,28 @@ nav a svg{display:none}
 }
 @media(max-width:360px){#basis b{display:none}#ring{width:90px}#ratio{font-size:17px}#outcome{gap:9px;padding:10px}#totals{display:block}#totals div{display:flex;justify-content:space-between;align-items:baseline}}
 
+#lab{grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0}
+#strategies{grid-column:1/-1}
+.compact,#portfolio .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.compact{font-weight:600;margin:16px 0;color:#52456c;font-size:14px}
+.compact input,.compact select,#divYear{background:white;border:1px solid #ded9ec;color:#523795;border-radius:10px;font-size:15px;max-width:100%;width:auto;padding:10px;margin:0}
+.compact input{width:145px}
+#targets,#taxCompare b,#lab a{color:#673acb}
+.insight,#divSum,#yearTotals,#sumWeights{padding:14px 16px;background:#f3f0ff;color:#49328d;line-height:1.7;border-radius:14px;font-weight:bold;font-size:14px;overflow-wrap:anywhere}
+#composition{display:flex;align-items:center;gap:24px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+#composition p{margin:6px 0;overflow-wrap:anywhere}
+#composition i{display:inline-block;width:10px;height:10px;border-radius:4px;margin-right:8px}
+.donut,.donut b{display:grid;place-items:center;border-radius:50%;width:158px;height:158px}
+.donut b{width:106px;height:106px;background:white;font-size:20px}
+#months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+#months>div{padding:12px;background:#f8f9fc;border-radius:10px;overflow-wrap:anywhere}
+#months progress{margin:7px 0;--accent:#0b9985}
+#portfolio #tradeHead{gap:6px}
+#privateApp.viewer :is(#newMember,#editMember,#add,#buy,#sell,#div,#settings,#openSettings,#openBudget,#editHouse,#editPlan,#current,#assetSetup,#targets,#reset,#rate,#firstBuy,#export,[data-edit],[data-year]){display:none!important}
+.viewer .stock{pointer-events:none}
+#privateApp.viewer #accessLabel{color:#553b96;background:#f0eaff;padding:7px;border-radius:8px}
+@media(max-width:760px){#lab{grid-template-columns:minmax(0,1fr)}#months{grid-template-columns:repeat(2,minmax(0,1fr))}#lab article{padding:16px}#lab h2,#portfolioAnalysis h2{font-size:16px}#composition{gap:10px}#lab .compact{font-size:13px}}
+#riskResult div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:400;border-top:1px solid #e1d9f8;padding:6px 0}
+#riskResult progress{--accent:#0a907e}
+#riskResult strong{font-size:27px;margin:4px 0}
+#moveFirm{color:var(--purple)}
