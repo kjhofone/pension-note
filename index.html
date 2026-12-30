@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>연금노트 · 우리 가족 은퇴 준비</title>
-<meta name="app-build" content="100">
+<meta name="app-build" content="105">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#6546e8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10121d" media="(prefers-color-scheme: dark)">
@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="연금노트">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" sizes="192x192" href="./icon-192.png" type="image/png">
-<script defer src="./pwa.js?v=100"></script>
-<link rel="stylesheet" href="style.css?v=100"></head>
+<script defer src="./pwa.js?v=105"></script>
+<link rel="stylesheet" href="style.css?v=105"></head>
 <body>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <form method="dialog" class="row"><img src="./icon-192.png" width="38" height="38" alt=""><h2 id="installTitle">연금노트 앱 설치</h2><button aria-label="닫기">×</button></form>
@@ -60,10 +60,14 @@
 <div id="familyStats"><div>현재 자산 합계<strong id="familyAssets"></strong></div><div>올해 납입 합계<strong id="familyPaid"></strong></div><div>예상 세액공제 합계<strong id="familyCredit"></strong></div></div>
 <div class="scroll" id="familyRows"></div><p id="familyNote" class="explain"></p></details></div>
 <div class="heading"><div><h1 id="title"></h1><p id="subtitle"></p></div><button class="primary" id="add"><span>＋</span> 납입 기록</button><button class="primary" id="buy" hidden>＋ 매수 기록</button></div>
+<article class="plus" id="optionsPlus" hidden><h2>내 화면과 알림</h2>
+<button data-plus="prefs">홈 구성 · 즐겨찾기 · 글자 크기</button>
+<button data-plus="alerts">납입 · 리밸런싱 알림 보기</button>
+<button data-plus="terms">연금 지표 설명</button></article>
 <article id="morePage" hidden><h2>설정과 데이터</h2><button hidden type="button" data-install aria-haspopup="dialog"><img src="./icon-192.png" width="26" height="26" alt="">연금노트 앱 설치<span aria-hidden="true">›</span></button><button id="openSettings">세액공제율 설정 · 가족 기록 백업 및 복원 ›</button><button id="openBudget">목표 생활비 · 물가상승률 설정 ›</button><p class="explain">위에서 프로필을 선택해 가족 정보를 관리하세요. 조회 전용 계정은 가족 전체 기록을 볼 수 있습니다. 공동 편집자는 모든 구성원의 기록을 수정하고 삭제할 수 있습니다.</p></article>
 <article id="assetHeadline" hidden>
 <div class="row"><b id="assetScope"></b><button id="refresh" aria-label="ETF 시세 새로고침"><small id="quoteTime"></small> ↻</button></div>
-<strong id="assetValue"></strong><div id="assetReturn"></div><p id="quoteWarn" role="status"></p>
+<strong id="assetValue"></strong><div id="assetReturn"></div><p id="assetChange"></p><p id="quoteWarn" role="status"></p>
 </article>
 <div class="subnav" id="assetTabs" role="group" aria-label="자산 메뉴" hidden><button data-panel="hold">보유</button><button data-panel="mix">비중</button><button data-panel="dividends">분배금</button><button data-panel="log">거래 내역</button></div>
 <div class="subnav" id="retireTabs" role="group" aria-label="은퇴 메뉴" hidden><button data-panel="forecast">전망</button><button data-panel="compare">시나리오</button><button data-panel="risk">위험</button><button data-panel="taxes">세금</button><button data-panel="goal">목표</button><button data-panel="family">가족 진단</button></div>
@@ -71,6 +75,10 @@
 <div class="row"><h2>가족 은퇴 진단</h2><button id="lifeBudget">생활비·물가 설정</button></div>
 <p id="lifeSummary"></p>
 <div class="lifeInputs"><label>은퇴 나이<select id="lifeAge"></select></label><label>막내 기준 종료<select id="lifeEnd"></select></label><label>연 변동성<select id="lifeVol"></select></label></div>
+<div class="plus"><button data-plus="terms">ⓘ 준비율과 모의 충당률의 차이</button>
+<details id="caseBook"><summary>은퇴 조건 저장 · 비교</summary>
+<p>현재 가족 자산으로 매번 다시 계산합니다. 은퇴 나이는 소유자 기준이며 추가 납입액은 소유자의 연간 목표에 더합니다.</p>
+<div id="cases"></div><button data-plus="case" class="writePlus">＋ 비교 조건 저장</button></details></div>
 <div id="lifeReport" aria-live="polite"></div>
 <details><summary>계산 가정과 한계</summary>
 <p>표시 나이는 소유자 기준이며 종료 연도까지 포함합니다. 세 가지 비교 설정은 새로고침하면 초기화됩니다. 기본 은퇴 나이는 소유자의 사적연금 개시 나이입니다.</p>
@@ -99,6 +107,18 @@
 <article class="green"><h3><i data-i="bag"></i>개인형 IRP</h3><strong id="irp"></strong><progress max="900" aria-label="합산 공제 한도 사용률" id="irpBar"></progress><p id="irpLeft"></p></article>
 </section>
 <div id="tax"><i data-i="receipt"></i><b>예상 세액공제</b><span id="credit"></span><small id="maximum"></small><button id="rate"></button></div>
+<article class="plus" id="payPlus" hidden>
+<div class="line"><h2>월별 납입 계획</h2><button data-plus="repeat" class="writePlus">정기 납입 설정</button></div>
+<div id="payText"></div><div id="monthStrip"></div>
+<div class="actions"><button class="writePlus" data-plus="apply">이번 달 입금 확인</button><button data-plus="ics">캘린더 일정 받기</button></div>
+<p>실제 입금 후 확인하면 연간 누적액에 더합니다. 월 표시는 이 기능으로 반영한 이력이며 연간 합계 수정과 별개입니다.</p>
+</article>
+<article class="plus" id="historyPlus" hidden>
+<div class="line"><h2>자산 성장</h2><button data-plus="point" class="writePlus">오늘 기록</button></div>
+<div class="actions" id="ranges"><button data-range="1">1개월</button><button data-range="3">3개월</button><button data-range="12">1년</button><button data-range="0" aria-pressed="true">전체</button></div>
+<div id="seriesPlus"></div><button class="writePlus" id="autoDay" data-plus="auto"></button>
+<p>현재 평가액과 저장한 시점, 과거 연말 평가금만 연결합니다. 같은 날짜는 최신값으로 교체합니다. 최근 370건까지 기록합니다.</p>
+</article>
 <article id="annual" hidden>
 <div class="row"><h2>연도별 자산 변화</h2><button id="annualCsv">CSV 저장 ↓</button></div>
 <select id="annualMode" aria-label="전망 계산 방식"><option value="excel">엑셀 방식 · 내년부터 연초 납입</option><option value="plan">은퇴 전망 · 올해부터 연말 납입</option></select>
@@ -117,6 +137,10 @@
 <div id="assetGrid"></div>
 <div id="assetActions"><small id="sourceText"></small><div><button id="assetRefresh">↻ 시세 갱신</button><button id="assetSetup">평가액 설정</button></div></div>
 </details>
+<details id="reportPlus" class="plus" hidden><summary>월간 리포트 · 분배금 달력</summary>
+<label>조회 월<input type="month" id="reportMonth"></label>
+<div id="reportBody"></div><button data-plus="reportCsv">월간 리포트 다운로드</button></details>
+<div class="plus" id="importPlus" hidden><button data-plus="import" class="writePlus">거래 CSV · 엑셀 가져오기</button></div>
 <section id="portfolio" hidden>
 <article id="accountTools">
 <div class="row quoteHead"><div id="accountFilter"><button data-a="-1">전체</button><button data-a="0">연금저축펀드</button><button data-a="1">IRP</button></div></div>
@@ -126,6 +150,7 @@
 <div class="scroll" id="positions"></div>
 <details class="info"><summary>시세와 손익 계산 기준</summary><p class="explain">네이버페이 증권 · 한국 시간 기준 조회 시각입니다. 화면을 보는 동안 약 1분마다 조회하며 시세는 지연될 수 있습니다. 장 종료 후에는 마지막 시세를 표시합니다. 평가 수익률은 남은 보유 원가 기준입니다. 총손익은 평가손익, 실현손익, 분배금의 합계이며 세금·수수료는 별도 계산하지 않습니다.</p></details>
 </article>
+<details id="attribution" class="plus" hidden><summary>종목별 누적 손익 기여도</summary><div id="profitRows"></div><p>선택한 계좌의 평가손익, 실현손익, 분배금을 합산합니다. 막대 길이는 종목별 손익 절댓값을 비교합니다.</p></details>
 <article id="portfolioAnalysis">
 <div class="row"><h2>ETF 비중과 리밸런싱</h2><button id="targets">목표 설정 ›</button></div>
 <p class="explain" id="scope"></p>
@@ -184,6 +209,10 @@
 <p id="houseText"></p>
 <div id="outcome"><div id="ring"><div><small>생활비 충족률</small><b id="ratio"></b></div></div><div id="flowCards" aria-live="polite"></div></div>
 <p id="coverageHint"></p><div id="homeAssets"></div><button id="lifeOpen">은퇴 준비율과 가족 진단</button>
+<div id="guideDeck" class="plus">
+<div class="line"><h2>나의 홈</h2><button data-plus="prefs">홈 편집</button></div>
+<div id="widgets"></div>
+</div>
 <div id="trend">
 <div class="row"><b>연도별 월 연금</b><span id="units">단위 만 원</span></div>
 <div id="stacks"></div><div id="keys"></div>
@@ -212,6 +241,6 @@
 <button type="button" class="primary" id="applyUpdate" hidden>지금 업데이트</button>
 </div>
 </dialog>
-<script src="config.js?v=100"></script><script src="app.js?v=100"></script></body></html>
+<script src="config.js?v=105"></script><script src="app.js?v=105"></script></body></html>
 
 
