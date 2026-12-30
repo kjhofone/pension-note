@@ -399,3 +399,20 @@ body{font-variant-numeric:tabular-nums;--muted:#62687c;--purple:#613bd0;backgrou
 #milestones{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));margin:10px 0}
 
 
+html:has(#privateApp:not([hidden])){overscroll-behavior-y:contain}
+#syncNow{margin-left:auto;min-height:42px;min-width:40px;color:#46745f;font-weight:500;gap:5px;padding:4px}
+#syncNow #sync{margin:0}
+#syncNow svg{flex:none}
+#pullStatus{position:fixed;z-index:40;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;pointer-events:none;padding:11px 18px;border-radius:24px;background:#302064;color:#fff;box-shadow:0 4px 18px #20135226;font-size:14px;text-align:center}
+#pullStatus:empty{display:none}
+.plotArea svg{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+@media(prefers-reduced-motion:no-preference){
+ #syncNow[aria-busy=true] svg{animation:refreshSpin .85s linear infinite}
+ @keyframes refreshSpin{to{transform:rotate(360deg)}}
+}
+@media(max-width:400px){
+ .bar .brand{font-size:18px;gap:5px;white-space:nowrap}
+ #privateApp #syncNow #sync{font-size:11px;word-break:keep-all;line-height:1.25}
+ .bar #settings{padding:8px}
+ #syncNow{gap:3px}
+}
