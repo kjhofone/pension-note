@@ -320,7 +320,7 @@ nav a svg{display:none}
  #privateApp #lab article{padding:14px}
 }
 @media(max-width:360px){
- #privateApp .brand svg{width:26px}
+ #privateApp .brand .brand-icon{width:26px}
  #privateApp .brand{font-size:16px}
  #privateApp .subnav button{font-size:12px}
  #shortcuts a span{display:none}
@@ -949,3 +949,10 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #privateApp #rtSeek{background:linear-gradient(90deg,#8161dc,#29b39c) center/100% 4px no-repeat}
 #privateApp #rtHome .rtLine{margin:5px 0}
 #privateApp #rtGrowth .rtBenchRow small{color:var(--violet)}
+
+/* 연금노트 A+ */
+.brand img{display:block;flex:none;height:auto}
+.brand .brand-name{width:4.25em}
+#login .brand .brand-name{width:108px}
+#login .brand .brand-icon{width:40px}
+@media(max-width:650px){.bar .brand-icon{width:30px}}
