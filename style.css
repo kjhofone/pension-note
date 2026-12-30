@@ -416,3 +416,222 @@ html:has(#privateApp:not([hidden])){overscroll-behavior-y:contain}
  .bar #settings{padding:8px}
  #syncNow{gap:3px}
 }
+
+/* Portfolio summary, chart readout and asynchronous states */
+#assetHeadline{margin-bottom:14px;padding:14px 22px 24px;background:linear-gradient(110deg,#f1edff,#fff);border-color:#e1dcf8}
+#assetScope{font-size:15px;color:#514384;overflow-wrap:anywhere}
+#assetValue{margin:0 0 3px;font-size:34px;overflow-wrap:anywhere}
+#assetReturn{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 9px;font-size:14px;color:var(--muted)}
+#assetReturn :is(b,span){font-size:17px;font-weight:700}
+#assetHeadline #refresh{flex:none;color:var(--purple)}
+#quoteWarn:empty,#homeAssets:empty,#totals:empty,#coverageHint:empty{display:none}
+#homeAssets{grid-column:1;grid-row:5}
+#homeAssets>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;color:var(--muted);font-size:14px}
+#homeAssets strong{font-size:19px;margin:0;color:#242037;overflow-wrap:anywhere}
+#totals{grid-template-columns:repeat(2,minmax(0,1fr))}
+#firmTools[open]{width:100%}
+#firmTools .row{flex-wrap:wrap}
+.info summary,#firmLabel{cursor:pointer;color:#595276;font-weight:600;font-size:14px;padding:12px 0}
+#positions{margin:8px 0}
+#planBar{margin-top:12px}
+#model .metrics>div{min-width:0}
+.plotArea{position:relative}
+.incomeBubble{position:absolute;top:-12px;z-index:2;color:white;background:#2a1b54;border-radius:10px;padding:7px 10px;font-size:14px;max-width:100%;box-shadow:0 3px 14px #1a114433;pointer-events:none}
+#graph{touch-action:pan-y pinch-zoom}
+#graph text{fill:#575970}
+#boot{padding:8vh 0;text-align:center;max-width:510px;font-weight:600}
+#boot div{height:178px;margin:20px auto;border-radius:22px}
+.skeleton{position:relative;overflow:hidden;background:#e7e6f2;border-radius:12px}
+.skeleton:after{position:absolute;content:"";inset:0;background:linear-gradient(105deg,transparent 20%,#ffffff45,transparent 80%);pointer-events:none}
+#assetValue.skeleton{width:65%;color:transparent}
+@media(prefers-reduced-motion:no-preference){
+ .skeleton:after{animation:shine 1.35s infinite}
+ @keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+ button,.subnav button,nav a{transition:background-color .16s,color .16s,transform .16s}
+ button:active{transform:scale(.98)}
+ dialog[open]{animation:sheetIn .22s ease-out}
+ @keyframes sheetIn{from{opacity:.4;transform:translateY(32px)}}
+}
+@media(max-width:760px){
+ body{font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
+ #privateApp :is(button,select,input:not([type=checkbox]),summary),#login button,footer a,.bar .brand{min-height:44px}
+ #privateApp button{min-width:44px}
+ #privateApp :is(input:not([type=range]),select){font-size:16px}
+ #privateApp .bar :is(#privacy,#settings){width:44px;min-width:44px;height:44px}
+ .bar{gap:4px;height:64px}
+ #privateApp #syncNow #sync{font-size:12px}
+ #privateApp #syncNow{padding:2px}
+ .bar nav a{font-size:13px}
+ .heading{margin:14px 0;align-items:center;gap:8px}
+ .heading h1,#overview h1{font-size:22px;line-height:1.35}
+ .heading .primary{font-size:15px;padding:10px 14px;white-space:nowrap}
+ #privateApp:is([data-page=etf],[data-page=simulation]) #subtitle{display:none}
+ #household{margin:12px 0 0}
+ #privateApp #overview .row{margin:8px 0 4px}
+ #privateApp #editHouse{font-size:14px;padding:0 2px}
+ #privateApp #basis{margin:4px 0 12px;padding:0;background:transparent;font-size:14px}
+ #basis b{display:none}
+ #privateApp #basis select{flex:1;min-width:0;padding:8px 10px}
+ #privateApp #flowYear{padding:6px 8px}
+ #privateApp #cashPlan{padding:14px;margin-top:10px}
+ #houseText{font-size:14px;margin:2px 0 12px}
+ #cashPlan #outcome{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:18px;background:linear-gradient(122deg,#30216e,#5e3ac4)}
+ #cashPlan #outcome #flowCards{display:contents}
+ #cashPlan #outcome #flowCards>div{font-size:14px}
+ #cashPlan #outcome #flowCards>div:first-child{grid-row:1;grid-column:1/-1;padding-bottom:12px}
+ #cashPlan #outcome #flowCards>div:first-child strong{font-size:clamp(28px,8.6vw,34px);line-height:1.22;margin-top:4px}
+ #cashPlan #outcome #flowCards strong{font-size:19px}
+ #ring{grid-row:2/4;grid-column:2;width:105px;background:conic-gradient(#99f4d1 var(--filled),#ffffff36 0)}
+ #ring small{font-size:13px}
+ #ratio{font-size:21px}
+ #privateApp #coverageHint{font-size:14px;margin:0;padding:10px 6px}
+ #homeAssets>div{padding:10px 2px}
+ #totals{margin-top:14px}
+ #privateApp :is(#totals,#units,#keys,.ticks,.axis,#shortcuts a,#planBar,#planBar button,#summary p,#tax,#tax small,#rate,#subtitle,.metrics p,.legend,.explain,.entry summary small,#cashPlan summary,#cashPlan #milestones button,#quoteTime,#profiles button,#accountFilter button,.subnav button,#switch button,#firmLabel,#profit,footer p){font-size:14px}
+ #yearSlider{height:44px;margin:-3px 0}
+ #privateApp #milestones{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));max-height:188px}
+ #privateApp #milestones button{padding:8px}
+ #assetHeadline{padding:6px 16px 18px;margin-bottom:12px}
+ #assetHeadline .row{gap:5px;flex-wrap:wrap}
+ #assetHeadline #refresh{padding:0 2px}
+ #assetValue{font-size:clamp(28px,8.5vw,34px)}
+ #privateApp .subnav{margin-bottom:10px;gap:2px}
+ #privateApp .subnav button{padding:0 2px;letter-spacing:-.7px}
+ #privateApp #accountTools{padding:0 10px;gap:0}
+ #privateApp #accountTools .quoteHead{margin:0;padding:0}
+ #accountFilter{background:none;padding:0;gap:0}
+ #privateApp #accountFilter button{padding:0 6px}
+ #accountFilter .chosen{box-shadow:none;background:#ede9ff}
+ #firmTools{width:100%;border-top:1px solid var(--border)}
+ #privateApp #firmFilter{font-size:16px;max-width:60vw}
+ #privateApp #heldPanel{display:flex;flex-direction:column;padding:0 14px}
+ #positions{order:-1;margin:0;gap:0}
+ #positions .entry{border:0;border-bottom:1px solid var(--border);border-radius:0}
+ #privateApp #positions summary{padding:16px 0;font-size:16px}
+ #privateApp #positions summary>span{min-width:0;overflow-wrap:anywhere}
+ #positions .empty{padding:14px 0}
+ #privateApp #etfMini{margin:12px 0;padding:4px 12px}
+ #privateApp #planBar{padding:6px 12px;gap:5px;flex-wrap:wrap}
+ #summary .hero #paid{font-size:32px}
+ #privateApp #tax small{padding-left:0}
+ #privateApp .plot .row{gap:4px;flex-wrap:wrap}
+ #switch{padding:2px}
+ #privateApp #switch button{padding:4px 9px}
+ #model .metrics{flex-direction:column-reverse;align-items:stretch;gap:10px;margin:14px 0 8px}
+ #model .metrics>div{width:100%;padding:0;border:0}
+ #model .metrics>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ #model #balance{font-size:18px;margin:0}
+ #model #payment{font-size:32px;margin:0;color:var(--purple)}
+ #privateApp #chart{height:188px}
+ #privateApp .plot{padding:14px}
+ #privateApp #model #profit{margin-bottom:8px}
+ #privateApp #morePage button{justify-content:space-between;text-align:left;width:100%;border-bottom:1px solid var(--border);border-radius:0}
+ #modal{width:min(100%,580px);max-width:100%;max-height:94dvh;margin:auto auto 0;padding:0;border-radius:24px 24px 0 0;overflow:hidden}
+ #modal::backdrop{background:#0e0b236e;backdrop-filter:blur(3px)}
+ body:has(#modal[open]){overflow:hidden}
+ #form{display:flex;flex-direction:column;max-height:94dvh;padding:0 18px max(14px,env(safe-area-inset-bottom))}
+ #form>.row{flex:none;padding:12px 0 6px;border-bottom:1px solid var(--border)}
+ #form #fields{overflow-y:auto;overscroll-behavior:contain;padding:0 2px;scroll-padding:12px;min-height:0}
+ #form #saveForm{flex:none;margin:12px 0 0;min-height:50px;font-size:17px}
+ #form :is(#remove,#deleteBuy){color:#b32640;background:#fff1f2;padding:8px 12px}
+ #form #fill{color:var(--purple)}
+ #form input,#form select{max-width:100%}
+}
+@media(max-width:365px){
+ #privateApp .bar .brand{font-size:16px;gap:3px}
+ #privateApp #syncNow #sync{font-size:11px}
+ #privateApp .subnav button{font-size:13px}
+ #privateApp #retireTabs button[data-panel=compare]{flex:1.32}
+ #privateApp #overview h1{font-size:18px}
+ #privateApp #editHouse{font-size:13px}
+ #cashPlan #outcome{padding:14px}
+ #ring{width:94px}
+ #privateApp #units{font-size:12px}
+ #privateApp #summary .hero #paid{font-size:28px}
+ #privateApp #positions summary>span:nth-child(2){max-width:108px}
+}
+
+/* Respect the device theme across app, sign-in, chart and editor surfaces. */
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--surface:#1b1e2d;--raised:#262a3d;--lavender:#342d54;--ink:#f4f3ff;--soft:#bbbfd7;--link:#c4afff}
+ body{background:#10121d;color:var(--ink);--border:#383c52;--purple:var(--link);--muted:var(--soft)}
+ body :is(header,article,dialog,#login,#tax,.entry,.bar nav,#privateApp main table tr,#privateApp main table td,.donut b,#privateApp[data-page=simulation] #basis){background:var(--surface);border-color:var(--border);color:var(--ink)}
+ body :is(input:not([type=range]),select,textarea,#login input,#criteria input,#criteria select,#accountTools select,#basis select,#cashPlan #flowYear,.compact select,.compact input,#divYear,#fields input,#fields select,#profileBar button,#settings,#shortcuts a){background:var(--raised);border-color:#484b65;color:var(--ink)}
+ body :is(.subnav,#accountFilter,#switch,#etfStats,#assetGrid,#current,#months>div,#totals,#totals>div,#familyStats,th,.scroll th:first-child,#flowList th,#privateApp main table tr td:first-child,.entry[open] summary,.entry summary:hover,#cashPlan #milestones button,.skeleton){background:var(--raised);color:var(--ink);border-color:var(--border)}
+ body :is(#planBar,#coverageHint,#privateApp #privacy,#profileBar #newMember,#cashPlan #milestones button[aria-pressed=true],#tradeHead button,.insight,#divSum,#sumWeights,#yearTotals,#clearQuery,#pager button,.entryBody button,.bar nav a.active,.subnav [aria-pressed=true],#switch .active,#accountFilter .chosen,#shortcuts a:hover,#comparison tbody tr:nth-child(2) td,#privateApp.viewer #accessLabel,#percent,#sliders output,h3 i,#tax i){background:var(--lavender);color:#ddcfff;border-color:#73659d}
+ body :is(#assetHeadline,.hero){background:linear-gradient(120deg,#352957,#202139);color:var(--ink);border-color:#494268}
+ body :is(#homeAssets strong,#totals strong,.entry summary,#login #google,#familyStats strong,#assetGrid b,#assetValue,#balance,#credit,#privateApp #value,.hero strong,#privateApp #morePage button){color:var(--ink)}
+ body :is(.explain,#houseText,#homeAssets>div,.axis,.ticks,.legend,#units,#keys,#basis,#sharing,#assetReturn,.entry summary small,.entryBody span,.compact,#privateApp #accountFilter button:not(.chosen),.subnav button:not([aria-pressed=true]),#privateApp main td:before,#privateApp #planText,#accessLabel,#quoteTime,#quoteWarn,#assetHint,#profit,#criteria label,#scope){color:var(--soft)}
+ body :is(.hero p,#privateApp #assetScope,#cashPlan summary,summary,.info summary,#firmLabel,#etfMini summary,#editHouse,#editPlan,#editMember,#moveFirm,#targets,#refresh,#assetRefresh,#assetSetup,#rate,#export,#taxCompare b,#lab a,.ticks b,#logout,#login #fallback,#login #restart,footer a,#firstBuy,#accessManager,#reset,#retireLink){color:var(--link)}
+ body :is(#retireLink,#privateApp #etfMini,#positions .entry,#cashPlan details,#shortcuts a,footer,td,#form>.row){border-color:var(--border)}
+ body :is(.primary,#profileBar [aria-pressed=true]){background:#6942d0;color:white;border-color:#8b69f1}
+ body :is(#netPay,#syncNow,#sync,#privateApp .green i){color:#8de4ca}
+ body :is(.up,#notice,#deleteBuy,#remove,#form #remove,#form #deleteBuy){color:#ff93a3}
+ body :is(#form #deleteBuy,#form #remove){background:#50283b}
+ body .down{color:#88bdff}
+ body #privateApp #graph text{fill:var(--soft)}
+ #graph path[stroke="#7448e2"]{stroke:#ac90ff}
+ #graph path[stroke="#e7e8f1"]{stroke:#45495a}
+ .plotArea svg{background:linear-gradient(#45495a 1px,transparent 1px) 0 0/100% 50%;border-color:#636580}
+ .plotArea line{stroke:#fff}
+ .plotArea path{stroke:#ff9c8e}
+ #shortcuts a svg{stroke:#c8b6ff}
+ #shortcuts a:nth-child(2) svg{stroke:#89d9ca}
+ #shortcuts a:last-child svg{stroke:#91baff}
+ body #privateApp .green i{background:#1a483e}
+ body #privateApp #milestones button[aria-pressed=true]{outline:1px solid #a18ff7;outline-offset:-2px}
+ body button:hover:not(.primary){background-color:#343650;color:var(--ink)}
+ body .incomeBubble,body #tip{background:#ede8ff;color:#292143}
+}
+
+
+@media(max-width:760px){
+ #summary article:not(.hero) p{text-wrap:balance}
+ #privateApp #planBar{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ #planBar button{padding:3px}
+ #privateApp #ring small{white-space:nowrap}
+ #privateApp #switch button,#privateApp #close{min-width:44px}
+ #privateApp #outcome.skeleton{min-height:160px;display:flex}
+}
+@media(prefers-color-scheme:dark){
+ #privateApp footer p,#privateApp .explain,#privateApp #basis b,#privateApp #lab .compact,#privateApp #morePage .explain{color:var(--soft)}
+ #privateApp #profileBar [aria-pressed=true],#privateApp button.primary{background:#6841cd;color:white}
+ #privateApp #accountFilter .chosen,#privateApp #retireTabs [aria-pressed=true],#privateApp #assetTabs [aria-pressed=true],#privateApp #switch .active{background:#493675;color:#fff}
+ #privateApp .bar nav a.active{background:#413264;color:white}
+ #privateApp[data-page=simulation] #basis{background:#10121d}
+ #privateApp #summary .hero{background:linear-gradient(110deg,#392e62,#27243d)}
+ #privateApp #assetHeadline{background:linear-gradient(110deg,#2c2548,#1b1e2d)}
+ #privateApp #fields :is(input,select){color:var(--ink);background:var(--raised)}
+ #privateApp #fields :is(#deleteBuy,#remove){background:#50283b;color:#ffadba}
+}
+
+@media(prefers-color-scheme:dark){
+ #privateApp #waiting{background:var(--surface)}
+ #privateApp :is(#count,#pageIndex,#criteria label,#shield p,#accessList small){color:var(--soft)}
+ #privateApp :is(#shield strong,#logPanel>details summary,#strategies summary,.kind-buy,#profileBar #editMember,#comparison tbody tr:nth-child(2) td){color:var(--link)}
+ #privateApp .kind-sell{color:#9bc9ff}
+ #privateApp .kind-div{color:#86ebce}
+ #privateApp #criteria :is(input,select){background:var(--raised);border-color:#484b65;color:var(--ink)}
+ #privateApp #shortcuts a{background:var(--raised);color:var(--ink)}
+ #privateApp #comparison tbody tr:nth-child(2) td{background:var(--lavender)}
+}
+@media(max-width:760px){
+ #privateApp footer a{display:inline-flex;align-items:center}
+ #privateApp .entry summary{overflow-wrap:anywhere}
+ #privateApp #outcome #flowCards div:first-child strong{font-variant-numeric:tabular-nums}
+ #privateApp .subnav button{min-width:0}
+}
+
+
+@media(max-width:760px){
+ #privateApp main table td:before,#privateApp main table td,#privateApp #scenarios label{font-size:14px}
+ #privateApp #sliders input[type=range]{height:44px;border-block:19px solid transparent;background-clip:content-box!important;border-radius:22px;margin:-6px 0}
+ #privateApp #sliders input::-webkit-slider-thumb{width:22px;height:22px}
+ #privateApp #sliders label{margin:12px 0 2px}
+ #privateApp #tip{white-space:normal;font-size:14px;max-width:100%}
+}
+@media(prefers-color-scheme:dark){
+ #privateApp main table td:before,#privateApp #scenarios label,#privateApp #cashPlan label,#privateApp #comparison td:nth-child(4){color:var(--soft)}
+ #privateApp input::placeholder{color:#adb3cc;opacity:1}
+ #privateApp #shield article{background:var(--surface)}
+}
