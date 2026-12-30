@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>연금노트 · 우리 가족 은퇴 준비</title>
-<link rel="stylesheet" href="style.css?v=mobile90a"></head>
+<link rel="stylesheet" href="style.css?v=life6"></head>
 <body>
 <div hidden id="boot" class="wrap" role="status">연금 기록을 불러오는 중…<div class="skeleton"></div><div class="skeleton"></div></div>
 <form id="login">
@@ -44,7 +44,18 @@
 <strong id="assetValue"></strong><div id="assetReturn"></div><p id="quoteWarn" role="status"></p>
 </article>
 <div class="subnav" id="assetTabs" role="group" aria-label="자산 메뉴" hidden><button data-panel="hold">보유</button><button data-panel="mix">비중</button><button data-panel="dividends">분배금</button><button data-panel="log">거래 내역</button></div>
-<div class="subnav" id="retireTabs" role="group" aria-label="은퇴 메뉴" hidden><button data-panel="forecast">전망</button><button data-panel="compare">시나리오</button><button data-panel="risk">위험</button><button data-panel="taxes">세금</button><button data-panel="goal">목표</button></div>
+<div class="subnav" id="retireTabs" role="group" aria-label="은퇴 메뉴" hidden><button data-panel="forecast">전망</button><button data-panel="compare">시나리오</button><button data-panel="risk">위험</button><button data-panel="taxes">세금</button><button data-panel="goal">목표</button><button data-panel="family">가족 진단</button></div>
+<article id="life" hidden>
+<div class="row"><h2>가족 은퇴 진단</h2><button id="lifeBudget">생활비·물가 설정 ›</button></div>
+<p id="lifeSummary"></p>
+<div class="lifeInputs"><label>은퇴 나이<select id="lifeAge"></select></label><label>막내 기준 종료<select id="lifeEnd"></select></label><label>연 변동성<select id="lifeVol"></select></label></div>
+<div id="lifeReport" aria-live="polite"></div>
+<details><summary>계산 가정과 한계</summary>
+<p>표시 나이는 소유자 기준이며 종료 연도까지 포함합니다. 세 가지 비교 설정은 새로고침하면 초기화됩니다. 기본 은퇴 나이는 소유자의 사적연금 개시 나이입니다.</p>
+<p>은퇴 전 생활비는 근로소득 등으로 충당합니다. 각자 은퇴와 사적연금 개시 중 이른 시점 직전까지 연말에 목표액을 납입하며 올해는 미납 목표액만 반영합니다. 사적연금은 각자 지정한 개시 나이와 기간에 맞춰 잔액과 수령기 수익률로 매년 월액을 다시 계산합니다.</p>
+<p>총 재원은 분석 종료까지의 세전 연금 합계입니다. 국민연금은 입력한 실질 월액을 유지하고 사적연금은 물가를 반영해 현재 가치로 환산합니다. 은퇴 전 수령액과 연간 잉여금은 실질 수익률 0%로 이월합니다. 연말 자산에는 개시 전 계좌와 이월금이 포함됩니다. 자산이 소진돼도 국민연금은 계속될 수 있습니다.</p>
+<p>최소 나이는 현재부터 80세까지 1년씩 비교합니다. 성공 확률은 가족 모두에 매년 같은 시장 변동을 적용한 1,000회 중 매년 생활비가 충당된 비율입니다. 개인별 기대수익률에 로그정규 변동을 적용하며 같은 조건에서 같은 난수를 사용합니다. 나머지 결과는 변동 없는 기본 전망입니다. 세금·기타 소득·추가 지출은 제외한 추정치입니다.</p></details>
+</article>
 <p id="waiting" role="status" hidden>시세 확인 후 계산합니다. 전망에서 평가액을 직접 설정할 수도 있습니다.</p>
 <div id="planBar" class="row"><span id="planText"></span><button id="editPlan">개인 연금 설정 ›</button></div>
 <section id="summary">
@@ -137,7 +148,7 @@
 <div class="row"><h2>우리 가족 예상 연금</h2><select id="flowYear" aria-label="가족 연금 조회 연도"></select></div>
 <p id="houseText"></p>
 <div id="outcome"><div id="ring"><div><small>생활비 충족률</small><b id="ratio"></b></div></div><div id="flowCards" aria-live="polite"></div></div>
-<div id="homeAssets"></div><p id="coverageHint"></p>
+<div id="homeAssets"></div><p id="coverageHint"></p><button id="lifeOpen">은퇴 전 기간 준비율과 가족 진단 ›</button>
 <div id="trend">
 <div class="row"><b>연도별 월 연금</b><span id="units">좌우로 이동 · 단위 만 원</span></div>
 <div id="stacks"></div><div id="keys"></div>
@@ -157,6 +168,6 @@
 <p>소유자와 승인된 가족이 전체 기록을 함께 관리합니다. 설정에서 데이터를 백업할 수 있습니다.</p></footer>
 </main>
 <dialog id="modal" aria-labelledby="dialogTitle"><form id="form"><div class="row"><h2 id="dialogTitle"></h2><button type="button" id="close" aria-label="닫기">×</button></div><div id="fields"></div><button id="saveForm" class="primary">저장하기</button></form></dialog>
-</div><script src="config.js"></script><script src="app.js?v=mobile90a"></script></body></html>
+</div><script src="config.js"></script><script src="app.js?v=life6"></script></body></html>
 
 

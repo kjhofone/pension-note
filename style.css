@@ -635,3 +635,29 @@ html:has(#privateApp:not([hidden])){overscroll-behavior-y:contain}
  #privateApp input::placeholder{color:#adb3cc;opacity:1}
  #privateApp #shield article{background:var(--surface)}
 }
+
+#privateApp #retireTabs:not([hidden]),.lifeInputs,.lifeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#lifeOpen{display:block;margin:8px auto 16px;background:#7756db18;padding:10px 16px;border-radius:16px}
+#life{line-height:1.6;overflow-wrap:anywhere}
+#life p{margin:10px 0 16px}
+#life label{display:block;font-size:13px}
+#life select{display:block;margin:5px 0;width:100%;min-width:0;padding:6px;height:44px;font-size:16px}
+#life h3{margin:18px 0 6px}
+.lifeGrid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+.lifeGrid>div,.lifeAdvice{padding:14px;border-radius:16px;background:#8462ed16}
+#life .lifeGrid strong{display:block;font-size:clamp(20px,5vw,28px);letter-spacing:-.7px}
+#life .lifeGrid small{font-size:12px}
+#life .lifeAdvice h3{margin-top:0}
+.lifeAdvice{background:#14b89c18}
+#life summary{padding:12px 0;cursor:pointer;font-weight:700}
+.lifeRows{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));font-size:13px;text-align:right;gap:8px 4px;font-variant-numeric:tabular-nums}
+.lifeRows span{border-bottom:1px solid #80808030}
+@media(min-width:720px){#privateApp #retireTabs:not([hidden]){grid-template-columns:repeat(6,1fr)}.lifeGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#privateApp #retireTabs:not([hidden]){display:grid!important;height:auto!important}
+#life .lifeGrid>div{display:flex;flex-direction:column}
+#life .lifeGrid span{font-size:14px;word-break:keep-all}
+#life .lifeGrid strong{margin-top:auto}
+#life .lifeGrid small{min-height:3.2em;word-break:keep-all}
+#lifeSummary:after{content:" · 세전 · 현재 가치"}
+@media(max-width:400px){#life .lifeGrid>div{padding:10px}#life .lifeGrid span{font-size:13px;letter-spacing:-.5px}}
+#privateApp #retireTabs{grid-auto-flow:row}
