@@ -738,3 +738,90 @@ html:has(#privateApp:not([hidden])){overscroll-behavior-y:contain}
  #privateApp #annualGrid :is(th,td){font-size:13px;padding:6px}
  #privateApp #annualGrid table{min-width:740px!important}
 }
+
+/* Shared typography and controls */
+@font-face{font-family:Pretendard;src:url("PretendardVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;font-variant-numeric:tabular-nums;letter-spacing:-.025em;--accent:#6546e8;--track:#e5e4f1}
+@media(prefers-color-scheme:light){
+ body{background:#f6f7fb;color:#191f28;--purple:#6546e8;--muted:#59687e;--soft:#59687e;--surface:#fff}
+}
+@media(prefers-color-scheme:dark){body{--accent:#b8a1ff;--track:#464461}}
+#privateApp article,#login,dialog{border:0;border-radius:20px;box-shadow:none}
+#privateApp h2,#trend .row>b{font-size:18px;letter-spacing:-.035em}
+#privateApp .heading h1,#privateApp #overview h1{font-size:24px;letter-spacing:-.045em}
+#privateApp :is(button,select),#login button{border-radius:12px;box-shadow:none;min-height:44px}
+#privateApp :is(nav a,button,a)>svg:not(.brand svg){stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#privateApp :is(#editHouse,#lifeOpen)::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);margin-right:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#privateApp #overview .row{margin:18px 0 8px}
+#privateApp #editHouse{font-size:14px;padding-inline:2px}
+#privateApp #basis{gap:6px}
+#privateApp #basis select{font-size:15px;font-weight:600;padding:8px}
+#privateApp #cashPlan{padding:0;background:transparent;border:0;gap:0 28px;overflow:visible}
+#privateApp #houseText{font-size:14px;margin:0 0 12px}
+#privateApp #cashPlan #outcome{border-radius:22px;background:linear-gradient(120deg,#392585,#6546de);color:white}
+#privateApp #outcome #flowCards>div{font-size:15px;color:#f4f1ff}
+#privateApp #outcome #flowCards strong{word-break:keep-all;overflow-wrap:anywhere;font-size:20px;letter-spacing:-.035em}
+#privateApp #outcome #flowCards>div:first-child strong{font-size:clamp(32px,9.1vw,38px);color:#9af5d0}
+#privateApp #coverageHint{background:transparent;color:var(--soft);font-size:14px;text-align:left;padding:12px 0;margin:0;line-height:1.5}
+#privateApp #homeAssets>div{border-top:1px solid var(--border);padding:14px 0;font-size:15px}
+#privateApp #lifeOpen{display:flex;justify-content:space-between;margin:0;width:100%;font-size:15px;padding:12px 16px;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+#privateApp #trend{background:var(--surface);padding:22px;border-radius:20px}
+#privateApp #trend :is(.ticks,.axis,#units,#keys,#milestones button){font-size:14px;color:var(--soft)}
+#privateApp #trend #milestones button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+#privateApp #trend .ticks b{color:var(--accent)}
+#privateApp #keys{gap:8px 16px;margin:14px 0 18px}
+#privateApp #yearSlider{appearance:none;height:44px;margin:0;background:linear-gradient(to right,var(--accent) var(--progress),var(--track) var(--progress)) center/100% 5px no-repeat;accent-color:var(--accent)}
+#yearSlider::-webkit-slider-thumb{appearance:none;background:var(--accent);width:19px;height:19px;border:3px solid var(--surface);border-radius:50%;box-shadow:0 1px 5px #23124d45}
+#yearSlider::-moz-range-thumb{background:var(--accent);width:14px;height:14px;border:3px solid var(--surface);border-radius:50%}
+#privateApp #graph text{fill:var(--soft);font-family:inherit}
+#privateApp #totals{margin-top:24px}
+#privateApp #accountTools{background:transparent;padding:0 4px;margin:0}
+#privateApp #accountFilter{background:transparent;gap:4px}
+#privateApp #firmTools{padding:0;margin:4px 0;border:0}
+#privateApp #heldPanel{padding-top:6px}
+#privateApp #assetHeadline{border:0;box-shadow:none;border-radius:20px;background:var(--surface)}
+#privateApp #assetValue{font-size:clamp(30px,9vw,36px);letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere}
+#privateApp :is(.entry summary small,.explain,.legend,#quoteTime,#subtitle,footer p){font-size:14px;line-height:1.55}
+@media(min-width:1001px){
+ #privateApp[data-page=home] #workspace{display:grid;grid-template-columns:1fr auto;align-items:center}
+ #privateApp[data-page=home] #workspace>*{grid-column:1/-1;min-width:0}
+ #privateApp[data-page=home] #workspace #overview{grid-column:1}
+ #privateApp[data-page=home] #workspace #basis{grid-column:2;margin:24px 0 12px}
+ #privateApp #overview .row{justify-content:start;gap:24px;margin:24px 0 12px}
+ #privateApp #cashPlan #trend{grid-row:2/6;grid-column:2}
+ #privateApp #cashPlan #outcome{grid-row:2;min-height:260px}
+ #privateApp #cashPlan #coverageHint{grid-row:3}
+ #privateApp #cashPlan #homeAssets{grid-row:4}
+ #privateApp #cashPlan #lifeOpen{grid-row:5;grid-column:1}
+}
+@media(max-width:1000px){
+ #privateApp #cashPlan #homeAssets{grid-row:4}
+ #privateApp #cashPlan #trend{margin-top:24px;padding:18px 14px}
+}
+@media(max-width:760px){
+ #privateApp .wrap{width:calc(100% - 40px)}
+ #privateApp .bar nav a{font-size:13px}
+ #privateApp #overview .row{margin:10px 0 6px}
+ #privateApp #basis select{flex:1 1 0;padding-inline:6px;font-size:14px}
+ #privateApp #basis #flowTax{flex:1.3}
+ #privateApp #cashPlan #outcome{padding:20px}
+ #privateApp #trend #milestones button{font-size:13px}
+}
+@media(max-width:380px){
+ #privateApp .wrap{width:calc(100% - 32px)}
+ #privateApp #overview h1{font-size:21px}
+ #privateApp #editHouse{font-size:13px}
+ #privateApp #cashPlan #outcome{padding:16px}
+ #privateApp #basis select{padding-inline:3px}
+}
+@media(max-width:345px){
+ #privateApp #overview h1{font-size:18px}
+ #privateApp #basis select{font-size:13px}
+ #privateApp #outcome #flowCards strong{font-size:17px}
+}
+@media(prefers-color-scheme:dark){
+ body #privateApp #workspace #cashPlan,body #privateApp #workspace #coverageHint,
+ body #privateApp #portfolio #accountTools,body #privateApp #accountTools #accountFilter{background:transparent}
+ body #privateApp #workspace #coverageHint{color:var(--soft)}
+}
