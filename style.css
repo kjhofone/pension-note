@@ -1199,3 +1199,81 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #familyAssetDetail .memberAsset+.memberAsset{border-top:1px solid var(--border);margin-top:12px}
 #familyAssetDetail .memberAsset .line:first-child{font-size:17px;font-weight:700;margin-top:0}
 #familyAssetDetail .memberAsset button{width:100%;margin-top:12px}
+
+/* Asset overview and holdings */
+#privateApp #assetHeadline{padding:12px 18px 6px;background:linear-gradient(115deg,var(--surface) 40%,color-mix(in srgb,var(--surface),var(--accent) 6%));border:1px solid var(--border)}
+#privateApp #assetHeadline #assetScope{flex:0 1 auto;font-size:15px}
+#privateApp #assetHeadline #assetInfo{font-size:17px;padding:0 5px;color:var(--soft)}
+#assetHeadline #refresh{margin-left:auto}
+#privateApp #assetValue{font-size:clamp(27px,7vw,36px);font-weight:800;letter-spacing:-.04em}
+#privateApp #assetReturn{margin:6px 0;gap:5px 9px}
+#privateApp #assetReturn b,#privateApp #assetReturn span{font-size:16px}
+#privateApp #assetReturn span{border-radius:8px;padding:2px 6px;background:color-mix(in srgb,currentColor 8%,transparent)}
+#privateApp #cashSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0;padding:12px 0 0;border-top:1px solid var(--border)}
+#privateApp #cashSummary>*{text-align:left;display:block;min-width:0;font-size:13px;color:var(--soft);line-height:1.45;font-weight:500;padding:0}
+#privateApp #cashSummary b{display:block;font-size:16px;letter-spacing:-.03em;color:var(--inkPlus);margin-top:3px;overflow-wrap:anywhere}
+#privateApp #cashSummary #cashToggle:not(:disabled),#privateApp #cashSummary #cashToggle:not(:disabled) b{color:var(--em)}
+#cashToggle:disabled{opacity:1}
+#assetHeadline #cashNote,#assetHeadline #assetChange{font-size:13px;margin:6px 0;color:var(--soft)}
+#privateApp #assetHeadline :is(.info,#etfMini){display:inline-block;background:none;border:none;padding:0;margin:0 16px 0 0;vertical-align:top;max-width:100%}
+#privateApp #assetHeadline :is(.info,#etfMini)[open]{display:block;margin:0;width:100%;padding-bottom:12px}
+#privateApp #assetHeadline :is(.info,#etfMini) summary{color:var(--em);font-size:13px;font-weight:600;cursor:pointer;padding:10px 0;min-height:40px;margin:0}
+#privateApp #fundCheck{padding:0 14px;margin:8px 0;border:1px solid var(--border);background:var(--surface)}
+#privateApp #fundCheck.pendingFunds{background:var(--tint);border-color:transparent}
+#privateApp #fundCheck summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--em);padding:12px 0}
+#fundCheck[open]>div{padding-bottom:10px}
+#privateApp #fundCheck button{font-size:13px;margin:3px 4px 3px 0}
+#privateApp #idleCash{padding:6px 12px;background:var(--surface)}
+#privateApp #portfolio #heldPanel{padding:10px 16px 4px}
+#privateApp #heldPanel .holdingTitle{order:-2;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+#privateApp .holdingTitle #positionCount{color:var(--accent)}
+#privateApp #positionSort{width:auto;max-width:100%;font-size:14px;padding:4px 6px;margin:0;color:var(--em);font-weight:600;background:transparent;border:0}
+#positionSort option{background:var(--surface)}
+#privateApp #positions summary{align-items:center;gap:10px}
+#privateApp #positions summary>span{min-width:0;overflow-wrap:anywhere}
+#privateApp #positions summary{grid-template-columns:minmax(0,1fr) minmax(94px,38%) 12px}
+#privateApp #positions summary>span:nth-child(2){max-width:none}
+#privateApp #positions summary>span:nth-child(2) small{font-size:13px;margin:2px 0}
+#privateApp #positions summary>span:nth-child(2) small:last-child{font-size:12px}
+#privateApp #positions summary>span:first-child{word-break:keep-all}
+#privateApp #positions summary small{margin:3px 0;line-height:1.35;font-size:13px}
+#privateApp #positions summary small:is(.up,.down){font-weight:650}
+#privateApp #positions .up{color:#cb2541}
+#privateApp #positions .down{color:#175ed0}
+#privateApp #positions .entry:last-child{border-bottom:0}
+#privateApp #assetTabs{margin:10px 0}
+#privateApp #performanceView{display:grid;gap:12px;min-width:0;align-items:start}
+#privateApp #performanceView>*,#privateApp #annual{min-width:0;margin:0;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:17px}
+#privateApp #annual{margin:18px 0}
+#privateApp #performanceView>details{padding:0 16px}
+#privateApp #performanceView>details[open]{padding-bottom:16px}
+#privateApp #performanceView>details>summary,#compareCash>summary{padding:15px 0;color:var(--em);font-size:15px;font-weight:650;cursor:pointer}
+#privateApp #compareCash{margin-top:0;padding:0 12px}
+#privateApp #compareCash[open]{padding-bottom:12px}
+#privateApp #performanceView #futureAssets{background:var(--tint);color:var(--em);font-size:15px}
+
+#privateApp #performanceView #wYearPanel h3:first-child{display:none}
+@media(min-width:850px){
+ #privateApp #assetHeadline{padding:14px 26px 8px}
+ .assetNumbers{display:grid;grid-template-columns:1fr 1.45fr;gap:24px;align-items:center}
+ #privateApp #cashSummary{padding:0 0 0 28px;margin:0;border:0;border-left:1px solid var(--border);gap:16px}
+ #privateApp #cashSummary b{font-size:20px}
+ #privateApp #cashSummary>*{font-size:15px}
+ #privateApp #portfolio #accountTools #accountFilter button{padding:0 16px;font-size:15px}
+ #privateApp #portfolio #heldPanel{padding:12px 20px 22px}
+ #privateApp #positions .entry:last-child{border-bottom:1px solid var(--border)}
+ #privateApp #positions summary{padding:16px}
+ #privateApp #performanceView{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px 20px}
+ #historyPlus{grid-row:span 7}
+}
+@media(max-width:380px){
+ #privateApp #assetHeadline{padding:8px 12px 4px}
+ #privateApp #cashSummary b{font-size:14px}
+ #privateApp #assetHeadline #assetScope{font-size:14px}
+ #privateApp #positions summary{font-size:14px;gap:8px}
+ #privateApp #positions summary small{font-size:12px}
+}
+@media(prefers-color-scheme:dark){
+ #privateApp #positions .up{color:#ff93a3}
+ #privateApp #positions .down{color:#88bdff}
+}
