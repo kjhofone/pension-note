@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>연금노트 · 우리 가족 은퇴 준비</title>
-<meta name="app-build" content="114">
+<meta name="app-build" content="116">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#5938CC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10121d" media="(prefers-color-scheme: dark)">
@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="연금노트">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=107">
 <link rel="icon" sizes="192x192" href="./icon-192.png?v=107" type="image/png">
-<script defer src="./pwa.js?v=114"></script>
-<link rel="stylesheet" href="style.css?v=114"></head>
+<script defer src="./pwa.js?v=116"></script>
+<link rel="stylesheet" href="style.css?v=116"></head>
 <body>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <form method="dialog" class="row"><img src="./icon-192.png?v=107" width="38" height="38" alt=""><h2 id="installTitle">연금노트 앱 설치</h2><button aria-label="닫기">×</button></form>
@@ -42,13 +42,15 @@
 <div id="pullStatus" role="status" aria-live="polite"></div>
 <main class="wrap" id="workspace">
 <div id="notice" role="alert">내 기록을 불러오는 중입니다.</div>
+<article class="plus" id="depositNext" hidden></article>
 <section id="rtHome" class="rt" hidden>
 <div class="rtLine"><h2>가족 연금 총자산</h2><small id="rtStamp"></small></div>
 <div id="rtValue"></div>
 <div class="rtLine"><span>누적 납입원금</span><b id="rtPaid"></b></div>
 <div class="rtLine"><span>납입 대비 손익</span><b id="rtNet"></b></div>
 <div class="rtLine"><span>단순 누적수익률</span><b id="rtRate"></b></div>
-<a href="#history" id="rtJump">개인별 자산 성장과 목표 확인 ›</a></section>
+<a href="#etf" id="rtJump">개인별 자산 성장과 목표 확인 ›</a></section>
+<article class="plus" id="depositHome" hidden></article>
 <div id="overview">
 <div class="row"><h1>우리 가족 은퇴 준비</h1><button id="editHouse">생활비·물가 설정</button></div>
 </div>
@@ -76,7 +78,7 @@
 <div class="row"><b id="assetScope"></b><button id="refresh" aria-label="ETF 시세 새로고침"><small id="quoteTime"></small> ↻</button></div>
 <strong id="assetValue"></strong><div id="cashSummary"></div><div id="assetReturn"></div><p id="cashNote" hidden></p><p id="assetChange"></p><p id="quoteWarn" role="status"></p>
 </article>
-<div class="subnav" id="assetTabs" role="group" aria-label="자산 메뉴" hidden><button data-panel="hold">보유</button><button data-panel="mix">비중</button><button data-panel="dividends">분배금</button><button data-panel="log">거래 내역</button></div>
+<div class="subnav" id="assetTabs" role="group" aria-label="자산 메뉴" hidden><button data-panel="hold">보유</button><button data-panel="mix">비중</button><button data-panel="dividends">분배금</button><button data-panel="log">거래 내역</button><button data-panel="growth">성과</button></div>
 <div class="subnav" id="retireTabs" role="group" aria-label="은퇴 메뉴" hidden><button data-panel="forecast">전망</button><button data-panel="compare">시나리오</button><button data-panel="risk">위험</button><button data-panel="taxes">세금</button><button data-panel="goal">목표</button><button data-panel="family">가족 진단</button></div>
 <article id="life" hidden>
 <div class="row"><h2>가족 은퇴 진단</h2><button id="lifeBudget">생활비·물가 설정</button></div>
@@ -114,11 +116,12 @@
 <article class="green"><h3><i data-i="bag"></i>개인형 IRP</h3><strong id="irp"></strong><progress max="900" aria-label="합산 공제 한도 사용률" id="irpBar"></progress><p id="irpLeft"></p></article>
 </section>
 <div id="tax"><i data-i="receipt"></i><b>예상 세액공제</b><span id="credit"></span><small id="maximum"></small><button id="rate"></button></div>
+<article class="plus" id="depositList" hidden></article>
 <article class="plus" id="payPlus" hidden>
 <div class="line"><h2>월별 납입 계획</h2><button data-plus="repeat" class="writePlus">정기 납입 설정</button></div>
 <div id="payText"></div><div id="monthStrip"></div>
 <div class="actions"><button class="writePlus" data-plus="apply">이번 달 입금 확인</button><button data-plus="ics">캘린더 일정 받기</button></div>
-<p>실제 입금 후 확인하면 연간 누적액에 더합니다. 월 표시는 이 기능으로 반영한 이력이며 연간 합계 수정과 별개입니다.</p>
+<p>체크 표시는 정기 납입을 반영한 달입니다. 이미 건별로 기록한 입금은 다시 확인하지 마세요.</p>
 </article>
 <article class="plus" id="historyPlus" hidden>
 <div class="line"><h2>자산 성장</h2><button data-plus="point" class="writePlus">오늘 기록</button></div>
@@ -137,7 +140,7 @@
 <div class="rt rtBox">
 <div class="rtLine"><strong id="rtPerson"></strong><small>실제 납입 기준</small></div>
 <div class="rtLine"><span>연환산 수익률 · XIRR</span><b id="rtXirr"></b></div>
-<p id="rtMessage"></p><button id="rtDates">실제 납입일 입력 ›</button>
+<p id="rtMessage"></p><button id="rtDates">월별 납입 내역 관리 ›</button>
 <small>중도 인출이 없는 계좌 기준입니다. 비교용 평가금과 미래 가정은 반영하지 않습니다.</small></div>
 <div id="rtGrowth" class="rt">
 <div class="rtLine"><h3>자산 성장</h3><small id="rtEnds"></small></div>
@@ -266,6 +269,6 @@
 <button type="button" class="primary" id="applyUpdate" hidden>지금 업데이트</button>
 </div>
 </dialog>
-<script src="config.js?v=114"></script><script src="app.js?v=114"></script></body></html>
+<script src="config.js?v=116"></script><script src="app.js?v=116"></script></body></html>
 
 

@@ -992,3 +992,17 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #fields .bankPanel{margin:10px 0;border:0}
 #fields .bankPanel summary{cursor:pointer;color:var(--em);font-size:15px;line-height:1.5;padding:11px 0;overflow-wrap:anywhere}
 #privateApp.viewer #defaultBanks{display:none!important}
+
+/* Deposit journal */
+#depositHome,#depositList,#depositNext{margin:14px 0;min-width:0;overflow-wrap:anywhere}
+#depositNext{border:1px solid var(--violet);scroll-margin-top:80px}
+#privateApp :is(#depositHome,#depositList,#depositNext) button{min-height:44px;padding:8px 12px;margin:3px 4px 3px 0}
+#privateApp :is(#depositHome,#depositNext) :is([data-deposit=apply],[data-deposit=buy]),#privateApp #depositHome:not(:has([data-deposit=apply])) [data-deposit=add]{background:#5938cc;color:white}
+#depositList details,#depositHome details{border-top:1px solid #9287af44;margin-top:10px;padding:6px 0}
+#depositList summary,#depositHome summary{padding:12px 0;cursor:pointer;font-weight:700}
+.depRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0;border-top:1px solid #9287af33;font-size:14px}
+.depRow>div{flex:1 1 112px}
+.depRow small{display:block;margin-top:4px}
+#depPreview{font-weight:700;line-height:1.6;margin:12px 0;word-break:keep-all}
+#fields [data-deposit=delete]{color:#ce4343}
+#privateApp #assetTabs button{min-width:0;white-space:normal;word-break:keep-all;min-height:44px}
