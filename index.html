@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>연금노트 · 나의 은퇴 준비</title>
-<meta name="app-build" content="131">
+<meta name="app-build" content="132">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#5938CC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10121d" media="(prefers-color-scheme: dark)">
@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="연금노트">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=107">
 <link rel="icon" sizes="192x192" href="./icon-192.png?v=107" type="image/png">
-<script defer src="./pwa.js?v=131"></script>
-<link rel="stylesheet" href="style.css?v=131"></head>
+<script defer src="./pwa.js?v=132"></script>
+<link rel="stylesheet" href="style.css?v=132"></head>
 <body>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <form method="dialog" class="row"><img src="./icon-192.png?v=107" width="38" height="38" alt=""><h2 id="installTitle">연금노트 앱 설치</h2><button aria-label="닫기">×</button></form>
@@ -50,7 +50,7 @@
 <main class="wrap" id="workspace">
 <div id="tradeAction" class="plus" hidden></div>
 <div id="notice" role="alert">내 기록을 불러오는 중입니다.</div>
-<article class="plus" id="depositNext" hidden></article>
+<article class="plus" id="depositNext" aria-label="납입 후 ETF 매수 기록" aria-live="polite" hidden></article>
 <div id="basis"><b>월 연금 표시</b><select id="flowYear" aria-label="연금 조회 연도"></select>
 <select id="flowTax" aria-label="사적연금 과세 기준"><option value="gross">세전</option><option value="net">사적연금 세후</option></select>
 <select id="worth" aria-label="금액 기준"><option value="real">현재 가치</option><option value="nominal">미래 가치</option></select></div>
@@ -106,7 +106,8 @@
 <p id="waiting" role="status" hidden>시세 확인 후 계산합니다. 전망에서 평가액을 직접 설정할 수도 있습니다.</p>
 <div id="planBar" class="row"><span id="planText"></span><button id="editPlan">개인 연금 설정 ›</button></div>
 <section id="summary">
-<article class="hero"><h3>올해 납입액 <span id="percent"></span></h3><strong id="paid"></strong><p id="left"></p>
+<article class="hero"><div class="row"><h3>올해 납입액 <span id="percent"></span></h3><button class="writePlus" id="setAnnualGoal">목표 설정 ›</button></div>
+<strong id="paid"></strong><span id="depositTarget"></span>
 <svg class="art" viewBox="0 0 160 132" aria-hidden="true">
 <defs>
 <linearGradient id="gold"><stop stop-color="#ffba39"/><stop offset=".24" stop-color="#ffe391"/><stop offset=".6" stop-color="#ffbc38"/><stop offset=".9" stop-color="#f39925"/></linearGradient>
@@ -119,11 +120,23 @@
 <path d="M108 38Q101 5 143 7Q141 39 108 38M104 47Q72 49 70 22Q100 20 104 47" fill="url(#leaf)"/>
 <g transform="translate(48 86) rotate(-15)"><circle r="31" cx="5" fill="#ef9c26"/><circle r="31" fill="#ffdc6d" stroke="#fff4bd" stroke-width="2"/><circle r="24" fill="#ffbc37" stroke="#fba527" stroke-width="2"/><path d="M-14 -10L-7 11 0 -8 7 11 14 -10M-17 0H17" fill="none" stroke="#fff2bd" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
 <path fill="#9168ed" d="M38 16q0 11 10 11-10 0-10 11 0-11-10-11 10 0 10-11M148 40q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7"/></svg>
-<progress id="totalBar" max="900"></progress></article>
+<progress id="totalBar" max="900" aria-label="연간 납입 목표 달성률"></progress><p id="left"></p><p id="monthlyNeed"></p></article>
 <article><h3><i data-i="wallet"></i>연금저축펀드</h3><strong id="fund"></strong><progress max="600" aria-label="연금저축 공제 한도 사용률" id="fundBar"></progress><p id="fundLeft"></p></article>
 <article class="green"><h3><i data-i="bag"></i>개인형 IRP</h3><strong id="irp"></strong><progress max="900" aria-label="합산 공제 한도 사용률" id="irpBar"></progress><p id="irpLeft"></p></article>
 </section>
-<div id="tax"><i data-i="receipt"></i><b>예상 세액공제</b><span id="credit"></span><small id="maximum"></small><button id="rate"></button></div>
+<div id="tax">
+<div class="taxHead"><i data-i="receipt"></i><b>예상 세액공제</b><span id="credit"></span></div>
+<details><summary>공제 대상 잔여 한도 <b id="maximum"></b></summary>
+<div class="row">공제 대상 납입액 <b id="eligiblePaid"></b></div>
+<div class="row">예상 최대 공제액 <b id="maxCredit"></b></div>
+<div class="row">적용 공제율 <button id="rate"></button></div>
+<p class="explain">연금저축과 IRP의 공제 대상 납입액에 설정한 공제율을 적용한 추정치입니다. 실제 공제액은 납부할 세액에 따라 달라집니다.</p></details></div>
+<div class="subnav" id="depositTabs" role="group" aria-label="납입 메뉴" hidden>
+<button data-dep-pane="list" aria-controls="depositList">납입 내역</button>
+<button data-dep-pane="years" aria-controls="ledger">연도별</button>
+<button data-dep-pane="plan" aria-controls="payPlus">납입 계획</button>
+</div>
+<section id="ledger"><article><div class="row"><h2>연도별 납입 내역</h2><button id="export">CSV 저장 ↓</button></div><button class="writePlus" id="editAnnualTotal">연간 누적액 직접 수정 ›</button><div id="records"></div></article></section>
 <article class="plus" id="depositList" hidden></article>
 <article class="plus" id="payPlus" hidden>
 <div class="line"><h2>월별 납입 계획</h2><button data-plus="repeat" class="writePlus">정기 납입 설정</button></div>
@@ -281,7 +294,7 @@
 </div>
 </div>
 </article>
-<section id="ledger"><article><div class="row"><h2>연도별 납입 내역</h2><button id="export">CSV 저장 ↓</button></div><div id="records"></div></article></section>
+
 <footer id="moreFooter" hidden><details><summary>계산 기준과 유의사항</summary>
 <p>납입액 입력은 만 원, ETF 거래 내역은 원 단위입니다. 현재 나이부터 수령 직전 나이까지 매년 말 개인별 연간 목표액을 납입합니다. 첫해에는 올해 목표의 미납분만 추가합니다. 올해를 온전한 1년으로 보고 현재 평가액부터 연복리로 계산합니다. ETF 자동 평가에서는 두 계좌의 ETF 평가액, 자동 계산한 예수금, 별도 기타 자산을 합산합니다. 투자 원금은 누적 납입액과 미기록 매수 자금, 기타 자산, 향후 납입액의 합계입니다. 매수는 납입으로 기록되지 않습니다. ETF가 없으면 납입 원금과 기존 수동 조정액을 사용합니다.</p>
 <p>수령 개시 후 추가 납입 없이 연 수익률을 월 복리로 환산해 매월 말 같은 금액을 인출하고 마지막에 잔액이 0원이 되는 가정입니다. 자산 그래프는 명목금액이며 세금·수수료·세액공제 재투자는 제외합니다. 실제 수익은 달라질 수 있습니다. 일반적인 연금수령은 만 55세 이상, 가입 5년 경과 등의 요건이 있으며 개인별 수령한도와 과세는 반영하지 않습니다.</p>
@@ -300,6 +313,6 @@
 <button type="button" class="primary" id="applyUpdate" hidden>지금 업데이트</button>
 </div>
 </dialog>
-<script src="config.js?v=131"></script><script src="app.js?v=131"></script></body></html>
+<script src="config.js?v=132"></script><script src="app.js?v=132"></script></body></html>
 
 
