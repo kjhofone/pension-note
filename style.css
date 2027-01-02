@@ -948,7 +948,7 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #rtHome h2,#rtGrowth h3{margin:0;font-size:16px}
 #rtValue{font-size:clamp(22px,5.9vw,31px);font-weight:800;letter-spacing:-.8px;margin:8px 0}
 #rtStamp,.rt small,#annual .rt small{font-size:12px;opacity:.83}
-#rtHome a{color:var(--violet);display:block;font-size:14px;font-weight:bold;text-decoration:none;padding:12px 0 1px;margin-top:10px;border-top:1px solid #8883}
+#rtHome #rtJump{width:100%;text-align:left;color:var(--violet);display:block;border-radius:0;font-size:14px;font-weight:bold;text-decoration:none;padding:12px 0 1px;margin-top:10px;border-top:1px solid #8883}
 .rtBox{padding:14px 0;border-top:1px solid #8883;margin-top:14px}
 #rtCurve{display:block;width:100%;height:auto;max-height:265px;cursor:crosshair;touch-action:pan-y}
 #rtSeek{width:100%;margin:0;height:30px;accent-color:#8057ec}
@@ -1191,3 +1191,11 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 
 #flowList td>span:has([data-offset]){display:contents;pointer-events:none}
 #flowList button[data-offset]{pointer-events:auto;position:relative;z-index:1}
+
+#privateApp #rtHome #rtJump{border-radius:0;min-height:44px;padding:8px 0 0}
+#familyAssetDetail .assetSum{padding:16px;background:var(--tint);border-radius:16px;color:var(--em)}
+#familyAssetDetail strong{font-size:25px;margin:3px 0 0;overflow-wrap:anywhere}
+#familyAssetDetail .memberAsset{padding:16px 0 4px}
+#familyAssetDetail .memberAsset+.memberAsset{border-top:1px solid var(--border);margin-top:12px}
+#familyAssetDetail .memberAsset .line:first-child{font-size:17px;font-weight:700;margin-top:0}
+#familyAssetDetail .memberAsset button{width:100%;margin-top:12px}
