@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>연금노트 · 우리 가족 은퇴 준비</title>
-<meta name="app-build" content="118">
+<meta name="app-build" content="119">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#5938CC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10121d" media="(prefers-color-scheme: dark)">
@@ -9,12 +9,12 @@
 <meta name="apple-mobile-web-app-title" content="연금노트">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=107">
 <link rel="icon" sizes="192x192" href="./icon-192.png?v=107" type="image/png">
-<script defer src="./pwa.js?v=118"></script>
-<link rel="stylesheet" href="style.css?v=118"></head>
+<script defer src="./pwa.js?v=119"></script>
+<link rel="stylesheet" href="style.css?v=119"></head>
 <body>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <form method="dialog" class="row"><img src="./icon-192.png?v=107" width="38" height="38" alt=""><h2 id="installTitle">연금노트 앱 설치</h2><button aria-label="닫기">×</button></form>
-<p>앱을 설치하면 아이콘을 눌러 바로 열 수 있어요. 기록과 시세를 보려면 인터넷이 필요해요.</p>
+<p>기록과 시세를 보려면 인터넷이 필요해요.</p>
 <p role="status" id="installHint"></p>
 <button type="button" class="primary" hidden id="installConfirm">연금노트 앱 설치하기</button>
 <div id="installSteps">
@@ -34,7 +34,7 @@
 <div hidden id="boot" class="wrap" role="status">연금 기록을 불러오는 중…<div class="skeleton"></div><div class="skeleton"></div></div>
 <form id="login">
 <div class="brand"><img class="brand-icon" src="./icon-192.png?v=107" width="34" height="34" alt=""><img class="brand-name" src="./wordmark.svg" width="94" height="26" alt="연금노트"></div>
-<h1>내 연금 기록 열기</h1><p>소유자 또는 초대받은 Google 계정으로 로그인하세요.</p>
+<h1>로그인</h1><p>소유자 또는 초대받은 Google 계정만 이용할 수 있습니다.</p>
 <button type="button" id="google" hidden disabled><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.09-1.92 3.27-4.75 3.27-8.1Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77C14.73 18.23 13.48 18.62 12 18.62c-2.86 0-5.29-1.93-6.16-4.53H2.15v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.09a6.6 6.6 0 0 1 0-4.18V7.07H2.15a11 11 0 0 0 0 9.86z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.56 10.56 0 0 0 12 1 11 11 0 0 0 2.15 7.07l3.69 2.84C6.71 7.31 9.14 5.38 12 5.38Z"/></svg>Google로 계속하기</button>
 <button type="button" id="fallback" hidden>이메일로 로그인</button>
 <div id="emailForm" hidden><label>이메일<input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
@@ -45,7 +45,7 @@
 <nav aria-label="주 메뉴"><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>홈</a><a href="#etf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4m5 4V6m5 10V9"/></svg>자산</a><a href="#history"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h17v14H3zM3 6l14-3v3M21 11h-6v4h6z"/></svg>납입</a><a href="#simulation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-10m-7 0h7v7"/></svg>은퇴</a><a href="#more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>더보기</a></nav>
 <button id="syncNow" type="button" title="가족 기록과 ETF 시세 새로고침" aria-label="가족 기록과 ETF 시세 새로고침"><small id="sync" aria-live="polite"></small><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6M3 20v-6h6M4 9a8.5 8.5 0 0 1 16.5 1M20 15a8.5 8.5 0 0 1-16.5-1"/></svg></button><button type="button" id="privacy" aria-pressed="false" aria-label="금액 숨기기" title="금액 숨기기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path id="slash" d="M3 3L21 21"/></svg></button><button id="settings" aria-label="설정" title="설정 및 백업"><i data-i="gear"></i></button></div></header>
 <div id="shield" class="wrap" hidden>
-<article><strong>••• 만 원</strong><h2>금액과 개인정보를 숨겼습니다</h2><p>가족 이름, 그래프, 거래 내역도 함께 가립니다.</p><button class="primary" id="reveal">다시 표시</button><p>화면 표시만 바뀌며 계정 잠금 기능은 아닙니다.</p></article></div>
+<article><strong>••• 만 원</strong><h2>금액과 개인정보를 숨겼습니다</h2><p>가족 이름·그래프·거래 내역 포함</p><button class="primary" id="reveal">다시 표시</button><p>화면 표시만 바뀌며 계정 잠금 기능은 아닙니다.</p></article></div>
 <div id="pullStatus" role="status" aria-live="polite"></div>
 <main class="wrap" id="workspace">
 <div id="notice" role="alert">내 기록을 불러오는 중입니다.</div>
@@ -56,7 +56,7 @@
 <div class="rtLine"><span>누적 납입원금</span><b id="rtPaid"></b></div>
 <div class="rtLine"><span>투자원금 대비 손익</span><b id="rtNet"></b></div>
 <div class="rtLine"><span>단순 누적수익률</span><b id="rtRate"></b></div>
-<p id="rtReason" hidden></p><a href="#etf" id="rtJump">개인별 자산 성장과 목표 확인 ›</a></section>
+<p id="rtReason" hidden></p><a href="#etf" id="rtJump">개인별 자산 성장과 목표 ›</a></section>
 <article class="plus" id="depositHome" hidden></article>
 <div id="overview">
 <div class="row"><h1>우리 가족 은퇴 준비</h1><button id="editHouse">생활비·물가 설정</button></div>
@@ -80,7 +80,7 @@
 <button data-plus="prefs">홈 구성 · 즐겨찾기 · 글자 크기</button>
 <button data-plus="alerts">납입 · 리밸런싱 알림 보기</button>
 <button data-plus="terms">연금 지표 설명</button></article>
-<article id="morePage" hidden><h2>설정과 데이터</h2><button hidden type="button" data-install aria-haspopup="dialog"><img src="./icon-192.png?v=107" width="26" height="26" alt="">연금노트 앱 설치<span aria-hidden="true">›</span></button><button class="writePlus" id="defaultBanks">기본 금융기관 설정 ›</button><button id="openSettings">세액공제율 설정 · 가족 기록 백업 및 복원 ›</button><button id="openBudget">목표 생활비 · 물가상승률 설정 ›</button><p class="explain">위에서 프로필을 선택해 가족 정보를 관리하세요. 조회 전용 계정은 지정한 범위의 기록만 볼 수 있습니다. 공동 편집자는 모든 구성원의 기록을 수정하고 삭제할 수 있습니다.</p></article>
+<article id="morePage" hidden><h2>설정과 데이터</h2><button hidden type="button" data-install aria-haspopup="dialog"><img src="./icon-192.png?v=107" width="26" height="26" alt="">연금노트 앱 설치<span aria-hidden="true">›</span></button><button class="writePlus" id="defaultBanks">기본 금융기관 설정 ›</button><button id="openSettings">세액공제율 설정 · 가족 기록 백업 및 복원 ›</button><button id="openBudget">목표 생활비 · 물가상승률 설정 ›</button><p class="explain">조회 전용은 지정된 기록만 볼 수 있고, 공동 편집자는 가족 전체 기록을 수정·삭제할 수 있습니다.</p></article>
 <article id="assetHeadline" hidden>
 <div id="allValue" hidden></div>
 <div class="row"><b id="assetScope"></b><button id="refresh" aria-label="ETF 시세 새로고침"><small id="quoteTime"></small> ↻</button></div>
@@ -96,7 +96,7 @@
 <div class="lifeInputs"><label>은퇴 나이<select id="lifeAge"></select></label><label>막내 기준 종료<select id="lifeEnd"></select></label><label>연 변동성<select id="lifeVol"></select></label></div>
 <div class="plus"><button data-plus="terms">ⓘ 준비율과 모의 충당률의 차이</button>
 <details id="caseBook"><summary>은퇴 조건 저장 · 비교</summary>
-<p>현재 가족 자산으로 매번 다시 계산합니다. 은퇴 나이는 소유자 기준이며 추가 납입액은 소유자의 연간 목표에 더합니다.</p>
+<p>현재 가족 자산과 소유자의 은퇴 나이를 기준으로 계산합니다. 추가 납입액은 소유자의 연간 목표에 더합니다.</p>
 <div id="cases"></div><button data-plus="case" class="writePlus">＋ 비교 조건 저장</button></details></div>
 <div id="lifeReport" aria-live="polite"></div>
 <details><summary>계산 가정과 한계</summary>
@@ -131,7 +131,7 @@
 <div class="line"><h2>월별 납입 계획</h2><button data-plus="repeat" class="writePlus">정기 납입 설정</button></div>
 <div id="payText"></div><div id="monthStrip"></div>
 <div class="actions"><button class="writePlus" data-plus="apply">이번 달 입금 확인</button><button data-plus="ics">캘린더 일정 받기</button></div>
-<p>체크 표시는 정기 납입을 반영한 달입니다. 이미 건별로 기록한 입금은 다시 확인하지 마세요.</p>
+<p id="repeatNote">✓ 표시된 달은 정기 납입이 반영됐습니다. 이미 건별로 기록한 입금은 다시 확인하지 마세요.</p>
 </article>
 <article class="plus" id="historyPlus" hidden>
 <div class="line"><h2>자산 성장</h2><button data-plus="point" class="writePlus">오늘 기록</button></div>
@@ -159,10 +159,10 @@
 <input type="range" min="0" step="1" id="rtSeek" aria-label="자산 변화 조회 연도">
 <div id="rtRead" aria-live="polite"></div>
 <div class="rtBox"><h3>목표별 첫 도달 연도</h3>
-<div id="rtGoals"></div><small>목표를 누르면 해당 연도를 봅니다. 확인된 평가금과 위 조건의 전망을 사용하며 미확인은 조회 기간에 도달 기록이 없는 경우입니다.</small></div>
+<div id="rtGoals"></div><small>실제 평가금과 전망 기준 · 미확인은 조회 기간 내 도달 기록 없음</small></div>
 <details class="rtBox" open><summary>미국 지수와 연간 수익률 비교</summary>
 <div id="rtBench"></div>
-<p>아래쪽 %p는 내 연금 수익률에서 해당 지수 수익률을 뺀 값입니다. 연초 일괄 납입 가정을 사용하며 XIRR과 다릅니다.</p>
+<p>차이(%p) = 내 연금 수익률 − 지수 수익률. 연초 일괄 납입 가정을 사용하며 XIRR과 다릅니다.</p>
 <small>2017~2025년 · 연말에 세 자료가 모두 있는 마지막 날 기준. 미국 가격지수를 원화로 환산한 연간 변동률이며 배당은 제외합니다. 내 연금에는 분배금이 포함될 수 있습니다. 진행 중인 해와 자료가 없는 해는 제외합니다.</small>
 <p>FRED 자료 · <a href="https://fred.stlouisfed.org/series/SP500" target="_blank" rel="noopener">S&amp;P 500</a> · <a href="https://fred.stlouisfed.org/series/NASDAQ100" target="_blank" rel="noopener">나스닥100</a> · <a href="https://fred.stlouisfed.org/series/DEXKOUS" target="_blank" rel="noopener">원/달러</a></p></details></div>
 <p><b class="yearKey">평가금</b>　<b class="yearKey">누적 투자원금</b> · 원 단위 · 좌우로 이동</p>
@@ -177,7 +177,7 @@
 </details>
 <details id="reportPlus" class="plus" hidden><summary>월간 리포트</summary>
 <label>조회 월<input type="month" id="reportMonth"></label>
-<div id="reportBody"></div><button data-plus="reportCsv">월간 리포트 다운로드</button></details>
+<div id="reportBody"></div><button data-plus="reportCsv">리포트 다운로드</button></details>
 <div class="plus" id="importPlus" hidden><button data-plus="import" class="writePlus">거래 CSV · 엑셀 가져오기</button></div>
 <section id="portfolio" hidden>
 <article id="accountTools">
@@ -235,7 +235,7 @@
 <article id="strategies"><h2>수령 기간별 세금 비교</h2><details><summary>기준 시나리오 · 나이별 세금과 세후 월액 · 명목금액</summary><div class="scroll" id="taxYears"></div></details>
 <details><summary>과세 가정과 제외 항목</summary><p class="explain">정기 사적연금 추정치입니다. 개인 연금 설정에서 입력한 미공제 원금을 먼저 차감합니다. 연 과세액 1,500만 원 이하는 만 70세 미만 5.5%, 70~79세 4.4%, 80세 이상 3.3%, 초과 시 과세액 전체에 분리과세 16.5%를 가정합니다(지방소득세 포함). 종합과세, 퇴직급여 이체분, 다른 연금계좌, 연금수령한도 초과분과 국민연금 세금은 반영하지 않아 실제 수령액과 다를 수 있습니다. <a target="_blank" rel="noopener" href="https://ems.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7889&amp;mi=6453">국세청 과세 안내 ↗</a></p></details>
 
-<p class="explain">같은 개시 자산을 기간별로 나눠 받는 경우입니다. 월액은 첫해, 총액은 전체 기간의 명목금액입니다. 선택한 기간을 강조합니다.</p>
+<p class="explain">같은 개시 자산을 기간별로 나눠 받는 경우입니다. 월액은 첫해, 총액은 전체 기간의 명목금액입니다.</p>
 <div class="scroll" id="taxCompare"></div><p class="explain" id="limitNote"></p>
 <label class="compact">가정한 종합과세 실효세율 (%)<input id="effective" type="number" min="0" max="100" step="0.1" placeholder="지방세 포함"></label>
 <p class="insight" id="taxOption"></p>
@@ -267,7 +267,7 @@
 <p>수령 개시 후 추가 납입 없이 연 수익률을 월 복리로 환산해 매월 말 같은 금액을 인출하고 마지막에 잔액이 0원이 되는 가정입니다. 자산 그래프는 명목금액이며 세금·수수료·세액공제 재투자는 제외합니다. 실제 수익은 달라질 수 있습니다. 일반적인 연금수령은 만 55세 이상, 가입 5년 경과 등의 요건이 있으며 개인별 수령한도와 과세는 반영하지 않습니다.</p>
 <p>본인 부담금 중 연금저축 최대 600만 원, IRP 포함 최대 900만 원에 선택한 공제율을 적용합니다. 다른 계좌와 특례는 제외하며 과거 기록에도 동일한 기준을 적용합니다. 실제 환급액은 결정세액 등에 따라 달라집니다.</p>
 <a href="https://d.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875" target="_blank" rel="noopener">국세청 세액공제 안내 ↗</a>　<a href="https://in.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7885&mi=6605" target="_blank" rel="noopener">연금수령 요건 ↗</a></details>
-<p>소유자와 승인된 가족이 전체 기록을 함께 관리합니다. 설정에서 데이터를 백업할 수 있습니다.</p></footer>
+</footer>
 </main>
 <dialog id="modal" aria-labelledby="dialogTitle"><form id="form"><div class="row"><h2 id="dialogTitle"></h2><button type="button" id="close" aria-label="닫기">×</button></div><div id="fields"></div><button id="saveForm" class="primary">저장하기</button></form></dialog>
 </div><dialog id="appUpdate" aria-labelledby="updateTitle">
@@ -279,6 +279,6 @@
 <button type="button" class="primary" id="applyUpdate" hidden>지금 업데이트</button>
 </div>
 </dialog>
-<script src="config.js?v=118"></script><script src="app.js?v=118"></script></body></html>
+<script src="config.js?v=119"></script><script src="app.js?v=119"></script></body></html>
 
 
