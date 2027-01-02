@@ -1155,3 +1155,39 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #annualScope{display:block;font-size:13px;color:var(--soft);margin-top:12px}
 
 #summary{scroll-margin-top:90px}
+
+/* Family pension detail */
+#privateApp #incomeOpen{width:100%;margin-top:16px;background:var(--tint);color:var(--em);font-size:15px}
+#privateApp #ring #coverageInfo{background:transparent;position:relative;min-height:0;color:white;gap:2px;padding:0;line-height:1.4;font-size:13px}
+#coverageInfo::before{content:"";position:absolute;inset:-10px -4px}
+#privateApp #ring #coverageInfo small{font-size:12px}
+#privateApp #incomeView{scroll-margin-top:88px;min-width:0}
+#privateApp #incomeView #basis{position:static;margin:12px 0;flex-wrap:wrap;background:none}
+#privateApp #incomeView #basis select{min-width:0;flex:1 1 80px}
+#privateApp #incomeView #basis #flowTax{flex:1.4 1 104px}
+#privateApp #incomeView #basis select{flex-basis:67px;padding-inline:3px}
+#incomeView #basis b{display:none}
+#incomeView summary,#moreFooter summary{cursor:pointer;color:var(--accent);font-weight:650;padding:10px 0}
+#incomeView details{padding:0;margin-top:12px}
+#incomeView .scroll{overflow:auto;white-space:nowrap}
+#incomeView #flowList button[aria-pressed=true]{color:var(--em);background:var(--tint)}
+#privateApp #moreFooter{background:var(--surface);border-radius:18px;padding:8px 18px 16px;margin-top:16px}
+#moreFooter details{margin:0;padding:0;border:none}
+#privateApp #moreFooter #logout{margin:8px 0 0;color:var(--em);background:var(--tint);width:100%}
+@media(min-width:720px){#privateApp #retireTabs:not([hidden]){grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:719px){
+ #privateApp #retireTabs:not([hidden]){grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+ #retireTabs button{grid-column:span 3}
+ #retireTabs button:nth-child(n+5){grid-column:span 4}
+ #privateApp #ring #coverageInfo small{font-size:11px}
+ #privateApp #incomeView{padding:14px}
+}
+
+#privateApp #flowList button{scroll-margin-block:88px;min-width:64px}
+#flowList{scroll-padding-top:44px}
+#privateApp #incomeView,#privateApp #cashPlan{margin-bottom:22px}
+#privateApp #incomeView #basis{gap:5px}
+#privateApp #ring #coverageInfo:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+#flowList td>span:has([data-offset]){display:contents;pointer-events:none}
+#flowList button[data-offset]{pointer-events:auto;position:relative;z-index:1}
