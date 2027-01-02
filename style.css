@@ -1017,10 +1017,7 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #depFilters select{flex:1 1 0;min-width:0;padding:5px;font-size:13px;min-height:44px}
 #depFilters select:last-child{flex:1.25}
 #currentOwner{font-weight:700;margin:12px 0;overflow-wrap:anywhere}
-#allValue{border-bottom:1px solid #9997b755;padding-bottom:10px;margin-bottom:12px}
-#allValue .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
-#allValue strong{font-size:24px}
-#privateApp :is(#idleCash,#fundCheck,#allValue) button,#maxQty{padding:8px 10px;min-height:44px;margin:3px;border:1px solid #9485be80;border-radius:12px}
+#privateApp :is(#idleCash,#fundCheck) button,#maxQty{padding:8px 10px;min-height:44px;margin:3px;border:1px solid #9485be80;border-radius:12px}
 #idleCash,#fundCheck{margin:12px 0;padding:14px;border-radius:16px;border:1px solid #958aba55}
 #idleCash summary{cursor:pointer;padding:7px 0}
 #fundCheck>div+div{border-top:1px solid #958aba55;padding-top:10px;margin-top:10px}
@@ -1104,12 +1101,6 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #privateApp #assetReturn{font-size:14px;margin:5px 0 0;line-height:1.35}
 #privateApp #cashSummary{font-size:13px;gap:6px 12px;margin:4px 0;line-height:1.3}
 #privateApp #assetHeadline p:empty{display:none}
-#privateApp #allValue{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 5px;padding:0 0 4px;margin-bottom:3px;font-size:13px}
-#privateApp #allValue[hidden]{display:none}
-#privateApp #allValue .line{display:contents}
-#privateApp #allValue strong{font-size:18px;order:1}
-#privateApp #allValue p{order:3;width:100%;margin:0;font-size:12px}
-#privateApp #allValue button{order:2;margin:0;min-height:38px;padding:5px 8px;font-size:12px}
 #privateApp #assetTabs{margin:6px 0}
 #privateApp #portfolio{margin:0;gap:8px}
 #privateApp #accountTools{margin:0;display:flex;align-items:center;gap:5px;padding:0;flex-wrap:wrap}
@@ -1277,3 +1268,15 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
  #privateApp #positions .up{color:#ff93a3}
  #privateApp #positions .down{color:#88bdff}
 }
+#selectedAccount{min-width:0;padding:8px 16px;background:var(--tint);border-radius:16px;overflow-wrap:anywhere}
+#selectedAccount .scopeHead,#selectedAccount .scopeValues{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
+#selectedAccount .scopeHead{justify-content:space-between}
+#selectedAccount .scopeHead b{font-size:14px}
+#privateApp #allAccounts{font-size:13px;color:var(--em);padding:0 4px}
+#selectedAccount strong{font-size:21px;margin:0}
+#selectionGain{font-weight:650;font-size:14px}
+#selectionBreakdown{color:var(--soft);font-size:13px;margin:4px 0}
+#selectedAccount details{margin:0;border:none;padding:0}
+#selectedAccount summary{font-size:13px;color:var(--em);cursor:pointer;padding:10px 0}
+#selectedStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:12px;padding:8px 0}
+#selectedStats p{font-size:13px;color:var(--soft)}

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>연금노트 · 나의 은퇴 준비</title>
-<meta name="app-build" content="128">
+<meta name="app-build" content="129">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#5938CC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10121d" media="(prefers-color-scheme: dark)">
@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="연금노트">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=107">
 <link rel="icon" sizes="192x192" href="./icon-192.png?v=107" type="image/png">
-<script defer src="./pwa.js?v=128"></script>
-<link rel="stylesheet" href="style.css?v=128"></head>
+<script defer src="./pwa.js?v=129"></script>
+<link rel="stylesheet" href="style.css?v=129"></head>
 <body>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <form method="dialog" class="row"><img src="./icon-192.png?v=107" width="38" height="38" alt=""><h2 id="installTitle">연금노트 앱 설치</h2><button aria-label="닫기">×</button></form>
@@ -67,7 +67,6 @@
 <button data-plus="terms">연금 지표 설명</button></article>
 <article id="morePage" hidden><h2>설정과 데이터</h2><button hidden type="button" data-install aria-haspopup="dialog"><img src="./icon-192.png?v=107" width="26" height="26" alt="">연금노트 앱 설치<span aria-hidden="true">›</span></button><button class="writePlus" id="defaultBanks">기본 금융기관 설정 ›</button><button id="openSettings">세액공제율 설정 · 가족 기록 백업 및 복원 ›</button><button id="openBudget">목표 생활비 · 물가상승률 설정 ›</button><p class="explain">조회 전용은 지정된 기록만 볼 수 있고, 공동 편집자는 가족 전체 기록을 수정·삭제할 수 있습니다.</p></article>
 <article id="assetHeadline" hidden>
-<div id="allValue" hidden></div>
 <div class="row"><b id="assetScope"></b><button id="assetInfo" aria-label="자산과 수익률 계산 기준" aria-haspopup="dialog">ⓘ</button><button id="refresh" aria-label="ETF 시세 새로고침"><small id="quoteTime"></small> ↻</button></div>
 <div class="assetNumbers"><div><strong id="assetValue"></strong><div id="assetReturn"></div></div>
 <div id="cashSummary"><div><span id="principalLabel">투자원금</span><b id="assetPrincipal"></b></div><div>ETF 평가액<b id="etfAmount"></b></div><button id="cashToggle" aria-controls="idleCash" aria-expanded="false">예수금 ›<b id="cashAmount"></b></button></div></div>
@@ -176,7 +175,14 @@
 <article id="accountTools">
 <div class="row quoteHead"><div id="accountFilter"><button data-a="-1">전체</button><button data-a="0">연금저축펀드</button><button data-a="1">IRP</button></div></div>
 <details id="firmTools"><summary id="firmLabel">금융기관 필터</summary><div class="row"><label class="compact">금융기관<select id="firmFilter"></select></label><button id="moveFirm" hidden>미지정 거래 분류 ›</button></div>
-</details></article><article id="heldPanel">
+</details></article>
+<div id="selectedAccount" hidden>
+<div class="scopeHead"><b id="selectionName"></b><button id="allAccounts">전체 계좌 보기</button></div>
+<div class="scopeValues" aria-live="polite"><strong id="selectionValue"></strong><span id="selectionGain"></span></div>
+<div id="selectionBreakdown"></div>
+<details class="info"><summary>선택 계좌 손익 상세</summary><div id="selectedStats"></div></details>
+</div>
+<article id="heldPanel">
 <div class="holdingTitle"><h2>보유 종목 <span id="positionCount"></span></h2>
 <select id="positionSort" aria-label="보유 종목 정렬"><option value="value">평가액순</option><option value="profit">평가손익순</option><option value="rate">수익률순</option><option value="name">종목명순</option></select></div>
 <div class="scroll" id="positions"></div>
@@ -292,6 +298,6 @@
 <button type="button" class="primary" id="applyUpdate" hidden>지금 업데이트</button>
 </div>
 </dialog>
-<script src="config.js?v=128"></script><script src="app.js?v=128"></script></body></html>
+<script src="config.js?v=129"></script><script src="app.js?v=129"></script></body></html>
 
 
