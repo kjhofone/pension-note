@@ -1006,3 +1006,10 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #depPreview{font-weight:700;line-height:1.6;margin:12px 0;word-break:keep-all}
 #fields [data-deposit=delete]{color:#ce4343}
 #privateApp #assetTabs button{min-width:0;white-space:normal;word-break:keep-all;min-height:44px}
+
+#installGuide > button{width:100%;font-size:16px;margin-top:8px}
+#installGuide #installNever{background:transparent;border:0;color:inherit;text-decoration:underline;font-size:14px;box-shadow:none}
+#installGuide #installSteps{padding:14px;background:var(--lavender);border-radius:16px;line-height:1.6}
+#installSteps p,#installGuide ol{margin:6px 0 0}
+#installSteps svg{vertical-align:middle}
+#installGuide #installSteps li{color:inherit}

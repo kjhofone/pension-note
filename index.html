@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>연금노트 · 우리 가족 은퇴 준비</title>
-<meta name="app-build" content="116">
+<meta name="app-build" content="117">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#5938CC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10121d" media="(prefers-color-scheme: dark)">
@@ -9,21 +9,28 @@
 <meta name="apple-mobile-web-app-title" content="연금노트">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=107">
 <link rel="icon" sizes="192x192" href="./icon-192.png?v=107" type="image/png">
-<script defer src="./pwa.js?v=116"></script>
-<link rel="stylesheet" href="style.css?v=116"></head>
+<script defer src="./pwa.js?v=117"></script>
+<link rel="stylesheet" href="style.css?v=117"></head>
 <body>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <form method="dialog" class="row"><img src="./icon-192.png?v=107" width="38" height="38" alt=""><h2 id="installTitle">연금노트 앱 설치</h2><button aria-label="닫기">×</button></form>
-<p>홈 화면에서 연금노트를 바로 열 수 있어요. 기록과 시세를 보려면 인터넷 연결이 필요합니다.</p>
-<button type="button" class="primary" hidden id="installConfirm">앱 설치하기</button>
+<p>앱을 설치하면 아이콘을 눌러 바로 열 수 있어요. 기록과 시세를 보려면 인터넷이 필요해요.</p>
 <p role="status" id="installHint"></p>
+<button type="button" class="primary" hidden id="installConfirm">연금노트 앱 설치하기</button>
 <div id="installSteps">
-<details id="installApple"><summary>아이폰 · 아이패드</summary>
-<ol><li>Safari에서 연금노트를 엽니다.</li><li>공유 버튼을 누르고 <b>홈 화면에 추가</b>를 선택하세요.</li><li>‘웹 앱으로 열기’가 보이면 켜고 <b>추가</b>를 누르세요.</li></ol></details>
-<details id="installChrome"><summary>안드로이드 · PC</summary>
-<ol><li>Chrome에서 연금노트를 엽니다.</li><li>오른쪽 위 <b>⋮</b> 메뉴에서 <b>홈 화면에 추가</b> → <b>설치</b>를 선택하세요.</li><li>PC에서는 주소창의 설치 아이콘을 누르세요.</li></ol></details>
-<p>설치 메뉴가 없으면 Safari 또는 Chrome에서 직접 열어 주세요. 이미 설치했다면 홈 화면의 아이콘으로 실행하세요.</p>
-</div></dialog>
+<div id="installKakao" hidden><b>카카오톡에서 열었어요</b>
+<p>화면의 더보기(⋯) 메뉴에서 <strong id="externalBrowser"></strong>를 선택하세요. 메뉴가 없으면 링크를 복사해 브라우저 주소창에 붙여 넣으세요.</p></div>
+<div id="installApple" hidden><b>Safari에서 이렇게 해보세요</b>
+<ol><li><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9H3V22H21V9H19M12 15V2M7 7L12 2L17 7"/></svg> <b>공유</b>를 누르세요. 안 보이면 ⋯ 메뉴를 열어보세요.</li>
+<li><b>⊞ 홈 화면에 추가</b>를 선택하세요.</li>
+<li>‘웹 앱으로 열기’가 보이면 켜고 <b>→ 추가</b>를 누르세요.</li></ol></div>
+<div id="installChrome" hidden><b>Chrome에서 설치하기</b>
+<p id="mobileInstall">오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> → <b>설치</b>를 누르세요.</p>
+<p id="desktopInstall">주소창 오른쪽의 설치 아이콘을 누르고 <b>설치</b>를 선택하세요.</p></div>
+</div>
+<button type="button" id="installSkip">설치 없이 시작하기</button>
+<button type="button" id="installNever">다시 보지 않기</button>
+</dialog>
 <div hidden id="boot" class="wrap" role="status">연금 기록을 불러오는 중…<div class="skeleton"></div><div class="skeleton"></div></div>
 <form id="login">
 <div class="brand"><img class="brand-icon" src="./icon-192.png?v=107" width="34" height="34" alt=""><img class="brand-name" src="./wordmark.svg" width="94" height="26" alt="연금노트"></div>
@@ -269,6 +276,6 @@
 <button type="button" class="primary" id="applyUpdate" hidden>지금 업데이트</button>
 </div>
 </dialog>
-<script src="config.js?v=116"></script><script src="app.js?v=116"></script></body></html>
+<script src="config.js?v=117"></script><script src="app.js?v=117"></script></body></html>
 
 

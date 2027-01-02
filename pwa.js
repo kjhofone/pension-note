@@ -6,6 +6,27 @@
   const message = document.getElementById('installHint')
   const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  const kakao = /KAKAOTALK/i.test(navigator.userAgent)
+  const android = /Android/i.test(navigator.userAgent)
+  const reminder = 'pension-note.install.next'
+  function remember(when) {
+    try { localStorage.setItem(reminder, String(when)) } catch {}
+  }
+  function shouldOffer() {
+    if (location.search || location.hash || typeof guide.showModal !== 'function') return false
+    try { return Date.now() >= Number(localStorage.getItem(reminder)) } catch { return false }
+  }
+  document.getElementById('installKakao').hidden = !kakao
+  document.getElementById('externalBrowser').textContent = apple ? 'Safari로 열기' : '다른 브라우저로 열기 → Chrome'
+  document.getElementById('installApple').hidden = kakao || !apple
+  document.getElementById('installChrome').hidden = kakao || apple
+  document.getElementById('mobileInstall').hidden = !android
+  document.getElementById('desktopInstall').hidden = android
+  document.getElementById('installSkip').onclick = () => guide.close()
+  document.getElementById('installNever').onclick = () => {
+    remember(Infinity)
+    guide.close()
+  }
   let promptEvent, installed = false
   function update() {
     const hide = installed || standalone.matches || navigator.standalone === true
@@ -15,23 +36,28 @@
     document.getElementById('installSteps').hidden = !confirm.hidden
   }
   window.addEventListener('beforeinstallprompt', event => {
-    if (apple) return
+    if (apple || kakao) return
     event.preventDefault()
     promptEvent = event
     update()
   })
   window.addEventListener('appinstalled', () => {
+    remember(Infinity)
     installed = true
     promptEvent = null
     update()
   })
   standalone.addEventListener('change', update)
-  for (const button of buttons) button.onclick = () => {
+  function openGuide() {
     message.textContent = ''
-    document.getElementById('installApple').open = apple
-    document.getElementById('installChrome').open = !apple
     update()
-    guide.showModal()
+    if (!installed && !standalone.matches && !navigator.standalone && !guide.open) guide.showModal()
+  }
+  for (const button of buttons) button.onclick = openGuide
+  if (standalone.matches || navigator.standalone) remember(Infinity)
+  else if (shouldOffer() && !document.querySelector('dialog[open]')) {
+    openGuide()
+    remember(Date.now() + 7 * 86400000)
   }
   confirm.onclick = async () => {
     if (!promptEvent) return
