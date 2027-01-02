@@ -867,7 +867,6 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #widgets .mini:first-child{border-left:4px solid #7754df}
 #privateApp .plus progress{width:100%;--accent:#7960da;margin:2px 0 7px;height:7px}
 #privateApp #guideDeck{margin:16px 0 8px;grid-column:1/-1}
-#privateApp #guideDeck>.line{margin:0 0 8px}
 #privateApp #guideDeck .actions{margin-bottom:0}
 #privateApp #guideDeck .mini .actions button{flex:auto;padding:8px}
 #privateApp #guideDeck #widgets:empty{display:none}
@@ -1035,6 +1034,7 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #privateApp[data-page=home] #cashPlan{display:block;margin:0}
 #homeSummary,#homeLower{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 #homeLower{margin-top:16px;align-items:start}
+#homeLower:has(#guideDeck[hidden] + #trend[hidden]){display:none}
 #privateApp #homeSummary #rtHome,#privateApp #homeSummary #depositHome,#privateApp #homeLower #guideDeck,#privateApp #homeLower #trend{margin:0;grid-area:auto;min-width:0}
 #privateApp #homeSummary #rtHome{padding:15px 17px;background:linear-gradient(110deg,var(--surface),color-mix(in srgb,var(--surface),var(--accent) 7%));border-color:var(--border)}
 #privateApp #rtHome .rtLine{margin:0}
@@ -1066,14 +1066,14 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #depositHome details{margin:6px 0 0;padding:0}
 #depositHome summary{padding:10px 0 0;font-size:14px}
 #homeLower #widgets{display:grid;grid-template-columns:minmax(0,1fr)}
-#homeLower #wHome:empty,#homeLower #widgets>.mini:only-child:has([data-plus^="go-"]):not(:has(p)) h3{display:none}
+#optionsPlus #wHome:empty,#homeLower #widgets>.mini:only-child:has([data-plus^="go-"]):not(:has(p)) h3{display:none}
 #homeLower #widgets>.mini:only-child:not(:has(p,progress)){background:none;border:0;padding:0;margin:0}
 @media(min-width:900px){
- #homeSummary,#homeLower{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:18px 24px}
+ #homeSummary,#homeLower:has(#guideDeck:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:18px 24px}
  #homeSummary #retirement{grid-area:1/2/3/3}
  #privateApp #homeSummary #rtHome,#privateApp #homeSummary #depositHome{padding:22px}
  #privateApp #retirement #outcome{padding:26px;gap:18px}
- #privateApp #homeLower #trend{grid-column:2}
+ #privateApp #homeLower #guideDeck:not([hidden]) + #trend{grid-column:2}
 }
 @media(max-width:420px){
  #privateApp #retirement #outcome{padding:15px;gap:8px}
