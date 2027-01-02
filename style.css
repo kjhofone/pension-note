@@ -997,7 +997,6 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #depositHome,#depositList,#depositNext{margin:14px 0;min-width:0;overflow-wrap:anywhere}
 #depositNext{border:1px solid var(--violet);scroll-margin-top:80px}
 #privateApp :is(#depositHome,#depositList,#depositNext) button{min-height:44px;padding:8px 12px;margin:3px 4px 3px 0}
-#privateApp :is(#depositHome,#depositNext) :is([data-deposit=apply],[data-deposit=buy]),#privateApp #depositHome:not(:has([data-deposit=apply])) [data-deposit=add]{background:#5938cc;color:white}
 #depositList details,#depositHome details{border-top:1px solid #9287af44;margin-top:10px;padding:6px 0}
 #depositList summary,#depositHome summary{padding:12px 0;cursor:pointer;font-weight:700}
 .depRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0;border-top:1px solid #9287af33;font-size:14px}
@@ -1063,10 +1062,6 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #retirement #ring{grid-area:1/2;width:clamp(92px,24vw,126px)}
 #privateApp #retirement #coverageHint{padding:9px 0}
 #privateApp #homeSummary #depositHome{padding:16px;background:var(--surface)}
-#depositHome .paymentInfo,#depositHome .paymentActions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-#depositHome .paymentInfo strong{font-size:22px}
-#depositHome .paymentInfo span{font-size:13px;color:var(--soft)}
-#depositHome .paymentActions button{margin:0;flex:auto;padding:8px}
 #depositHome p{margin:6px 0;font-size:14px}
 #depositHome details{margin:6px 0 0;padding:0}
 #depositHome summary{padding:10px 0 0;font-size:14px}
@@ -1089,12 +1084,9 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 
 #homeSummary #retirement{display:block;min-width:0}
 #privateApp #homeSummary #retirement #basis{margin:4px 0 8px}
-#privateApp #homeSummary #depositHome .line,#depositHome .paymentInfo strong{margin:0}
-#privateApp #depositHome .paymentActions button{padding:8px;margin:0}
 #privateApp #depositHome details{padding:0;margin:6px 0 0;border-bottom:0}
 #privateApp #depositHome summary{padding:10px 0 0}
 #privateApp #depositHome p{margin:6px 0}
-#privateApp #depositHome .paymentInfo{margin-top:4px}
 #privateApp #homeSummary #retirement #lifeOpen{min-height:44px}
 @media(min-width:900px){
  #homeSummary{padding-top:16px}
@@ -1151,3 +1143,15 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #privateApp #portfolio #accountTools #firmTools:not([open]){width:auto;max-width:41%;margin:0}
 #privateApp #portfolio #accountTools #accountFilter button{padding:0 3px}
 #privateApp #portfolio #accountTools #accountFilter{font-size:13px}
+#privateApp #depositNext [data-deposit=buy]{background:#5938cc;color:white}
+#privateApp #depositHome .line{margin:0}
+#depositHome .line a{color:var(--accent);font-weight:650;font-size:14px;display:flex;align-items:center;min-height:44px}
+#depositHome .annualAmounts,#depositHome .annualRow{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;color:var(--soft);font-size:14px}
+#depositHome .annualAmounts strong{font-size:clamp(23px,5vw,29px);margin:0;color:var(--inkPlus)}
+#depositHome .annualAmounts b{margin-left:auto;color:var(--em);font-size:18px}
+#privateApp #depositHome progress{margin:10px 0 16px;height:9px;--accent:var(--em)}
+#depositHome .annualRow{justify-content:space-between;margin:7px 0}
+#depositHome .annualRow b{font-size:16px;color:var(--inkPlus);margin-left:auto}
+#annualScope{display:block;font-size:13px;color:var(--soft);margin-top:12px}
+
+#summary{scroll-margin-top:90px}

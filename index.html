@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>연금노트 · 우리 가족 은퇴 준비</title>
-<meta name="app-build" content="122">
+<meta name="app-build" content="123">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#5938CC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10121d" media="(prefers-color-scheme: dark)">
@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="연금노트">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=107">
 <link rel="icon" sizes="192x192" href="./icon-192.png?v=107" type="image/png">
-<script defer src="./pwa.js?v=122"></script>
-<link rel="stylesheet" href="style.css?v=122"></head>
+<script defer src="./pwa.js?v=123"></script>
+<link rel="stylesheet" href="style.css?v=123"></head>
 <body>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <form method="dialog" class="row"><img src="./icon-192.png?v=107" width="38" height="38" alt=""><h2 id="installTitle">연금노트 앱 설치</h2><button aria-label="닫기">×</button></form>
@@ -242,7 +242,19 @@
 </div>
 <p id="houseText"></p>
 <div id="outcome"><div id="ring"><div><small>생활비 충족률</small><b id="ratio"></b></div></div><div id="flowCards" aria-live="polite"></div></div>
-<p id="coverageHint"></p><button id="lifeOpen">가족 진단 보기</button></section><article class="plus" id="depositHome" hidden></article>
+<p id="coverageHint"></p><button id="lifeOpen">가족 진단 보기</button></section>
+<article class="plus" id="depositHome" hidden>
+<div class="line"><h2>올해 납입 현황</h2><a href="#history">상세보기 ›</a></div>
+<div class="annualAmounts"><strong id="annualPaid"></strong><span id="annualTarget"></span><b id="annualPercent"></b></div>
+<progress id="annualProgress" aria-label="올해 납입 목표 달성률"></progress>
+<div class="annualRow" id="annualLeftRow"><span>목표까지 남은 금액</span><b id="annualLeft"></b></div>
+<div class="annualRow"><span>예상 세액공제</span><b id="annualCredit"></b></div>
+<small id="annualScope"></small>
+<details id="firstSteps" hidden><summary>처음 시작하기</summary>
+<p>① 기본 금융기관과 연간 목표를 설정하세요.</p><button data-deposit="banks">금융기관 설정</button><button data-deposit="plan">목표 설정</button>
+<p>② 기존 납입액은 연간 합계로 한 번만 등록하세요.</p><button data-deposit="annual">연간 합계 입력</button>
+<p>③ 새 입금은 납입 메뉴에서 기록하고 매수한 ETF는 자산에서 등록하세요.</p></details>
+</article>
 </div>
 <div id="homeLower"><div id="guideDeck" class="plus">
 <div class="line"><h2>나의 홈</h2><button data-plus="prefs">홈 편집</button></div>
@@ -253,7 +265,7 @@
 <div id="stacks"></div><div id="keys"></div>
 <div id="milestones" role="group" aria-label="주요 수령 연도로 이동"></div>
 </div>
-</div><div id="totals"></div>
+</div>
 <details id="peopleDetail"><summary>선택 연도 가족별 수령액</summary><div class="scroll" id="flowPeople"></div></details>
 <details id="flowDetails"><summary>연도별 월 수령액과 부족액</summary><div class="scroll" id="flowList"></div></details>
 <details><summary>생활비 충족률 계산 기준</summary><p class="explain">생활비 충족률은 선택한 연도에 가족 전체의 연금으로 목표 생활비를 충당하는 비율입니다. 소득이 목표보다 크면 100%를 넘을 수 있습니다. 근로소득 등은 제외합니다. 현재 가치는 사적연금 월액을 물가로 할인하며, 미래 가치는 생활비와 국민연금 입력액을 물가만큼 올립니다. 국민연금은 세금 차감 없이 계산합니다. 기본 연도는 가족 중 가장 먼저 연금을 받는 해입니다.</p></details>
@@ -276,6 +288,6 @@
 <button type="button" class="primary" id="applyUpdate" hidden>지금 업데이트</button>
 </div>
 </dialog>
-<script src="config.js?v=122"></script><script src="app.js?v=122"></script></body></html>
+<script src="config.js?v=123"></script><script src="app.js?v=123"></script></body></html>
 
 
