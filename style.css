@@ -1280,3 +1280,28 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #selectedAccount summary{font-size:13px;color:var(--em);cursor:pointer;padding:10px 0}
 #selectedStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:12px;padding:8px 0}
 #selectedStats p{font-size:13px;color:var(--soft)}
+
+#privateApp #assetTabs{grid-template-columns:.75fr 1.3fr 1fr 1.1fr .8fr;gap:2px}
+#privateApp #assetTabs button{padding-inline:1px;font-size:clamp(12px,3.55vw,15px)}
+#portfolioAnalysis #planMode{margin:12px 0 6px}
+.tradePlan{border-top:1px solid var(--border);margin:18px 0}
+#weights .tradePlan h3{margin:18px 0 8px}
+.tradePlan small{font-size:12px;font-weight:500;color:var(--soft)}
+.tradePlan h3 small{margin-left:6px}
+.planCash,.planTotals>div,.ratios,.presets{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px}
+.tradePlan label{margin:12px 0 6px}
+.tradePlan input{text-align:right;font-size:17px}
+#weights button,.targetHits button{border-radius:10px;background:var(--tint);color:var(--accent);padding:8px;font-size:13px;min-height:36px}
+.presets button{flex:1}
+#weights button[aria-pressed=true],#weights [data-record]{background:var(--accent);color:white}
+.planTotals{background:var(--tint);padding:12px 14px;border-radius:14px;margin-top:14px;line-height:1.8}
+.planTotals>div:last-child,.ratios span:last-child{color:var(--accent)}
+.planItem{border-top:1px solid var(--border);padding:15px 0;overflow-wrap:anywhere}
+.planItem strong,.planItem>small{display:block;margin-bottom:5px}
+.ratios{font-size:13px;margin:10px 0}
+.ratios span{white-space:nowrap}
+.targetHits button{display:block;width:100%;margin-top:4px;text-align:left}
+@media(max-width:360px){.ratios b{display:block}}
+
+#weights .tradePlan label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;margin:12px 0 6px}
+#weights .tradePlan input{width:52%;min-width:132px;flex-grow:1;box-sizing:border-box;border:1px solid var(--border);color:inherit;background:var(--surface,white);border-radius:11px;padding:10px}

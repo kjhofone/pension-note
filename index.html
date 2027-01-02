@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>연금노트 · 나의 은퇴 준비</title>
-<meta name="app-build" content="129">
+<meta name="app-build" content="130">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#5938CC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10121d" media="(prefers-color-scheme: dark)">
@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="연금노트">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=107">
 <link rel="icon" sizes="192x192" href="./icon-192.png?v=107" type="image/png">
-<script defer src="./pwa.js?v=129"></script>
-<link rel="stylesheet" href="style.css?v=129"></head>
+<script defer src="./pwa.js?v=130"></script>
+<link rel="stylesheet" href="style.css?v=130"></head>
 <body>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <form method="dialog" class="row"><img src="./icon-192.png?v=107" width="38" height="38" alt=""><h2 id="installTitle">연금노트 앱 설치</h2><button aria-label="닫기">×</button></form>
@@ -79,7 +79,7 @@
 
 </article>
 <details class="plus" id="fundCheck" hidden></details>
-<div class="subnav" id="assetTabs"  role="group" aria-label="자산 메뉴" hidden><button data-panel="hold">보유</button><button data-panel="mix">비중</button><button data-panel="dividends">분배금</button><button data-panel="log">거래 내역</button><button data-panel="growth">성과</button></div>
+<div class="subnav" id="assetTabs"  role="group" aria-label="자산 메뉴" hidden><button data-panel="hold">보유</button><button data-panel="mix">비중·매수</button><button data-panel="dividends">분배금</button><button data-panel="log">거래 내역</button><button data-panel="growth">성과</button></div>
 <div class="subnav" id="retireTabs" role="group" aria-label="은퇴 메뉴" hidden><button data-panel="forecast">전망</button><button data-panel="income">수령액</button><button data-panel="compare">시나리오</button><button data-panel="risk">위험</button><button data-panel="taxes">세금</button><button data-panel="goal">목표</button><button data-panel="family" data-family-label="가족 진단">은퇴 진단</button></div>
 <article id="incomeView" hidden>
 <h2 data-family-label="가족 연금 수령액">내 연금 수령액</h2>
@@ -188,10 +188,12 @@
 <div class="scroll" id="positions"></div>
 </article>
 <article id="portfolioAnalysis">
-<div class="row"><h2>ETF 비중과 리밸런싱</h2><button id="targets">목표 설정 ›</button></div>
+<div class="row"><h2>비중·매수</h2><button id="targets">목표 설정 ›</button></div>
 <p class="explain" id="scope"></p>
-<div id="composition"></div><div id="weights"></div>
-<details class="info"><summary>비중 계산 기준</summary><p class="explain">원형 차트는 선택 범위 전체를 보여 줍니다. 표의 비중과 조정 금액은 계좌별 ETF 평가액을 기준으로 계산합니다. 현금은 제외하며 차액은 목표 평가액에서 현재 평가액을 뺀 값입니다. 계좌 간 자금 이동, 상품별 매매 제한, 비용은 반영하지 않습니다.</p></details></article>
+<div id="planMode" class="subnav"><button aria-pressed="true">추가 매수</button><button aria-pressed="false">전체 리밸런싱</button></div>
+<p class="explain" id="planGuide"></p><div id="weights"></div>
+<details class="info" id="mixChart"><summary>현재 ETF 구성</summary><div id="composition"></div></details>
+<details class="info"><summary>비중 계산 기준</summary><p class="explain">현재와 예상 비중은 각각 거래 전후의 ETF 평가액 합계 기준이며 현금은 제외합니다. 현재 평가액과 선택한 예산을 합쳐 목표 금액을 계산합니다. 추가 매수는 부족 금액이 큰 종목부터 채우고, 전체 리밸런싱은 목표 0%인 종목을 포함해 초과분을 매도할 수 있습니다. 1주 단위로 계산해 잔액과 목표 차이가 남을 수 있습니다. 수수료, 세금, 상품별 매매 제한과 IRP 투자 한도는 반영하지 않습니다.</p></details></article>
 <article id="divPanel"><label>분배금 달력<input type="month" id="divMonth"></label><div id="divDates"></div><div class="row"><h2>분배금 추이</h2><select id="divYear" aria-label="분배금 연도"></select></div>
 <p id="divSum"></p><div id="months"></div><div id="yearTotals"></div></article>
 <article id="logPanel"><details id="compareCash" class="plus"><summary>계좌 손익 · 증권사 잔액 대조</summary></details><div class="row" id="tradeHead"><h2>통합 거래 원장</h2><button id="sell">＋ 매도 기록</button><button id="div">＋ 분배금 기록</button></div>
@@ -298,6 +300,6 @@
 <button type="button" class="primary" id="applyUpdate" hidden>지금 업데이트</button>
 </div>
 </dialog>
-<script src="config.js?v=129"></script><script src="app.js?v=129"></script></body></html>
+<script src="config.js?v=130"></script><script src="app.js?v=130"></script></body></html>
 
 
