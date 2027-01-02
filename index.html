@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>연금노트 · 우리 가족 은퇴 준비</title>
-<meta name="app-build" content="126">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>연금노트 · 나의 은퇴 준비</title>
+<meta name="app-build" content="127">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#5938CC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10121d" media="(prefers-color-scheme: dark)">
@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="연금노트">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=107">
 <link rel="icon" sizes="192x192" href="./icon-192.png?v=107" type="image/png">
-<script defer src="./pwa.js?v=126"></script>
-<link rel="stylesheet" href="style.css?v=126"></head>
+<script defer src="./pwa.js?v=127"></script>
+<link rel="stylesheet" href="style.css?v=127"></head>
 <body>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <form method="dialog" class="row"><img src="./icon-192.png?v=107" width="38" height="38" alt=""><h2 id="installTitle">연금노트 앱 설치</h2><button aria-label="닫기">×</button></form>
@@ -43,15 +43,15 @@
 <div hidden id="privateApp"><header><div class="wrap bar">
 <a class="brand" href="#home"><img class="brand-icon" src="./icon-192.png?v=107" width="34" height="34" alt=""><img class="brand-name" src="./wordmark.svg" width="94" height="26" alt="연금노트"></a>
 <nav aria-label="주 메뉴"><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>홈</a><a href="#etf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4m5 4V6m5 10V9"/></svg>자산</a><a href="#history"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h17v14H3zM3 6l14-3v3M21 11h-6v4h6z"/></svg>납입</a><a href="#simulation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-10m-7 0h7v7"/></svg>은퇴</a><a href="#more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>더보기</a></nav>
-<button id="syncNow" type="button" title="가족 기록과 ETF 시세 새로고침" aria-label="가족 기록과 ETF 시세 새로고침"><small id="sync" aria-live="polite"></small><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6M3 20v-6h6M4 9a8.5 8.5 0 0 1 16.5 1M20 15a8.5 8.5 0 0 1-16.5-1"/></svg></button><button type="button" id="privacy" aria-pressed="false" aria-label="금액 숨기기" title="금액 숨기기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path id="slash" d="M3 3L21 21"/></svg></button><button id="settings" aria-label="설정" title="설정 및 백업"><i data-i="gear"></i></button></div></header>
+<button id="syncNow" type="button" title="연금 기록과 ETF 시세 새로고침" aria-label="연금 기록과 ETF 시세 새로고침"><small id="sync" aria-live="polite"></small><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6M3 20v-6h6M4 9a8.5 8.5 0 0 1 16.5 1M20 15a8.5 8.5 0 0 1-16.5-1"/></svg></button><button type="button" id="privacy" aria-pressed="false" aria-label="금액 숨기기" title="금액 숨기기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path id="slash" d="M3 3L21 21"/></svg></button><button id="settings" aria-label="설정" title="설정 및 백업"><i data-i="gear"></i></button></div></header>
 <div id="shield" class="wrap" hidden>
-<article><strong>••• 만 원</strong><h2>금액과 개인정보를 숨겼습니다</h2><p>가족 이름·그래프·거래 내역 포함</p><button class="primary" id="reveal">다시 표시</button><p>화면 표시만 바뀌며 계정 잠금 기능은 아닙니다.</p></article></div>
+<article><strong>••• 만 원</strong><h2>금액과 개인정보를 숨겼습니다</h2><p>이름·그래프·거래 내역 포함</p><button class="primary" id="reveal">다시 표시</button><p>화면 표시만 바뀌며 계정 잠금 기능은 아닙니다.</p></article></div>
 <div id="pullStatus" role="status" aria-live="polite"></div>
 <main class="wrap" id="workspace">
 <div id="tradeAction" class="plus" hidden></div>
 <div id="notice" role="alert">내 기록을 불러오는 중입니다.</div>
 <article class="plus" id="depositNext" hidden></article>
-<div id="basis"><b>월 연금 표시</b><select id="flowYear" aria-label="가족 연금 조회 연도"></select>
+<div id="basis"><b>월 연금 표시</b><select id="flowYear" aria-label="연금 조회 연도"></select>
 <select id="flowTax" aria-label="사적연금 과세 기준"><option value="gross">세전</option><option value="net">사적연금 세후</option></select>
 <select id="worth" aria-label="금액 기준"><option value="real">현재 가치</option><option value="nominal">미래 가치</option></select></div>
 <div id="homeSlot"></div>
@@ -74,28 +74,28 @@
 <article class="plus" id="fundCheck" hidden></article>
 <details id="idleCash" class="plus" hidden></details>
 <div class="subnav" id="assetTabs"  role="group" aria-label="자산 메뉴" hidden><button data-panel="hold">보유</button><button data-panel="mix">비중</button><button data-panel="dividends">분배금</button><button data-panel="log">거래 내역</button><button data-panel="growth">성과</button></div>
-<div class="subnav" id="retireTabs" role="group" aria-label="은퇴 메뉴" hidden><button data-panel="forecast">전망</button><button data-panel="income">수령액</button><button data-panel="compare">시나리오</button><button data-panel="risk">위험</button><button data-panel="taxes">세금</button><button data-panel="goal">목표</button><button data-panel="family">가족 진단</button></div>
+<div class="subnav" id="retireTabs" role="group" aria-label="은퇴 메뉴" hidden><button data-panel="forecast">전망</button><button data-panel="income">수령액</button><button data-panel="compare">시나리오</button><button data-panel="risk">위험</button><button data-panel="taxes">세금</button><button data-panel="goal">목표</button><button data-panel="family" data-family-label="가족 진단">은퇴 진단</button></div>
 <article id="incomeView" hidden>
-<h2>가족 연금 수령액</h2>
+<h2 data-family-label="가족 연금 수령액">내 연금 수령액</h2>
 <p id="incomeBasis" class="explain"></p>
 <details id="peopleDetail" open><summary id="peopleTitle">가족별 수령액</summary><div class="scroll" id="flowPeople"></div></details>
 <details id="flowDetails" open><summary>연도별 월 수령액과 부족액</summary><div class="scroll" id="flowList"></div></details>
-<details id="coverageRule"><summary>생활비 충족률 계산 기준</summary><p class="explain">생활비 충족률은 선택한 연도에 가족 전체의 연금으로 목표 생활비를 충당하는 비율입니다. 소득이 목표보다 크면 100%를 넘을 수 있습니다. 근로소득 등은 제외합니다. 현재 가치는 사적연금 월액을 물가로 할인하며, 미래 가치는 생활비와 국민연금 입력액을 물가만큼 올립니다. 국민연금은 세금 차감 없이 계산합니다. 기본 연도는 가족 중 가장 먼저 연금을 받는 해입니다.</p></details>
+<details id="coverageRule"><summary>생활비 충족률 계산 기준</summary><p class="explain">생활비 충족률은 선택한 연도에 <span data-family-label="가족 전체의 연금">내 연금</span>으로 목표 생활비를 충당하는 비율입니다. 소득이 목표보다 크면 100%를 넘을 수 있습니다. 근로소득 등은 제외합니다. 현재 가치는 사적연금 월액을 물가로 할인하며, 미래 가치는 생활비와 국민연금 입력액을 물가만큼 올립니다. 국민연금은 세금 차감 없이 계산합니다. 기본 연도는 <span data-family-label="가족 중 가장 먼저 연금을 받는 해">처음 연금을 받는 해</span>입니다.</p></details>
 </article>
 <article id="life" hidden>
-<div class="row"><h2>가족 은퇴 진단</h2><button id="lifeBudget">생활비·물가 설정</button></div>
+<div class="row"><h2 data-family-label="가족 은퇴 진단">나의 은퇴 진단</h2><button id="lifeBudget">생활비·물가 설정</button></div>
 <p id="lifeSummary"></p>
-<div class="lifeInputs"><label>은퇴 나이<select id="lifeAge"></select></label><label>막내 기준 종료<select id="lifeEnd"></select></label><label>연 변동성<select id="lifeVol"></select></label></div>
+<div class="lifeInputs"><label>은퇴 나이<select id="lifeAge"></select></label><label><span data-family-label="막내 기준 종료">종료 나이</span><select id="lifeEnd"></select></label><label>연 변동성<select id="lifeVol"></select></label></div>
 <div class="plus"><button data-plus="terms">ⓘ 준비율과 모의 충당률의 차이</button>
 <details id="caseBook"><summary>은퇴 조건 저장 · 비교</summary>
-<p>현재 가족 자산과 소유자의 은퇴 나이를 기준으로 계산합니다. 추가 납입액은 소유자의 연간 목표에 더합니다.</p>
+<p>현재 자산과 <span data-family-label="소유자">본인</span>의 은퇴 나이를 기준으로 계산합니다. 추가 납입액은 <span data-family-label="소유자">본인</span>의 연간 목표에 더합니다.</p>
 <div id="cases"></div><button data-plus="case" class="writePlus">＋ 비교 조건 저장</button></details></div>
 <div id="lifeReport" aria-live="polite"></div>
 <details><summary>계산 가정과 한계</summary>
 <p>표시 나이는 소유자 기준이며 종료 연도까지 포함합니다. 세 가지 비교 설정은 새로고침하면 초기화됩니다. 기본 은퇴 나이는 소유자의 사적연금 개시 나이입니다.</p>
 <p>은퇴 전 생활비는 근로소득 등으로 충당합니다. 각자 은퇴와 사적연금 개시 중 이른 시점 직전까지 연말에 목표액을 납입하며 올해는 미납 목표액만 반영합니다. 사적연금은 각자 지정한 개시 나이와 기간에 맞춰 잔액과 수령기 수익률로 매년 월액을 다시 계산합니다.</p>
 <p>총 재원은 분석 종료까지의 세전 연금 합계입니다. 국민연금은 입력한 실질 월액을 유지하고 사적연금은 물가를 반영해 현재 가치로 환산합니다. 은퇴 전 수령액과 연간 잉여금은 실질 수익률 0%로 이월합니다. 연말 자산에는 개시 전 계좌와 이월금이 포함됩니다. 자산이 소진돼도 국민연금은 계속될 수 있습니다.</p>
-<p>최소 나이는 현재부터 80세까지 1년씩 비교합니다. 성공 확률은 가족 모두에 매년 같은 시장 변동을 적용한 1,000회 중 매년 생활비가 충당된 비율입니다. 개인별 기대수익률에 로그정규 변동을 적용하며 같은 조건에서 같은 난수를 사용합니다. 나머지 결과는 변동 없는 기본 전망입니다. 세금·기타 소득·추가 지출은 제외한 추정치입니다.</p></details>
+<p>최소 나이는 현재부터 80세까지 1년씩 비교합니다. 성공 확률은 <span data-family-label="가족 모두에 매년 같은 시장 변동을">매년 시장 변동을</span> 적용한 1,000회 중 매년 생활비가 충당된 비율입니다. 개인별 기대수익률에 로그정규 변동을 적용하며 같은 조건에서 같은 난수를 사용합니다. 나머지 결과는 변동 없는 기본 전망입니다. 세금·기타 소득·추가 지출은 제외한 추정치입니다.</p></details>
 </article>
 <p id="waiting" role="status" hidden>시세 확인 후 계산합니다. 전망에서 평가액을 직접 설정할 수도 있습니다.</p>
 <div id="planBar" class="row"><span id="planText"></span><button id="editPlan">개인 연금 설정 ›</button></div>
@@ -238,18 +238,18 @@
 <article id="cashPlan">
 
 <div id="homeSummary"><section id="rtHome" class="rt" hidden>
-<div class="rtLine"><h2>가족 연금 총자산</h2><small id="rtStamp"></small></div>
+<div class="rtLine"><h2 data-family-label="가족 연금 총자산">내 연금 총자산</h2><small id="rtStamp"></small></div>
 <div id="rtValue"></div>
 <div class="assetMetrics"><div class="rtLine"><span>누적 납입원금</span><b id="rtPaid"></b></div>
 <div class="rtLine"><span>투자 손익</span><b id="rtNet"></b></div>
 <div class="rtLine"><span>누적수익률</span><b id="rtRate"></b></div>
 </div><p id="rtReason" hidden></p><button type="button" id="rtJump" aria-haspopup="dialog">자산 상세 보기 ›</button></section>
 <section id="retirement"><div id="overview">
-<div class="row"><h1>우리 가족 은퇴 준비</h1><button id="editHouse">생활비·물가 설정</button></div>
+<div class="row"><h1 data-family-label="우리 가족 은퇴 준비">나의 은퇴 준비</h1><button id="editHouse">생활비·물가 설정</button></div>
 </div>
 <p id="houseText"></p>
 <div id="outcome"><div id="ring"><div><button id="coverageInfo" aria-label="생활비 충족률 계산 기준" aria-haspopup="dialog"><small>생활비 충족률</small><span aria-hidden="true">ⓘ</span></button><b id="ratio"></b></div></div><div id="flowCards" aria-live="polite"></div></div>
-<p id="coverageHint"></p><button id="lifeOpen">가족 진단 보기</button></section>
+<p id="coverageHint"></p><button id="lifeOpen" data-family-label="가족 진단 보기">은퇴 진단 보기</button></section>
 <article class="plus" id="depositHome" hidden>
 <div class="line"><h2>올해 납입 현황</h2><a href="#history">상세보기 ›</a></div>
 <div class="annualAmounts"><strong id="annualPaid"></strong><span id="annualTarget"></span><b id="annualPercent"></b></div>
@@ -293,6 +293,6 @@
 <button type="button" class="primary" id="applyUpdate" hidden>지금 업데이트</button>
 </div>
 </dialog>
-<script src="config.js?v=126"></script><script src="app.js?v=126"></script></body></html>
+<script src="config.js?v=127"></script><script src="app.js?v=127"></script></body></html>
 
 
