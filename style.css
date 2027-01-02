@@ -1013,3 +1013,21 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #installSteps p,#installGuide ol{margin:6px 0 0}
 #installSteps svg{vertical-align:middle}
 #installGuide #installSteps li{color:inherit}
+
+#depositList,#fundCheck{scroll-margin-top:88px}
+#depFilters{display:flex;gap:5px;margin:10px 0}
+#depFilters select{flex:1 1 0;min-width:0;padding:5px;font-size:13px;min-height:44px}
+#depFilters select:last-child{flex:1.25}
+#currentOwner{font-weight:700;margin:12px 0;overflow-wrap:anywhere}
+#allValue{border-bottom:1px solid #9997b755;padding-bottom:10px;margin-bottom:12px}
+#allValue .line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#allValue strong{font-size:24px}
+#privateApp :is(#idleCash,#fundCheck,#allValue) button,#maxQty{padding:8px 10px;min-height:44px;margin:3px;border:1px solid #9485be80;border-radius:12px}
+#idleCash,#fundCheck{margin:12px 0;padding:14px;border-radius:16px;border:1px solid #958aba55}
+#idleCash summary{cursor:pointer;padding:7px 0}
+#fundCheck>div+div{border-top:1px solid #958aba55;padding-top:10px;margin-top:10px}
+#rtReason{font-size:14px;line-height:1.6}
+#maxQty{width:100%}
+#fields details:has(#used) summary{cursor:pointer;padding:14px 0}
+#depositNext .depRow small{font-size:14px}
+#divDates{margin-bottom:18px}
