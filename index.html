@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>연금노트 · 나의 은퇴 준비</title>
-<meta name="app-build" content="130">
+<meta name="app-build" content="131">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#5938CC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10121d" media="(prefers-color-scheme: dark)">
@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="연금노트">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=107">
 <link rel="icon" sizes="192x192" href="./icon-192.png?v=107" type="image/png">
-<script defer src="./pwa.js?v=130"></script>
-<link rel="stylesheet" href="style.css?v=130"></head>
+<script defer src="./pwa.js?v=131"></script>
+<link rel="stylesheet" href="style.css?v=131"></head>
 <body>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <form method="dialog" class="row"><img src="./icon-192.png?v=107" width="38" height="38" alt=""><h2 id="installTitle">연금노트 앱 설치</h2><button aria-label="닫기">×</button></form>
@@ -193,7 +193,7 @@
 <div id="planMode" class="subnav"><button aria-pressed="true">추가 매수</button><button aria-pressed="false">전체 리밸런싱</button></div>
 <p class="explain" id="planGuide"></p><div id="weights"></div>
 <details class="info" id="mixChart"><summary>현재 ETF 구성</summary><div id="composition"></div></details>
-<details class="info"><summary>비중 계산 기준</summary><p class="explain">현재와 예상 비중은 각각 거래 전후의 ETF 평가액 합계 기준이며 현금은 제외합니다. 현재 평가액과 선택한 예산을 합쳐 목표 금액을 계산합니다. 추가 매수는 부족 금액이 큰 종목부터 채우고, 전체 리밸런싱은 목표 0%인 종목을 포함해 초과분을 매도할 수 있습니다. 1주 단위로 계산해 잔액과 목표 차이가 남을 수 있습니다. 수수료, 세금, 상품별 매매 제한과 IRP 투자 한도는 반영하지 않습니다.</p></details></article>
+<details class="info"><summary>비중 계산 기준</summary><p class="explain">현재와 예상 비중은 각각 거래 전후의 ETF 평가액 합계 기준이며 현금은 제외합니다. 현재 평가액과 선택한 예산을 합쳐 목표 금액을 계산합니다. 추가 매수는 부족 금액이 큰 종목부터 채우고, 전체 리밸런싱은 목표 0%인 종목을 포함해 초과분을 매도할 수 있습니다. 1주 단위로 계산해 잔액과 목표 차이가 남을 수 있습니다. IRP 위험자산 비중은 해당 금융기관의 ETF 평가액과 예수금을 합친 금액이 기준입니다. 직접 확인한 상품 분류로 70% 한도를 추정합니다. 수수료, 세금과 증권사별 주문 제한은 별도이므로 주문 전 증권사 한도를 확인하세요.</p></details></article>
 <article id="divPanel"><label>분배금 달력<input type="month" id="divMonth"></label><div id="divDates"></div><div class="row"><h2>분배금 추이</h2><select id="divYear" aria-label="분배금 연도"></select></div>
 <p id="divSum"></p><div id="months"></div><div id="yearTotals"></div></article>
 <article id="logPanel"><details id="compareCash" class="plus"><summary>계좌 손익 · 증권사 잔액 대조</summary></details><div class="row" id="tradeHead"><h2>통합 거래 원장</h2><button id="sell">＋ 매도 기록</button><button id="div">＋ 분배금 기록</button></div>
@@ -300,6 +300,6 @@
 <button type="button" class="primary" id="applyUpdate" hidden>지금 업데이트</button>
 </div>
 </dialog>
-<script src="config.js?v=130"></script><script src="app.js?v=130"></script></body></html>
+<script src="config.js?v=131"></script><script src="app.js?v=131"></script></body></html>
 
 

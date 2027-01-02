@@ -1305,3 +1305,13 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 
 #weights .tradePlan label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;margin:12px 0 6px}
 #weights .tradePlan input{width:52%;min-width:132px;flex-grow:1;box-sizing:border-box;border:1px solid var(--border);color:inherit;background:var(--surface,white);border-radius:11px;padding:10px}
+
+.irpPanel{padding:14px;border-radius:14px;background:var(--tint);margin:12px 0 6px;font-size:14px;line-height:1.7}
+.irpPanel p{margin:5px 0 0;font-size:13px}
+.irpPanel progress{width:100%;height:10px;accent-color:var(--accent)}
+.irpPanel .planCash{margin:4px 0}
+.irpPanel .planCash b,.irpForecast{color:var(--accent)}
+.irpForecast{font-size:14px;font-weight:600}
+#fields .irpClass{margin-top:5px;border-bottom:1px solid var(--border);padding-bottom:12px}
+#fields .irpCheck{display:flex;gap:10px;align-items:center;font-size:14px}
+#fields #irpConfirmed{flex:none;width:20px;height:20px;accent-color:var(--accent)}
