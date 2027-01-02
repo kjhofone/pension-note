@@ -1031,3 +1031,72 @@ nav a.newVersion::after{content:"";position:absolute;top:3px;right:3px;width:8px
 #fields details:has(#used) summary{cursor:pointer;padding:14px 0}
 #depositNext .depRow small{font-size:14px}
 #divDates{margin-bottom:18px}
+
+/* Home dashboard */
+#privateApp[data-page=home] #cashPlan{display:block;margin:0}
+#homeSummary,#homeLower{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#homeLower{margin-top:16px;align-items:start}
+#privateApp #homeSummary #rtHome,#privateApp #homeSummary #depositHome,#privateApp #homeLower #guideDeck,#privateApp #homeLower #trend{margin:0;grid-area:auto;min-width:0}
+#privateApp #homeSummary #rtHome{padding:15px 17px;background:linear-gradient(110deg,var(--surface),color-mix(in srgb,var(--surface),var(--accent) 7%));border-color:var(--border)}
+#privateApp #rtHome .rtLine{margin:0}
+#rtValue{font-size:clamp(26px,7vw,34px);line-height:1.25;overflow-wrap:anywhere}
+#rtStamp,#depositName{color:var(--soft);font-size:13px}
+.assetMetrics{display:flex;flex-wrap:wrap;gap:8px 12px;margin:12px 0}
+#rtHome .assetMetrics .rtLine{display:grid;gap:2px;font-size:13px;flex:auto}
+.assetMetrics .rtLine span{color:var(--soft)}
+.assetMetrics .rtLine b{text-align:left;font-size:15px;letter-spacing:-.03em}
+#rtHome #rtJump{padding:11px 0 0;color:var(--accent)}
+#privateApp #retirement #overview .row{margin:0;justify-content:space-between;gap:4px;flex-wrap:wrap}
+#privateApp #retirement #basis{margin:4px 0 8px;display:flex;flex-wrap:wrap}
+#retirement #basis b{display:none}
+#privateApp #retirement #basis select{min-width:0;flex:1 1 78px}
+#privateApp #retirement #basis #flowTax{flex-grow:1.4}
+#privateApp #retirement #houseText{margin:6px 0 10px;font-size:13px;color:var(--soft)}
+#privateApp #retirement #outcome{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;min-height:0;padding:20px}
+#privateApp #retirement #flowCards{display:contents}
+#privateApp #retirement #flowCards>div:first-child{grid-area:1/1/2/2;border:0;padding:0}
+#privateApp #retirement #flowCards>div:first-child strong{font-size:clamp(25px,6.8vw,36px)}
+#privateApp #retirement #flowCards>div:not(:first-child){grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#privateApp #retirement #flowCards>div:nth-child(2){border-top:1px solid #ffffff38;padding-top:12px}
+#privateApp #retirement #flowCards strong{margin:0;text-align:right}
+#privateApp #retirement #flowCards>div:first-child strong{text-align:left;margin-top:5px}
+#retirement #ring{grid-area:1/2;width:clamp(92px,24vw,126px)}
+#privateApp #retirement #coverageHint{padding:9px 0}
+#privateApp #homeSummary #depositHome{padding:16px;background:var(--surface)}
+#depositHome .paymentInfo,#depositHome .paymentActions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#depositHome .paymentInfo strong{font-size:22px}
+#depositHome .paymentInfo span{font-size:13px;color:var(--soft)}
+#depositHome .paymentActions button{margin:0;flex:auto;padding:8px}
+#depositHome p{margin:6px 0;font-size:14px}
+#depositHome details{margin:6px 0 0;padding:0}
+#depositHome summary{padding:10px 0 0;font-size:14px}
+#homeLower #widgets{display:grid;grid-template-columns:minmax(0,1fr)}
+#homeLower #wHome:empty,#homeLower #widgets>.mini:only-child:has([data-plus^="go-"]):not(:has(p)) h3{display:none}
+#homeLower #widgets>.mini:only-child:not(:has(p,progress)){background:none;border:0;padding:0;margin:0}
+@media(min-width:900px){
+ #homeSummary,#homeLower{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:18px 24px}
+ #homeSummary #retirement{grid-area:1/2/3/3}
+ #privateApp #homeSummary #rtHome,#privateApp #homeSummary #depositHome{padding:22px}
+ #privateApp #retirement #outcome{padding:26px;gap:18px}
+ #privateApp #homeLower #trend{grid-column:2}
+}
+@media(max-width:420px){
+ #privateApp #retirement #outcome{padding:15px;gap:8px}
+ #retirement #ring small{font-size:11px}
+ #retirement #ratio{font-size:18px}
+ #privateApp #homeSummary #rtHome{padding:14px}
+}
+
+#homeSummary #retirement{display:block;min-width:0}
+#privateApp #homeSummary #retirement #basis{margin:4px 0 8px}
+#privateApp #homeSummary #depositHome .line,#depositHome .paymentInfo strong{margin:0}
+#privateApp #depositHome .paymentActions button{padding:8px;margin:0}
+#privateApp #depositHome details{padding:0;margin:6px 0 0;border-bottom:0}
+#privateApp #depositHome summary{padding:10px 0 0}
+#privateApp #depositHome p{margin:6px 0}
+#privateApp #depositHome .paymentInfo{margin-top:4px}
+#privateApp #homeSummary #retirement #lifeOpen{min-height:44px}
+@media(min-width:900px){
+ #homeSummary{padding-top:16px}
+ #privateApp #homeSummary #retirement #basis{margin:10px 0}
+}
